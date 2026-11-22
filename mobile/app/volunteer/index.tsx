@@ -7,7 +7,7 @@ import { ApiError } from '@/api/client';
 import { volunteer as volunteerApi } from '@/api/resources';
 import type { VolunteerCampaign, VolunteerRoleSummary } from '@/api/types';
 import { EmptyState, ErrorState, FullScreenLoading } from '@/components/Loading';
-import { HoldersBadge, POLE_COLORS, StatusChip, VOL, formatDay, formatDays } from '@/components/volunteer/ui';
+import { HoldersBadge, POLE_COLORS, PeopleRow, StatusChip, VOL, formatDay, formatDays } from '@/components/volunteer/ui';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 
 /**
@@ -59,6 +59,14 @@ export default function VolunteerHomeScreen() {
         contentContainerStyle={styles.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(); }} />}
       >
+        {campaign.preview && (
+          <View style={styles.previewBanner}>
+            <Text style={styles.previewText}>
+              👁 Aperçu : cet événement n'est pas encore publié. Seuls les testeurs choisis dans l'admin le voient.
+            </Text>
+          </View>
+        )}
+
         <View style={styles.hero}>
           <Text style={styles.heroPill}>{campaign.name} · Équipe d'organisation</Text>
           <Text style={styles.heroTitle}>Rejoins l'équipe orga</Text>
@@ -131,9 +139,17 @@ export default function VolunteerHomeScreen() {
               <View style={[styles.poleDot, { backgroundColor: POLE_COLORS[pole.color] }]} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.poleName}>Pôle {pole.name}</Text>
-                {pole.managerNames ? <Text style={styles.poleManagers}>Responsables de pôle : {pole.managerNames}</Text> : null}
+                {pole.managers.length === 0 && pole.managerNames ? (
+                  <Text style={styles.poleManagers}>Responsables de pôle : {pole.managerNames}</Text>
+                ) : null}
               </View>
             </View>
+            {pole.managers.length > 0 && (
+              <View>
+                <Text style={styles.poleManagers}>Responsables de pôle</Text>
+                <PeopleRow people={pole.managers} size={44} />
+              </View>
+            )}
             {pole.activities.map((r) => (
               <RoleTile key={r.id} role={r} kicker="Activité" meta={(r.title ?? '') + ' · ' + r.taskCount + ' tâches'} onPress={() => open(r)} />
             ))}
@@ -201,6 +217,7 @@ function RoleTile({ role, kicker, meta, onPress }: { role: VolunteerRoleSummary;
         <Text style={styles.tileKicker}>{kicker}</Text>
         <Text style={styles.tileName}>{role.name}</Text>
         <Text style={styles.tileMeta}>{meta}</Text>
+        <PeopleRow people={role.holderPeople} size={30} withNames={false} />
         <HoldersBadge role={role} />
         {role.myStatus ? <View style={{ marginTop: 6 }}><StatusChip status={role.myStatus} prefix="Ma candidature : " /></View> : null}
       </View>
@@ -212,6 +229,8 @@ function RoleTile({ role, kicker, meta, onPress }: { role: VolunteerRoleSummary;
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: VOL.cream },
   content: { padding: 14, gap: 12, maxWidth: 760, width: '100%', alignSelf: 'center', paddingBottom: 40 },
+  previewBanner: { backgroundColor: VOL.sun, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#e9c46a' },
+  previewText: { color: VOL.navy, fontWeight: '700', fontSize: 13.5 },
   hero: { backgroundColor: VOL.navy, borderRadius: 16, padding: 18 },
   heroPill: { alignSelf: 'flex-start', backgroundColor: VOL.coral, color: '#fff', fontSize: 11, fontWeight: '700', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: 'hidden' },
   heroTitle: { color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 10 },

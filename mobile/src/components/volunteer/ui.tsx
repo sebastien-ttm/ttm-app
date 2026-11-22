@@ -1,7 +1,8 @@
 import { Alert, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { ApiError } from '@/api/client';
-import type { VolunteerApplicationStatus, VolunteerPoleColor, VolunteerRoleSummary } from '@/api/types';
+import type { VolunteerApplicationStatus, VolunteerPerson, VolunteerPoleColor, VolunteerRoleSummary } from '@/api/types';
+import { MemberAvatar } from '@/components/MemberAvatar';
 
 /** Charte de l'événement (Breathman) : utilisée uniquement dans les écrans de bénévolat. */
 export const VOL = {
@@ -89,6 +90,36 @@ export function HoldersBadge({ role }: { role: VolunteerRoleSummary }) {
   );
 }
 
+/**
+ * Rangée de photos (initiales à défaut), avec le prénom sous chaque photo (`withNames`) ou en pastilles
+ * compactes qui se chevauchent (liste des fiches).
+ */
+export function PeopleRow({ people, size = 40, withNames = true }: { people: VolunteerPerson[]; size?: number; withNames?: boolean }) {
+  if (people.length === 0) return null;
+  if (!withNames) {
+    return (
+      <View style={styles.stack}>
+        {people.slice(0, 5).map((p, i) => (
+          <View key={p.name + i} style={[styles.stackItem, { marginLeft: i === 0 ? 0 : -size * 0.3, borderRadius: size / 2 }]}>
+            <MemberAvatar prenom={p.prenom} nom={p.nom} avatarUrl={p.avatarUrl} size={size} />
+          </View>
+        ))}
+        {people.length > 5 && <Text style={styles.more}>+{people.length - 5}</Text>}
+      </View>
+    );
+  }
+  return (
+    <View style={styles.people}>
+      {people.map((p, i) => (
+        <View key={p.name + i} style={[styles.person, { width: Math.max(size + 16, 64) }]}>
+          <MemberAvatar prenom={p.prenom} nom={p.nom} avatarUrl={p.avatarUrl} size={size} />
+          <Text style={styles.personName} numberOfLines={2}>{p.name}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export function showError(e: unknown) {
   const msg = e instanceof ApiError ? e.message : 'Erreur inattendue.';
   if (Platform.OS === 'web') {
@@ -115,4 +146,10 @@ const styles = StyleSheet.create({
   chipLabel: { fontSize: 11, fontWeight: '700' },
   badge: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, marginTop: 6, maxWidth: '100%' },
   badgeLabel: { fontSize: 11.5, fontWeight: '600' },
+  people: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
+  person: { alignItems: 'center', gap: 4 },
+  personName: { fontSize: 11.5, fontWeight: '600', color: VOL.navy, textAlign: 'center' },
+  stack: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  stackItem: { borderWidth: 2, borderColor: '#fff', overflow: 'hidden' },
+  more: { marginLeft: 6, fontSize: 12, fontWeight: '700', color: VOL.muted },
 });

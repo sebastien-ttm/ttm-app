@@ -1753,7 +1753,12 @@ export type VolunteerPoleInfo = {
   /** Affichage libre des responsables, ex. « Pauline & Anne ». */
   managerNames: string | null;
   color: VolunteerPoleColor;
+  /** Comptes des responsables de pôle, avec leur photo. */
+  managers: VolunteerPerson[];
 };
+
+/** Personne affichée avec sa photo (avatarUrl null → initiales). */
+export type VolunteerPerson = { name: string; prenom: string; nom: string; avatarUrl: string | null };
 
 /** Fiche (activité ou poste terrain) telle qu'affichée dans les listes. */
 export type VolunteerRoleSummary = {
@@ -1769,6 +1774,8 @@ export type VolunteerRoleSummary = {
   requiredCount: number | null;
   /** Personnes en place (candidatures validées + noms saisis à la main). */
   holders: string[];
+  /** Mêmes personnes, avec leur photo. */
+  holderPeople: VolunteerPerson[];
   /** « Référente », « Référents », « Référent·e », « Responsables »… accordé selon les personnes en place. */
   holderLabel: string;
   filled: number;
@@ -1790,6 +1797,8 @@ export type VolunteerCampaign = {
   applicationsDeadline: string | null;
   intro: string | null;
   applicationsOpen: boolean;
+  /** Campagne non publiée, visible seulement par ses testeurs. */
+  preview: boolean;
   poles: (VolunteerPoleInfo & { activities: VolunteerRoleSummary[] })[];
   fieldRoles: VolunteerRoleSummary[];
   stats: { poles: number; activities: number; fieldRoles: number; tasks: number };
@@ -1825,7 +1834,7 @@ export type VolunteerRoleDetail = VolunteerRoleSummary & {
   pitch: string | null;
   content: VolunteerRoleContent;
   pole: VolunteerPoleInfo;
-  activity: { id: number | null; name: string; holders: string[]; holderLabel: string } | null;
+  activity: { id: number | null; name: string; holders: string[]; holderPeople: VolunteerPerson[]; holderLabel: string } | null;
   myMessage: string | null;
   applicationsOpen: boolean;
   campaignName: string;

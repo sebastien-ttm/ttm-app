@@ -323,7 +323,9 @@ export default function ContactScreen() {
 
           {volunteerCampaign && (
             <View style={styles.surveysSection}>
-              <Text style={styles.surveysSectionTitle}>🙌 Bénévolat · {volunteerCampaign.name}</Text>
+              <Text style={styles.surveysSectionTitle}>
+                🙌 Bénévolat · {volunteerCampaign.name}{volunteerCampaign.preview ? ' · aperçu (non publié)' : ''}
+              </Text>
               <Pressable
                 onPress={() => router.push('/volunteer' as never)}
                 style={({ pressed }) => [styles.marketCard, styles.volunteerCard, pressed && { opacity: 0.75 }]}

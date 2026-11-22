@@ -6,7 +6,7 @@ import { ApiError } from '@/api/client';
 import { volunteer as volunteerApi } from '@/api/resources';
 import type { VolunteerRoleDetail, VolunteerTask } from '@/api/types';
 import { ErrorState, FullScreenLoading } from '@/components/Loading';
-import { HoldersBadge, POLE_COLORS, StatusChip, VOL, confirmAsync, showError } from '@/components/volunteer/ui';
+import { HoldersBadge, POLE_COLORS, PeopleRow, StatusChip, VOL, confirmAsync, showError } from '@/components/volunteer/ui';
 
 const PHASES: { key: VolunteerTask['phase']; label: string; dates: string; color: string }[] = [
   { key: 'A', label: 'Amont', dates: 'De J-6 mois à J-1 mois', color: VOL.teal },
@@ -83,6 +83,11 @@ export default function VolunteerRoleScreen() {
           <Text style={[styles.heroSub, isField && { color: VOL.navy }]}>{role.name} · {role.campaignName}</Text>
           {role.pitch ? <Text style={[styles.heroPitch, isField && { color: VOL.navy }]}>{role.pitch}</Text> : null}
           <HoldersBadge role={role} />
+          {role.holderPeople.length > 0 && (
+            <View style={styles.heroPeople}>
+              <PeopleRow people={role.holderPeople} size={48} />
+            </View>
+          )}
         </View>
 
         <View style={styles.applyCard}>
@@ -156,6 +161,7 @@ export default function VolunteerRoleScreen() {
               <Text style={styles.p}>Tu es référent·e de l'activité {role.name}.</Text>
               {role.pole.managerNames ? <Text style={styles.p}>Tu rends compte à {role.pole.managerNames}, responsables du pôle {role.pole.name}.</Text> : null}
               <Text style={styles.p}>Tu échanges régulièrement avec tes responsables de pôle.</Text>
+              <PeopleRow people={role.pole.managers} size={52} />
             </Section>
             {c.facts && c.facts.length > 0 && (
               <Section title="En chiffres">
@@ -195,6 +201,7 @@ export default function VolunteerRoleScreen() {
               ) : c.reportsTo ? (
                 <Text style={styles.p}>Tu rends compte à : {c.reportsTo}</Text>
               ) : null}
+              {role.activity ? <PeopleRow people={role.activity.holderPeople} size={52} /> : null}
               {role.activity?.id ? (
                 <Pressable onPress={() => router.push(('/volunteer/role/' + role.activity?.id) as never)}>
                   <Text style={styles.link}>Voir la fiche de l'activité {role.activity.name}</Text>
@@ -218,6 +225,7 @@ export default function VolunteerRoleScreen() {
           <Text style={styles.p}>
             Pôle {role.pole.name}{role.pole.managerNames ? ' · Responsables de pôle : ' + role.pole.managerNames : ''}
           </Text>
+          {isField ? <PeopleRow people={role.pole.managers} size={40} /> : null}
         </View>
       </ScrollView>
     </View>
@@ -253,6 +261,7 @@ const styles = StyleSheet.create({
   heroTitle: { color: '#fff', fontSize: 24, fontWeight: '800', marginTop: 10 },
   heroSub: { color: VOL.sun, fontSize: 13, fontWeight: '600', marginTop: 2 },
   heroPitch: { color: VOL.cream, fontSize: 14, lineHeight: 20, marginTop: 10 },
+  heroPeople: { backgroundColor: 'rgba(255,255,255,0.9)', borderRadius: 12, paddingHorizontal: 8, paddingBottom: 8, marginTop: 10, alignSelf: 'flex-start' },
   applyCard: { backgroundColor: '#fff', borderRadius: 14, padding: 14, gap: 8, borderWidth: 2, borderColor: VOL.sun },
   applyTitle: { fontSize: 18, fontWeight: '800', color: VOL.navy },
   applyText: { fontSize: 14, color: VOL.navy, lineHeight: 20 },

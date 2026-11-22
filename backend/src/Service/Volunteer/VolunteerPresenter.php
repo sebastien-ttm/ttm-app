@@ -7,6 +7,7 @@ use App\Entity\VolunteerApplication;
 use App\Entity\VolunteerCampaign;
 use App\Entity\VolunteerPole;
 use App\Entity\VolunteerRole;
+use App\Service\AvatarService;
 
 /**
  * Mise en forme JSON des campagnes de bénévolat pour l'appli : fiches, personnes en place, accord
@@ -18,6 +19,10 @@ use App\Entity\VolunteerRole;
  */
 class VolunteerPresenter
 {
+    public function __construct(private readonly AvatarService $avatars)
+    {
+    }
+
     /**
      * @param array<int, VolunteerApplication> $mine  candidatures du viewer indexées par id de fiche
      * @return array<string, mixed>
@@ -57,6 +62,8 @@ class VolunteerPresenter
             'applicationsDeadline' => $campaign->getApplicationsDeadline()?->format('Y-m-d'),
             'intro' => $campaign->getIntro(),
             'applicationsOpen' => $campaign->isApplicationsOpen(),
+            // Aperçu : campagne non publiée, visible seulement par ses testeurs.
+            'preview' => !$campaign->isPublished(),
             'poles' => $poles,
             'fieldRoles' => $fieldRoles,
             'stats' => [
@@ -79,6 +86,20 @@ class VolunteerPresenter
             'name' => $pole->getName(),
             'managerNames' => $pole->getManagerNames(),
             'color' => $pole->getColor(),
+            // Comptes des responsables de pôle, avec leur photo (null si pas de photo : l'appli affiche les initiales).
+            'managers' => array_values(array_map(fn (User $u) => $this->person($u), $pole->getManagers()->toArray())),
+        ];
+    }
+
+    /** @return array{id: ?int, name: string, prenom: string, nom: string, avatarUrl: ?string} */
+    private function person(User $u): array
+    {
+        return [
+            'id' => $u->getId(),
+            'name' => $u->getFullName(),
+            'prenom' => $u->getPrenom(),
+            'nom' => $u->getNom(),
+            'avatarUrl' => $this->avatars->urlFor($u),
         ];
     }
 
@@ -101,6 +122,8 @@ class VolunteerPresenter
             'taskCount' => count($this->list($content['tasks'] ?? [])),
             'requiredCount' => $required,
             'holders' => $holders['names'],
+            // Mêmes personnes, avec la photo des comptes (les noms saisis à la main n'en ont pas).
+            'holderPeople' => $holders['people'],
             'holderLabel' => $holders['label'],
             'filled' => $filled,
             'missing' => $required !== null ? max(0, $required - $filled) : null,
@@ -122,6 +145,7 @@ class VolunteerPresenter
                 'id' => $activity->isPublished() ? $activity->getId() : null,
                 'name' => $activity->getName(),
                 'holders' => $this->holders($activity)['names'],
+                'holderPeople' => $this->holders($activity)['people'],
                 'holderLabel' => $this->holders($activity)['label'],
             ] : null,
             'myMessage' => $mine?->getMessage(),
@@ -172,19 +196,23 @@ class VolunteerPresenter
     }
 
     /**
-     * @return array{names: list<string>, label: string}
+     * @return array{names: list<string>, label: string, people: list<array{name: string, prenom: string, nom: string, avatarUrl: ?string}>}
      */
     public function holders(VolunteerRole $role): array
     {
         $names = [];
         $sexes = [];
+        $people = [];
         foreach ($role->getAcceptedApplications() as $a) {
-            $names[] = self::shortName($a->getUser());
-            $sexes[] = $a->getUser()->getSexe();
+            $u = $a->getUser();
+            $names[] = self::shortName($u);
+            $sexes[] = $u->getSexe();
+            $people[] = ['name' => self::shortName($u), 'prenom' => $u->getPrenom(), 'nom' => $u->getNom(), 'avatarUrl' => $this->avatars->urlFor($u)];
         }
         foreach (self::splitNames($role->getManualNames()) as $n) {
             $names[] = $n;
             $sexes[] = null;
+            $people[] = ['name' => $n, 'prenom' => $n, 'nom' => '', 'avatarUrl' => null];
         }
 
         $noun = $role->isField() ? 'Responsable' : 'Référent';
@@ -197,7 +225,7 @@ class VolunteerPresenter
             $label = $base.(count($names) > 1 ? 's' : '');
         }
 
-        return ['names' => $names, 'label' => $label];
+        return ['names' => $names, 'label' => $label, 'people' => $people];
     }
 
     /** @return list<string> */

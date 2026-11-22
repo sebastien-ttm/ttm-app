@@ -54,7 +54,8 @@ class VolunteerController extends AbstractController
     {
         /** @var User $viewer */
         $viewer = $this->getUser();
-        $campaign = $this->campaigns->findVisible()[0] ?? null;
+        // Publiée, ou en aperçu pour un testeur désigné dans l'admin.
+        $campaign = $this->campaigns->findVisibleFor($viewer)[0] ?? null;
         if ($campaign === null) {
             return new JsonResponse(['campaign' => null]);
         }
@@ -325,10 +326,13 @@ class VolunteerController extends AbstractController
         return $out;
     }
 
+    /** Campagne publiée, ou en aperçu pour le testeur connecté. */
     private function findVisibleCampaignOr404(int $id): VolunteerCampaign
     {
+        /** @var User $viewer */
+        $viewer = $this->getUser();
         $campaign = $this->campaigns->find($id);
-        if ($campaign === null || !$campaign->isPublished()) {
+        if ($campaign === null || !$campaign->isVisibleTo($viewer)) {
             throw $this->createNotFoundException('Événement introuvable.');
         }
         return $campaign;
@@ -336,8 +340,10 @@ class VolunteerController extends AbstractController
 
     private function findVisibleRoleOr404(int $id): VolunteerRole
     {
+        /** @var User $viewer */
+        $viewer = $this->getUser();
         $role = $this->roles->find($id);
-        if ($role === null || !$role->isPublished() || !$role->getCampaign()->isPublished()) {
+        if ($role === null || !$role->isPublished() || !$role->getCampaign()->isVisibleTo($viewer)) {
             throw $this->createNotFoundException('Fiche introuvable.');
         }
         return $role;

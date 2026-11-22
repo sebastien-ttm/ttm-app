@@ -72,11 +72,45 @@ class VolunteerCampaign
     #[ORM\OrderBy(['position' => 'ASC', 'id' => 'ASC'])]
     private Collection $poles;
 
+    /**
+     * Testeurs : adhérents qui voient la campagne dans l'appli AVANT sa publication (aperçu), pour vérifier le rendu
+     * et le parcours de candidature. Sans effet une fois la campagne publiée (tout le monde la voit).
+     *
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class)]
+    #[ORM\JoinTable(name: 'volunteer_campaign_previewer')]
+    #[ORM\JoinColumn(name: 'campaign_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    private Collection $previewers;
+
     public function __construct()
     {
         $this->startsOn = new \DateTimeImmutable('today');
         $this->createdAt = new \DateTimeImmutable();
         $this->poles = new ArrayCollection();
+        $this->previewers = new ArrayCollection();
+    }
+
+    /** @return Collection<int, User> */
+    public function getPreviewers(): Collection { return $this->previewers; }
+    public function addPreviewer(User $u): self { if (!$this->previewers->contains($u)) { $this->previewers->add($u); } return $this; }
+    public function removePreviewer(User $u): self { $this->previewers->removeElement($u); return $this; }
+
+    public function isPreviewer(User $u): bool
+    {
+        foreach ($this->previewers as $p) {
+            if ($p->getId() === $u->getId()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Visible dans l'appli : publiée pour tous, ou en aperçu pour ses testeurs. */
+    public function isVisibleTo(User $u): bool
+    {
+        return $this->published || $this->isPreviewer($u);
     }
 
     public function getId(): ?int { return $this->id; }
