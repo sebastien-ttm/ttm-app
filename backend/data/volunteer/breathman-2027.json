@@ -251,7 +251,7 @@
                 "phase": "A",
                 "text": "Identifier les associations locales à associer (clubs sportifs, comités des fêtes, écoles)",
                 "due": "J-6 mois",
-                "links": "Recrutement, Jeunes & écoles"
+                "links": "Recrutement, Triathlon des écoles"
               },
               {
                 "phase": "A",
@@ -533,12 +533,6 @@
             "tasks": [
               {
                 "phase": "A",
-                "text": "Choisir la plateforme d'inscription et y saisir les courses et les tarifs",
-                "due": "J-9 mois",
-                "links": "Budget & Achats"
-              },
-              {
-                "phase": "A",
                 "text": "Ouvrir la plateforme d'inscription avec les tarifs et les paliers",
                 "due": "J-8 mois",
                 "links": "Budget & Achats"
@@ -563,6 +557,12 @@
               },
               {
                 "phase": "A",
+                "text": "Choisir la plateforme d'inscription et y saisir les courses et les tarifs",
+                "due": "J-9 mois",
+                "links": "Budget & Achats"
+              },
+              {
+                "phase": "A",
                 "text": "Répondre aux e-mails des concurrents",
                 "due": "En continu",
                 "links": ""
@@ -581,12 +581,6 @@
               },
               {
                 "phase": "P",
-                "text": "Faire imprimer et numéroter les dossards",
-                "due": "J-15",
-                "links": "Chronométrage"
-              },
-              {
-                "phase": "P",
                 "text": "Clôturer les inscriptions en ligne et éditer les listes de départ",
                 "due": "J-7",
                 "links": "Chronométrage"
@@ -602,6 +596,12 @@
                 "text": "Préparer les retraits groupés pour les clubs",
                 "due": "J-3",
                 "links": "Tissu local"
+              },
+              {
+                "phase": "P",
+                "text": "Faire imprimer et numéroter les dossards",
+                "due": "J-15",
+                "links": "Chronométrage"
               },
               {
                 "phase": "P",
@@ -773,15 +773,15 @@
               },
               {
                 "phase": "P",
-                "text": "Préparer les sacs de récompense",
-                "due": "J-7",
-                "links": "Partenaires"
-              },
-              {
-                "phase": "P",
                 "text": "Installer le podium",
                 "due": "Veille",
                 "links": "Montage & Démontage"
+              },
+              {
+                "phase": "P",
+                "text": "Préparer les sacs de récompense",
+                "due": "J-7",
+                "links": "Partenaires"
               },
               {
                 "phase": "O",
@@ -1207,12 +1207,6 @@
             "tasks": [
               {
                 "phase": "A",
-                "text": "Envoyer le dossier d'organisation à la ligue de triathlon",
-                "due": "J-5 mois",
-                "links": "Coordination courses"
-              },
-              {
-                "phase": "A",
                 "text": "Déposer les dossiers de manifestation sportive en préfecture",
                 "due": "J-4 mois",
                 "links": "Coordination courses"
@@ -1225,12 +1219,6 @@
               },
               {
                 "phase": "A",
-                "text": "Obtenir l'accord de la communauté de communes pour l'usage du site",
-                "due": "J-4 mois",
-                "links": "Implantation"
-              },
-              {
-                "phase": "A",
                 "text": "Obtenir les arrêtés de circulation et de stationnement de Revel et des communes traversées",
                 "due": "J-3 mois",
                 "links": "Parkings & circulation"
@@ -1240,6 +1228,18 @@
                 "text": "Demander l'autorisation de débit de boissons temporaire",
                 "due": "J-2 mois",
                 "links": "Buvette"
+              },
+              {
+                "phase": "A",
+                "text": "Envoyer le dossier d'organisation à la ligue de triathlon",
+                "due": "J-5 mois",
+                "links": "Coordination courses"
+              },
+              {
+                "phase": "A",
+                "text": "Obtenir l'accord de la communauté de communes pour l'usage du site",
+                "due": "J-4 mois",
+                "links": "Implantation"
               },
               {
                 "phase": "P",
@@ -1300,12 +1300,6 @@
               },
               {
                 "phase": "A",
-                "text": "Choisir un prestataire pour les motos ouvreuses",
-                "due": "J-4 mois",
-                "links": "Vélo par secteurs, Budget & Achats"
-              },
-              {
-                "phase": "A",
                 "text": "Rédiger le plan de sécurité et les procédures d'urgence, épreuve S du samedi soir comprise (19h-21h)",
                 "due": "J-3 mois",
                 "links": "Autorisation Admin."
@@ -1315,6 +1309,12 @@
                 "text": "Prévoir les radios et l'annuaire des postes",
                 "due": "J-2 mois",
                 "links": "Matériel & achats"
+              },
+              {
+                "phase": "A",
+                "text": "Choisir un prestataire pour les motos ouvreuses",
+                "due": "J-4 mois",
+                "links": "Vélo par secteurs, Budget & Achats"
               },
               {
                 "phase": "P",
@@ -1393,6 +1393,12 @@
               },
               {
                 "phase": "A",
+                "text": "Prévoir la prise de température de l'eau (port de la combinaison)",
+                "due": "J-1 mois",
+                "links": "Coordination courses"
+              },
+              {
+                "phase": "A",
                 "text": "Prévoir le matériel : embarcations, bouées, rubalise",
                 "due": "J-2 mois",
                 "links": "Matériel & achats"
@@ -1402,12 +1408,6 @@
                 "text": "Recruter des bénévoles diplômés pour la sécurité nautique",
                 "due": "J-2 mois",
                 "links": "Recrutement"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir la prise de température de l'eau (port de la combinaison)",
-                "due": "J-1 mois",
-                "links": "Coordination courses"
               },
               {
                 "phase": "P",
@@ -1522,14 +1522,14 @@
               },
               {
                 "phase": "P",
-                "text": "Marquer les parcours au sol",
-                "due": "J-2",
+                "text": "Baliser les parcours (fléchage, cônes)",
+                "due": "Veille",
                 "links": "Signalétique"
               },
               {
                 "phase": "P",
-                "text": "Baliser les parcours (fléchage, cônes)",
-                "due": "Veille",
+                "text": "Marquer les parcours au sol",
+                "due": "J-2",
                 "links": "Signalétique"
               },
               {
@@ -1986,12 +1986,6 @@
               },
               {
                 "phase": "P",
-                "text": "Distribuer des flyers aux riverains",
-                "due": "J-15",
-                "links": "Parkings & circulation"
-              },
-              {
-                "phase": "P",
                 "text": "Envoyer le plan définitif à tous les pôles",
                 "due": "J-7",
                 "links": "Tous les pôles"
@@ -2001,6 +1995,12 @@
                 "text": "Repérer le site et marquer les emplacements au sol",
                 "due": "J-3",
                 "links": "Montage & Démontage"
+              },
+              {
+                "phase": "P",
+                "text": "Distribuer des flyers aux riverains",
+                "due": "J-15",
+                "links": "Parkings & circulation"
               },
               {
                 "phase": "P",
@@ -2153,6 +2153,18 @@
                 "links": "Budget & Achats"
               },
               {
+                "phase": "A",
+                "text": "faire un inventaire écrit du garage club",
+                "due": "",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "prévoir un frigo supplémentaire pour le ravito d'arrivée + bénévole",
+                "due": "",
+                "links": ""
+              },
+              {
                 "phase": "P",
                 "text": "Réceptionner les livraisons",
                 "due": "J-3 à la veille",
@@ -2296,18 +2308,6 @@
               },
               {
                 "phase": "A",
-                "text": "Définir le plan du parc et les entrées et sorties propres à chaque course",
-                "due": "J-2 mois",
-                "links": "Coordination courses"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir la consigne, le vestiaire féminin et la penalty box",
-                "due": "J-2 mois",
-                "links": "Implantation, Coordination courses"
-              },
-              {
-                "phase": "A",
                 "text": "Organiser le regroupement des clubs dans le parc (offre clubs)",
                 "due": "J-1 mois",
                 "links": "Tissu local"
@@ -2317,6 +2317,18 @@
                 "text": "Organiser la surveillance du parc dans la nuit de samedi à dimanche",
                 "due": "J-1 mois",
                 "links": "Planning & rotations"
+              },
+              {
+                "phase": "A",
+                "text": "Définir le plan du parc et les entrées et sorties propres à chaque course",
+                "due": "J-2 mois",
+                "links": "Coordination courses"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir la consigne, le vestiaire féminin et la penalty box",
+                "due": "J-2 mois",
+                "links": "Implantation, Coordination courses"
               },
               {
                 "phase": "P",
@@ -2341,12 +2353,6 @@
                 "text": "Gérer les rotations du parc entre les épreuves",
                 "due": "Samedi et dimanche",
                 "links": "Coordination courses"
-              },
-              {
-                "phase": "O",
-                "text": "Surveiller le parc pendant la nuit",
-                "due": "Nuit de samedi",
-                "links": ""
               }
             ]
           }
@@ -2558,7 +2564,7 @@
               },
               {
                 "phase": "A",
-                "text": "Prévoir des barrières penchées et une plaque dure sur l'arrivée (arrivée en montée ?)",
+                "text": "Prévoir des barrières penchées et le branding en plaque dure pour l'arrivée (arrivée en montée ?)",
                 "due": "J-3 mois",
                 "links": "Matériel & achats"
               },
@@ -2633,13 +2639,13 @@
               },
               {
                 "phase": "A",
-                "text": "Prévoir un écran géant et des transats pour suivre le départ natation filmé, comme à l'Ekiden",
+                "text": "Prévoir un écran géant et des transats pour suivre le départ natation filmé",
                 "due": "J-3 mois",
                 "links": "Photo & vidéo, Matériel & achats"
               },
               {
                 "phase": "A",
-                "text": "Demander plus d'oriflammes Breathman à la mairie et à la Région Occitanie",
+                "text": "Demander des oriflammes",
                 "due": "J-3 mois",
                 "links": "Tissu local, Signalétique"
               },
@@ -2736,7 +2742,7 @@
               },
               {
                 "phase": "A",
-                "text": "Acheter des parasols et des transats Breathman",
+                "text": "Acheter des parasols et des transats Breathman / mange debout",
                 "due": "J-2 mois",
                 "links": "Budget & Achats"
               },
@@ -2754,7 +2760,7 @@
               },
               {
                 "phase": "P",
-                "text": "Installer la buvette",
+                "text": "Installer la buvette (nouveauté un barnum en plus pour les friteuses / plancha",
                 "due": "Veille",
                 "links": "Montage & Démontage"
               },
@@ -2784,7 +2790,7 @@
               },
               {
                 "phase": "O",
-                "text": "Centraliser les objets trouvés à la buvette",
+                "text": "Centraliser les objets trouvés à la buvette et séparé J1 et J2",
                 "due": "Samedi et dimanche",
                 "links": "Animations & speakers"
               }
@@ -2883,13 +2889,13 @@
               },
               {
                 "phase": "O",
-                "text": "Servir le repas du samedi soir, de 18h30 à 20h",
+                "text": "Servir le repas du samedi soir, de 20h à 23h",
                 "due": "Samedi soir",
                 "links": "Planning & rotations"
               },
               {
                 "phase": "O",
-                "text": "Ranger et nettoyer, bénévoles libérés à 22h au plus tard",
+                "text": "Ranger et nettoyer, bénévoles libérés à 23h au plus tard",
                 "due": "Samedi soir",
                 "links": "Planning & rotations"
               }
@@ -3437,20 +3443,38 @@
             "tasks": [
               {
                 "phase": "A",
+                "text": "Récupération du listing des adhérents",
+                "due": "J-6 mois",
+                "links": "Voir avec Seb pour les droits sur le document"
+              },
+              {
+                "phase": "A",
+                "text": "Mise à jour/ Evolution de la plateforme si besoin",
+                "due": "J-6 mois",
+                "links": "Fabien"
+              },
+              {
+                "phase": "A",
+                "text": "Création d'un formulaire pour les besoins spécifiques (permis et conduire et brevet de natation)",
+                "due": "J-6 mois",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Faire les listes des bénévoles avec les brevets de natation et les motards à part",
+                "due": "J-6 mois",
+                "links": ""
+              },
+              {
+                "phase": "A",
                 "text": "Recenser les besoins en bénévoles par pôle et par créneau",
-                "due": "J-4 mois",
+                "due": "J-4 mois / -2 mois",
                 "links": "Tous les pôles"
               },
               {
                 "phase": "A",
-                "text": "Saisir les postes, les créneaux et les effectifs de chaque pôle sur la plateforme d'inscription des bénévoles",
-                "due": "J-4 mois",
-                "links": "Planning & rotations"
-              },
-              {
-                "phase": "A",
                 "text": "Lancer la campagne de recrutement (club, associations, réseaux sociaux)",
-                "due": "J-3 mois",
+                "due": "J-4 mois",
                 "links": "Réseaux & presse, Tissu local"
               },
               {
@@ -3461,14 +3485,32 @@
               },
               {
                 "phase": "A",
-                "text": "Relancer les adhérents qui ne se sont pas positionnés",
-                "due": "J-2 mois",
+                "text": "Suivre les inscriptions des bénévoles",
+                "due": "En continu",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "Suivre les inscriptions des bénévoles",
-                "due": "En continu",
+                "text": "Saisir les postes, les créneaux et les effectifs de chaque pôle sur la plateforme d'inscription des bénévoles",
+                "due": "J-4 mois",
+                "links": "Planning & rotations"
+              },
+              {
+                "phase": "A",
+                "text": "Relancer les adhérents par mail qui ne se sont pas positionnés",
+                "due": "J-4 mois",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Relancer les adhérents par SMS qui ne se sont pas positionnés",
+                "due": "J-3 mois",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Relancer les adhérents aux entraiements, mail, SMS,...",
+                "due": "J-2 mois / 1 mois",
                 "links": ""
               },
               {
@@ -3526,6 +3568,18 @@
             ],
             "gain": "Une vue sur toute l'organisation",
             "tasks": [
+              {
+                "phase": "A",
+                "text": "Mise en place des documents utiles en partage sur Google drive",
+                "due": "M-6",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Faire un doc pour l'inscription à la course XXS bénévoles et adhérents (si toujours d'actualité que les bénévolessoient autorisés à partiper à une course)",
+                "due": "M-3",
+                "links": "Voir avec l'orga"
+              },
               {
                 "phase": "A",
                 "text": "Construire le planning des bénévoles par créneau",
@@ -3597,6 +3651,12 @@
             "tasks": [
               {
                 "phase": "A",
+                "text": "Choisir entre traiteur et repas préparés par des bénévoles",
+                "due": "J-4/5 mois",
+                "links": "Budget & Achats"
+              },
+              {
+                "phase": "A",
                 "text": "Choisir le ou les lieux d'hébergement",
                 "due": "J-3 mois",
                 "links": "Budget & Achats"
@@ -3609,15 +3669,15 @@
               },
               {
                 "phase": "A",
-                "text": "Choisir entre traiteur et repas préparés par des bénévoles",
-                "due": "J-2 mois",
-                "links": "Budget & Achats"
-              },
-              {
-                "phase": "A",
                 "text": "Organiser l'hébergement des arbitres, des prestataires et des bénévoles",
                 "due": "J-2 mois",
                 "links": "Coordination courses"
+              },
+              {
+                "phase": "P",
+                "text": "Prévoir le repas du vendredi soir (si c'est pizza ou autre)",
+                "due": "J-2/3 semaines",
+                "links": "Budget & Achats"
               },
               {
                 "phase": "P",
@@ -3678,7 +3738,13 @@
             "tasks": [
               {
                 "phase": "A",
-                "text": "Commander les t-shirts des bénévoles",
+                "text": "Préparer le mail avec les dates pour que tous connaissent le week end à réserver (explications de la ptf et lien vers esportiu)",
+                "due": "J-6 mois",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Commander les t-shirts des bénévoles (et vérifier les sponsors)",
                 "due": "J-2 mois",
                 "links": "Budget & Achats, Partenaires"
               },
@@ -3720,8 +3786,26 @@
               },
               {
                 "phase": "O",
-                "text": "Organiser le moment de remerciement des bénévoles",
+                "text": "Organiser le moment de remerciement des bénévoles - Communiquer assez tôt le lieu et date",
                 "due": "J+3",
+                "links": "Demander l'accès à Seb l'accès à la BAL"
+              },
+              {
+                "phase": "O",
+                "text": "Questionnaire de satifaction bénévoles affectations",
+                "due": "J+7/15",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Questionnaire de satifaction bénévoles repas, logements",
+                "due": "J+7/15",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Mettre les factures dans le pôle facture (si nécessaire)",
+                "due": "J+7/15",
                 "links": ""
               }
             ]
@@ -3828,21 +3912,9 @@
               },
               {
                 "phase": "A",
-                "text": "Créer l'affiche de l'événement",
-                "due": "J-6 mois",
-                "links": ""
-              },
-              {
-                "phase": "A",
-                "text": "Trouver des ambassadeurs pour l'événement",
-                "due": "J-5 mois",
-                "links": "Partenaires"
-              },
-              {
-                "phase": "A",
-                "text": "Lancer des campagnes de publicité (radio, journaux, réseaux sociaux)",
-                "due": "J-4 à J-1 mois",
-                "links": "Budget & Achats"
+                "text": "Animer les réseaux sociaux (ouverture des inscriptions, paliers tarifaires, portraits)",
+                "due": "En continu",
+                "links": "Inscriptions"
               },
               {
                 "phase": "A",
@@ -3852,21 +3924,33 @@
               },
               {
                 "phase": "A",
+                "text": "Créer l'affiche de l'événement",
+                "due": "J-6 mois",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Créer les visuels et les contentus pour les réseaux sociaux",
+                "due": "En continu",
+                "links": ""
+              },
+              {
+                "phase": "A",
                 "text": "Envoyer des campagnes d'e-mails aux clubs et aux anciens participants",
                 "due": "À chaque palier",
                 "links": "Inscriptions, Tissu local"
               },
               {
                 "phase": "A",
-                "text": "Animer les réseaux sociaux (ouverture des inscriptions, paliers tarifaires, portraits)",
-                "due": "En continu",
-                "links": "Inscriptions"
+                "text": "Lancer des campagnes de publicité (radio, journaux, réseaux sociaux)",
+                "due": "J-4 à J-1 mois",
+                "links": "Budget & Achats"
               },
               {
                 "phase": "A",
-                "text": "Créer les visuels et les contenus pour les réseaux sociaux",
-                "due": "En continu",
-                "links": ""
+                "text": "Trouver des ambassadeurs pour l'événement",
+                "due": "J-5 mois",
+                "links": "Partenaires"
               },
               {
                 "phase": "A",
@@ -3882,15 +3966,15 @@
               },
               {
                 "phase": "P",
-                "text": "Envoyer le guide de course aux participants",
-                "due": "J-15",
-                "links": "Coordination courses"
-              },
-              {
-                "phase": "P",
                 "text": "Publier les infos pratiques (accès, horaires, parkings)",
                 "due": "J-7",
                 "links": "Parkings & circulation"
+              },
+              {
+                "phase": "P",
+                "text": "Envoyer le guide de course aux participants",
+                "due": "J-15",
+                "links": "Coordination courses"
               },
               {
                 "phase": "O",

@@ -196,7 +196,7 @@ export default function VolunteerRoleScreen() {
               {c.team ? <Text style={styles.p}>Tu encadres : {c.team}</Text> : null}
               {role.activity && role.activity.holders.length > 0 ? (
                 <Text style={styles.p}>
-                  Tu rends compte à {role.activity.holders.join(', ')}, {role.activity.holderLabel.toLowerCase()} de l'activité {role.activity.name}.
+                  Tu rends compte à {role.activity.holders.join(', ')}, positionné·e(s) sur l'activité {role.activity.name}.
                 </Text>
               ) : c.reportsTo ? (
                 <Text style={styles.p}>Tu rends compte à : {c.reportsTo}</Text>

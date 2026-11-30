@@ -7,8 +7,8 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Positionnement d'un adhérent sur une fiche de bénévolat, ou directement sur un pôle sans choisir d'activité
- * (`role` null : les responsables l'orienteront). Un adhérent peut se positionner sur plusieurs fiches et plusieurs
+ * Positionnement d'un adhérent sur une fiche de bénévolat, ou directement sur un pôle comme bénévole en renfort des
+ * référent·es (`role` null), en complément d'une activité ou à la place. Un adhérent peut se positionner sur plusieurs fiches et plusieurs
  * pôles, une seule fois par fiche et une seule fois « au pôle ». Cycle : en attente → validée ou déclinée par un
  * responsable du pôle (ou un admin). `assignedBy` est renseigné quand un responsable a affecté l'adhérent
  * directement (candidature créée validée).
@@ -138,7 +138,7 @@ class VolunteerApplication
 
     /** Libellés admin. */
     public function getPoleName(): string { return $this->pole->getName(); }
-    public function getRoleLabel(): string { return $this->role !== null ? (string) $this->role : 'Pôle (sans activité choisie)'; }
+    public function getRoleLabel(): string { return $this->role !== null ? (string) $this->role : 'Bénévole du pôle (renfort)'; }
 
     /** Libellé court de ce que vise la candidature : la fiche, ou le pôle. */
     public function getTargetName(): string

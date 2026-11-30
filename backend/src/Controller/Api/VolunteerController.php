@@ -150,7 +150,8 @@ class VolunteerController extends AbstractController
     }
 
     /**
-     * Candidater à un pôle sans choisir d'activité (les responsables orienteront l'adhérent). JSON : { message? }.
+     * Candidater à un pôle comme bénévole, en renfort des référent·es (en complément d'une activité ou à la place).
+     * JSON : { message? }.
      * Renvoie le pôle avec l'état de la candidature.
      */
     #[Route('/poles/{id}/application', methods: ['POST'], requirements: ['id' => '\d+'])]
@@ -184,7 +185,7 @@ class VolunteerController extends AbstractController
         $this->webPush->notifyUsers(
             $this->managerIds($pole, $viewer),
             sprintf('%s : nouvelle candidature', $pole->getCampaign()->getName()),
-            sprintf('%s souhaite rejoindre le pôle %s (activité à définir).', $viewer->getFullName(), $pole->getName()),
+            sprintf('%s souhaite rejoindre le pôle %s comme bénévole, en renfort.', $viewer->getFullName(), $pole->getName()),
             '/volunteer/manage',
             'volunteer-manage',
         );

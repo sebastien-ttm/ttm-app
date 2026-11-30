@@ -44,6 +44,7 @@ class VolunteerImportCommand extends Command
         $this
             ->addArgument('file', InputArgument::REQUIRED, 'Chemin du fichier JSON (ex. data/volunteer/breathman-2027.json)')
             ->addOption('overwrite', null, InputOption::VALUE_NONE, 'Réécrit le contenu des fiches déjà présentes')
+            ->addOption('sync-tasks', null, InputOption::VALUE_NONE, 'Met à jour uniquement les tâches des activités déjà présentes (reprises du classeur)')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Affiche ce qui serait fait sans écrire');
     }
 
@@ -52,7 +53,9 @@ class VolunteerImportCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $path = (string) $input->getArgument('file');
         $overwrite = (bool) $input->getOption('overwrite');
+        $syncTasks = (bool) $input->getOption('sync-tasks');
         $dryRun = (bool) $input->getOption('dry-run');
+        $tasksSynced = 0;
 
         if (!is_file($path)) {
             $io->error(sprintf('Fichier introuvable : %s', $path));
@@ -140,6 +143,16 @@ class VolunteerImportCommand extends Command
                             $pendingLinks[] = [$role, trim((string) $roleData['activity'])];
                         }
                     }
+                    // --sync-tasks : seules les tâches sont reprises (textes, noms, case publiée… intacts).
+                    if (!$isNew && !$overwrite && $syncTasks && $kind === VolunteerRole::KIND_ACTIVITY
+                        && is_array($roleData['content']['tasks'] ?? null)) {
+                        $content = $role->getContent();
+                        if (($content['tasks'] ?? null) !== $roleData['content']['tasks']) {
+                            $content['tasks'] = $roleData['content']['tasks'];
+                            $role->setContent($content);
+                            $tasksSynced++;
+                        }
+                    }
                     if ($kind === VolunteerRole::KIND_ACTIVITY) {
                         $activitiesByName[$role->getName()] = $role;
                     }
@@ -165,6 +178,9 @@ class VolunteerImportCommand extends Command
             $io->text(sprintf('Fiches réécrites : %d', $updated));
         }
         $io->text(sprintf('Descriptions de pôle renseignées : %d', $poleDescriptions));
+        if ($syncTasks) {
+            $io->text(sprintf('Activités dont les tâches ont été mises à jour : %d', $tasksSynced));
+        }
 
         if ($dryRun) {
             $io->note('Simulation : rien n\'a été enregistré.');

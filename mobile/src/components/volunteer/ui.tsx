@@ -82,7 +82,7 @@ export function HoldersBadge({ role }: { role: VolunteerRoleSummary }) {
   let extra = '';
   if (role.kind === 'activity' && role.needsPartner) extra = ' · binôme recherché';
   if (role.kind === 'field' && role.missing) extra = ` · encore ${role.missing} à pourvoir`;
-  const label = role.kind === 'field' ? `En place : ${names}` : `${role.holderLabel} : ${names}`;
+  const label = `${role.holderLabel} : ${names}`;
   return (
     <View style={[styles.badge, { backgroundColor: extra ? VOL.sun : VOL.teal }]}>
       <Text style={[styles.badgeLabel, { color: VOL.navy }]}>{label + extra}</Text>

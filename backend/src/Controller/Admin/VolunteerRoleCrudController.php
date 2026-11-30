@@ -51,7 +51,7 @@ class VolunteerRoleCrudController extends AbstractCrudController
         yield IntegerField::new('requiredCount', 'Nb requis')
             ->setRequired(false)
             ->setHelp('Responsables terrain surtout : nombre de personnes recherchées.');
-        yield TextField::new('manualNames', 'Déjà en place (saisie libre)')
+        yield TextField::new('manualNames', 'Bénévoles déjà positionnés (saisie libre)')
             ->setRequired(false)
             ->setHelp('Prénoms séparés par des virgules, affichés tels quels. Préférez l\'affectation d\'un compte dans l\'appli.');
         yield AssociationField::new('activity', 'Activité de rattachement')

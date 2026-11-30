@@ -13,9 +13,9 @@ use App\Service\AvatarService;
  * Mise en forme JSON des campagnes de bénévolat pour l'appli : fiches, personnes en place, accord
  * « référent / référente » et état des candidatures de l'adhérent connecté.
  *
- * Personnes en place = candidatures validées (prénom + initiale du nom) + noms saisis à la main sur la fiche.
- * Accord : masculin dès qu'un homme est en place, féminin si toutes les personnes en place sont des femmes
- * connues (sexe de la fiche adhérent), écriture inclusive sinon (noms saisis à la main, sexe non renseigné).
+ * Bénévoles déjà positionnés = candidatures validées (prénom + initiale du nom) + noms saisis à la main sur la fiche.
+ * Accord : masculin dès qu'un homme est positionné, féminin si toutes les personnes sont des femmes connues (sexe de
+ * la fiche adhérent), écriture inclusive sinon (noms saisis à la main, sexe non renseigné).
  */
 class VolunteerPresenter
 {
@@ -238,15 +238,12 @@ class VolunteerPresenter
             $people[] = ['name' => $n, 'prenom' => $n, 'nom' => '', 'avatarUrl' => null];
         }
 
-        $noun = $role->isField() ? 'Responsable' : 'Référent';
-        if ($role->isField()) {
-            $label = $noun.(count($names) > 1 ? 's' : '');
-        } else {
-            $male = in_array('m', $sexes, true);
-            $allFemale = $sexes !== [] && count(array_filter($sexes, static fn ($s) => $s === 'f')) === count($sexes);
-            $base = $male ? 'Référent' : ($allFemale ? 'Référente' : 'Référent·e');
-            $label = $base.(count($names) > 1 ? 's' : '');
-        }
+        // « Déjà positionné(e)s », accordé : masculin dès qu'un homme est positionné, féminin si toutes les personnes
+        // sont des femmes connues, écriture inclusive sinon (noms saisis à la main, sexe non renseigné).
+        $male = in_array('m', $sexes, true);
+        $allFemale = $sexes !== [] && count(array_filter($sexes, static fn ($s) => $s === 'f')) === count($sexes);
+        $base = $male ? 'Déjà positionné' : ($allFemale ? 'Déjà positionnée' : 'Déjà positionné·e');
+        $label = $base.(count($names) > 1 ? 's' : '');
 
         return ['names' => $names, 'label' => $label, 'people' => $people];
     }

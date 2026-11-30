@@ -49,7 +49,7 @@ class VolunteerApplicationCrudController extends AbstractCrudController
     {
         yield AssociationField::new('user', 'Adhérent')->hideWhenUpdating();
         yield TextField::new('poleName', 'Pôle')->hideOnForm()->setSortable(false);
-        // Fiche visée, ou « Pôle (sans activité choisie) » pour une candidature au pôle.
+        // Fiche visée, ou « Bénévole du pôle (renfort) » pour une candidature au pôle.
         yield TextField::new('roleLabel', 'Fiche')->hideOnForm()->setSortable(false);
         yield ChoiceField::new('status', 'Statut')
             ->setChoices(self::STATUS_CHOICES)

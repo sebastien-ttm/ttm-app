@@ -61,7 +61,7 @@ export default function VolunteerMineScreen() {
               <Text style={styles.kicker}>
                 {item.role === null ? 'Candidature au pôle' : item.role.kind === 'field' ? 'Responsable terrain' : 'Activité'} · Pôle {item.pole.name}
               </Text>
-              <Text style={styles.name}>{item.role?.name ?? 'Activité à définir avec les responsables'}</Text>
+              <Text style={styles.name}>{item.role?.name ?? 'Bénévole du pôle, en renfort des référent·es'}</Text>
               <StatusChip status={item.status} />
               {item.assigned ? <Text style={styles.meta}>Ajouté(e) par un responsable du pôle</Text> : null}
               {item.message ? <Text style={styles.meta}>Ton message : « {item.message} »</Text> : null}

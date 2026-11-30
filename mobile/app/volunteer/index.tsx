@@ -112,6 +112,9 @@ export default function VolunteerHomeScreen() {
               <Bullet text="Engagement sur plusieurs mois, surtout depuis chez toi" />
               <Bullet text="Tu prépares, tu décides et tu rends compte aux responsables de ton pôle" />
               <Bullet text="Le week-end, tu pilotes ton activité" />
+              <Text style={styles.twoAlt}>
+                En complément, ou à la place : rejoins un pôle comme bénévole, en renfort de ses référent·es, pour un engagement plus souple.
+              </Text>
             </View>
             <View style={styles.twoCol}>
               <Text style={styles.twoTitle}><Text style={{ color: VOL.coral }}>●</Text> Responsable terrain</Text>
@@ -131,7 +134,7 @@ export default function VolunteerHomeScreen() {
             + 'Il est piloté par deux responsables de pôle. Une activité est une mission précise au sein d\'un pôle, '
             + 'comme le chronométrage ou la buvette. Elle est confiée à un·e ou plusieurs référent·es. '
             + `${campaign.stats.activities} activités réparties en ${campaign.stats.poles} pôles. `
-            + 'Tu hésites ? Rejoins un pôle sans choisir d\'activité : ses responsables t\'orienteront.'
+            + 'En complément d\'une activité, ou à la place, tu peux aussi rejoindre un pôle comme bénévole, en renfort des référent·es.'
           }
         />
         {campaign.poles.map((pole) => (
@@ -192,8 +195,9 @@ export default function VolunteerHomeScreen() {
 }
 
 /**
- * Candidature au pôle sans choisir d'activité : l'adhérent veut aider ce pôle, les responsables l'orienteront
- * ensuite vers une activité. Affiche aussi les membres déjà acceptés au pôle (activité à définir).
+ * Candidature au pôle comme bénévole, en renfort des référent·es : en complément d'une activité (on peut être
+ * référent·e et bénévole d'un autre pôle) ou à la place, pour un engagement plus souple. Affiche aussi les
+ * bénévoles déjà acceptés au pôle.
  */
 function PoleJoin({ pole, onChanged }: { pole: VolunteerPoleForViewer; onChanged: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
@@ -233,7 +237,7 @@ function PoleJoin({ pole, onChanged }: { pole: VolunteerPoleForViewer; onChanged
     <View style={styles.join}>
       {pole.members.length > 0 && (
         <View>
-          <Text style={styles.poleManagers}>Déjà dans le pôle (activité à définir)</Text>
+          <Text style={styles.poleManagers}>Bénévoles du pôle, en renfort</Text>
           <PeopleRow people={pole.members} size={36} />
         </View>
       )}
@@ -268,7 +272,7 @@ function PoleJoin({ pole, onChanged }: { pole: VolunteerPoleForViewer; onChanged
         ) : (
           <Pressable onPress={() => setOpen(true)} style={styles.joinOutline}>
             <Ionicons name="hand-left-outline" size={16} color={VOL.navy} />
-            <Text style={styles.joinOutlineLabel}>Rejoindre ce pôle sans choisir d'activité</Text>
+            <Text style={styles.joinOutlineLabel}>Rejoindre ce pôle comme bénévole, en renfort</Text>
           </Pressable>
         )
       ) : null}
@@ -337,6 +341,7 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: '800', color: VOL.navy, marginBottom: 10 },
   two: { gap: 10 },
   twoCol: { backgroundColor: VOL.cream, borderRadius: 10, padding: 12 },
+  twoAlt: { fontSize: 12.5, color: VOL.navy, marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderTopColor: VOL.border, fontStyle: 'italic' },
   twoTitle: { fontSize: 15, fontWeight: '800', color: VOL.navy, marginBottom: 4 },
   twoText: { fontSize: 13.5, color: VOL.navy, marginBottom: 4 },
   bullet: { fontSize: 13, color: VOL.navy, marginTop: 2 },

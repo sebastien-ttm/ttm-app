@@ -116,7 +116,7 @@ function ApplicationCard({ a, busy, onDecide }: { a: VolunteerApplication; busy:
     <View style={[styles.card, busy && { opacity: 0.6 }]}>
       <Text style={styles.kicker}>
         {a.role === null
-          ? `Pôle ${a.pole.name} · activité à définir`
+          ? `Pôle ${a.pole.name} · bénévole en renfort`
           : `${a.role.kind === 'field' ? 'Responsable terrain' : 'Activité'} · ${a.role.name}`}
       </Text>
       <Text style={styles.name}>{a.user?.fullName}</Text>
