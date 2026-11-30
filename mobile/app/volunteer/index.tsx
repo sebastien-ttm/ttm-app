@@ -133,7 +133,7 @@ export default function VolunteerHomeScreen() {
             'Un pôle regroupe tout un domaine de l\'organisation (les courses, la sécurité, le site, les bénévoles…). '
             + 'Il est piloté par deux responsables de pôle. Une activité est une mission précise au sein d\'un pôle, '
             + 'comme le chronométrage ou la buvette. Elle est confiée à un·e ou plusieurs référent·es. '
-            + `${campaign.stats.activities} activités réparties en ${campaign.stats.poles} pôles. `
+            + `Seules les activités où il manque encore du monde sont affichées : ${campaign.stats.activities} activités, réparties en ${campaign.stats.poles} pôles. `
             + 'En complément d\'une activité, ou à la place, tu peux aussi rejoindre un pôle comme bénévole, en renfort des référent·es.'
           }
         />
