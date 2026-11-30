@@ -2154,13 +2154,13 @@
               },
               {
                 "phase": "A",
-                "text": "faire un inventaire écrit du garage club",
+                "text": "Faire un inventaire écrit du garage du club",
                 "due": "",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "prévoir un frigo supplémentaire pour le ravito d'arrivée + bénévole",
+                "text": "Prévoir un frigo supplémentaire et un bénévole pour le ravito d'arrivée",
                 "due": "",
                 "links": ""
               },
@@ -2742,7 +2742,7 @@
               },
               {
                 "phase": "A",
-                "text": "Acheter des parasols et des transats Breathman / mange debout",
+                "text": "Acheter des parasols, des transats Breathman et des mange-debout",
                 "due": "J-2 mois",
                 "links": "Budget & Achats"
               },
@@ -2760,7 +2760,7 @@
               },
               {
                 "phase": "P",
-                "text": "Installer la buvette (nouveauté un barnum en plus pour les friteuses / plancha",
+                "text": "Installer la buvette (nouveauté : un barnum en plus pour les friteuses et la plancha)",
                 "due": "Veille",
                 "links": "Montage & Démontage"
               },
@@ -2790,7 +2790,7 @@
               },
               {
                 "phase": "O",
-                "text": "Centraliser les objets trouvés à la buvette et séparé J1 et J2",
+                "text": "Centraliser les objets trouvés à la buvette, en séparant samedi et dimanche",
                 "due": "Samedi et dimanche",
                 "links": "Animations & speakers"
               }
@@ -3443,19 +3443,19 @@
             "tasks": [
               {
                 "phase": "A",
-                "text": "Récupération du listing des adhérents",
+                "text": "Récupérer le listing des adhérents",
                 "due": "J-6 mois",
                 "links": "Voir avec Seb pour les droits sur le document"
               },
               {
                 "phase": "A",
-                "text": "Mise à jour/ Evolution de la plateforme si besoin",
+                "text": "Mettre à jour et faire évoluer la plateforme si besoin",
                 "due": "J-6 mois",
                 "links": "Fabien"
               },
               {
                 "phase": "A",
-                "text": "Création d'un formulaire pour les besoins spécifiques (permis et conduire et brevet de natation)",
+                "text": "Créer un formulaire pour les besoins spécifiques (permis de conduire, brevet de natation)",
                 "due": "J-6 mois",
                 "links": ""
               },
@@ -3497,19 +3497,19 @@
               },
               {
                 "phase": "A",
-                "text": "Relancer les adhérents par mail qui ne se sont pas positionnés",
+                "text": "Relancer par mail les adhérents qui ne se sont pas positionnés",
                 "due": "J-4 mois",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "Relancer les adhérents par SMS qui ne se sont pas positionnés",
+                "text": "Relancer par SMS les adhérents qui ne se sont pas positionnés",
                 "due": "J-3 mois",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "Relancer les adhérents aux entraiements, mail, SMS,...",
+                "text": "Relancer les adhérents aux entraînements, par mail et par SMS",
                 "due": "J-2 mois / 1 mois",
                 "links": ""
               },
@@ -3570,13 +3570,13 @@
             "tasks": [
               {
                 "phase": "A",
-                "text": "Mise en place des documents utiles en partage sur Google drive",
+                "text": "Mettre les documents utiles en partage sur Google Drive",
                 "due": "M-6",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "Faire un doc pour l'inscription à la course XXS bénévoles et adhérents (si toujours d'actualité que les bénévolessoient autorisés à partiper à une course)",
+                "text": "Faire un document pour l'inscription à la course XXS bénévoles et adhérents (si les bénévoles sont toujours autorisés à participer à une course)",
                 "due": "M-3",
                 "links": "Voir avec l'orga"
               },
@@ -3738,13 +3738,13 @@
             "tasks": [
               {
                 "phase": "A",
-                "text": "Préparer le mail avec les dates pour que tous connaissent le week end à réserver (explications de la ptf et lien vers esportiu)",
+                "text": "Préparer le mail des dates pour que chacun réserve le week-end (explications sur la plateforme et lien vers esportiu)",
                 "due": "J-6 mois",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "Commander les t-shirts des bénévoles (et vérifier les sponsors)",
+                "text": "Commander les t-shirts des bénévoles (et vérifier les logos des sponsors)",
                 "due": "J-2 mois",
                 "links": "Budget & Achats, Partenaires"
               },
@@ -3786,25 +3786,25 @@
               },
               {
                 "phase": "O",
-                "text": "Organiser le moment de remerciement des bénévoles - Communiquer assez tôt le lieu et date",
+                "text": "Organiser le moment de remerciement des bénévoles et en communiquer tôt le lieu et la date",
                 "due": "J+3",
-                "links": "Demander l'accès à Seb l'accès à la BAL"
+                "links": "Demander à Seb l'accès à la BAL"
               },
               {
                 "phase": "O",
-                "text": "Questionnaire de satifaction bénévoles affectations",
+                "text": "Envoyer aux bénévoles un questionnaire de satisfaction sur les affectations",
                 "due": "J+7/15",
                 "links": ""
               },
               {
                 "phase": "O",
-                "text": "Questionnaire de satifaction bénévoles repas, logements",
+                "text": "Envoyer aux bénévoles un questionnaire de satisfaction sur les repas et les logements",
                 "due": "J+7/15",
                 "links": ""
               },
               {
                 "phase": "O",
-                "text": "Mettre les factures dans le pôle facture (si nécessaire)",
+                "text": "Classer les factures dans le dossier factures (si nécessaire)",
                 "due": "J+7/15",
                 "links": ""
               }
@@ -3930,7 +3930,7 @@
               },
               {
                 "phase": "A",
-                "text": "Créer les visuels et les contentus pour les réseaux sociaux",
+                "text": "Créer les visuels et les contenus pour les réseaux sociaux",
                 "due": "En continu",
                 "links": ""
               },
