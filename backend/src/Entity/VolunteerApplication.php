@@ -7,9 +7,11 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * Positionnement d'un adhérent sur une fiche de bénévolat. Un adhérent peut se positionner sur plusieurs fiches,
- * une seule fois par fiche. Cycle : en attente → validée ou déclinée par un responsable du pôle (ou un admin).
- * `assignedBy` est renseigné quand un responsable a affecté l'adhérent directement (candidature créée validée).
+ * Positionnement d'un adhérent sur une fiche de bénévolat, ou directement sur un pôle sans choisir d'activité
+ * (`role` null : les responsables l'orienteront). Un adhérent peut se positionner sur plusieurs fiches et plusieurs
+ * pôles, une seule fois par fiche et une seule fois « au pôle ». Cycle : en attente → validée ou déclinée par un
+ * responsable du pôle (ou un admin). `assignedBy` est renseigné quand un responsable a affecté l'adhérent
+ * directement (candidature créée validée).
  */
 #[ORM\Entity(repositoryClass: VolunteerApplicationRepository::class)]
 #[ORM\Table(name: 'volunteer_application')]
@@ -29,9 +31,15 @@ class VolunteerApplication
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: VolunteerRole::class, inversedBy: 'applications')]
+    /** Pôle de la candidature (celui de la fiche, ou le pôle choisi directement). */
+    #[ORM\ManyToOne(targetEntity: VolunteerPole::class, inversedBy: 'applications')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private VolunteerRole $role;
+    private VolunteerPole $pole;
+
+    /** Fiche visée ; null = candidature au pôle, sans activité choisie. */
+    #[ORM\ManyToOne(targetEntity: VolunteerRole::class, inversedBy: 'applications')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    private ?VolunteerRole $role = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
@@ -59,8 +67,10 @@ class VolunteerApplication
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?User $assignedBy = null;
 
-    public function __construct(VolunteerRole $role, User $user, ?string $message = null)
+    /** Candidature sur une fiche ($role) ou au pôle seulement ($role = null). */
+    public function __construct(VolunteerPole $pole, User $user, ?VolunteerRole $role = null, ?string $message = null)
     {
+        $this->pole = $role !== null ? $role->getPole() : $pole;
         $this->role = $role;
         $this->user = $user;
         $this->setMessage($message);
@@ -68,7 +78,9 @@ class VolunteerApplication
     }
 
     public function getId(): ?int { return $this->id; }
-    public function getRole(): VolunteerRole { return $this->role; }
+    public function getPole(): VolunteerPole { return $this->pole; }
+    public function getRole(): ?VolunteerRole { return $this->role; }
+    public function isPoleOnly(): bool { return $this->role === null; }
     public function getUser(): User { return $this->user; }
 
     public function getStatus(): string { return $this->status; }
@@ -125,6 +137,12 @@ class VolunteerApplication
     public function setAssignedBy(?User $u): self { $this->assignedBy = $u; return $this; }
 
     /** Libellés admin. */
-    public function getPoleName(): string { return $this->role->getPole()->getName(); }
-    public function getRoleLabel(): string { return (string) $this->role; }
+    public function getPoleName(): string { return $this->pole->getName(); }
+    public function getRoleLabel(): string { return $this->role !== null ? (string) $this->role : 'Pôle (sans activité choisie)'; }
+
+    /** Libellé court de ce que vise la candidature : la fiche, ou le pôle. */
+    public function getTargetName(): string
+    {
+        return $this->role !== null ? $this->role->getName() : 'Pôle '.$this->pole->getName();
+    }
 }

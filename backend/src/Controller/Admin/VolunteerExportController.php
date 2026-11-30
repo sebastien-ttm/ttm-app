@@ -65,7 +65,7 @@ class VolunteerExportController extends AbstractController
                 $user = $a->getUser();
                 fputcsv($out, [
                     $a->getPoleName(),
-                    $a->getRole()->getName(),
+                    $a->getRole()?->getName() ?? 'Pôle (activité à définir)',
                     $user->getFullName(),
                     $user->getTelephone() ?? '',
                     $user->getEmail(),

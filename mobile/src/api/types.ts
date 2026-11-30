@@ -1750,11 +1750,21 @@ export type VolunteerPoleColor = 'teal' | 'sun' | 'coral' | 'orange' | 'navy';
 export type VolunteerPoleInfo = {
   id: number;
   name: string;
+  /** Présentation du pôle (« Le pôle en bref »). */
+  description: string | null;
   /** Affichage libre des responsables, ex. « Pauline & Anne ». */
   managerNames: string | null;
   color: VolunteerPoleColor;
   /** Comptes des responsables de pôle, avec leur photo. */
   managers: VolunteerPerson[];
+};
+
+/** Pôle vu par l'adhérent connecté : sa candidature « au pôle » (sans activité) et les membres déjà acceptés. */
+export type VolunteerPoleForViewer = VolunteerPoleInfo & {
+  myStatus: VolunteerApplicationStatus | null;
+  myMessage: string | null;
+  applicationsOpen: boolean;
+  members: VolunteerPerson[];
 };
 
 /** Personne affichée avec sa photo (avatarUrl null → initiales). */
@@ -1799,7 +1809,7 @@ export type VolunteerCampaign = {
   applicationsOpen: boolean;
   /** Campagne non publiée, visible seulement par ses testeurs. */
   preview: boolean;
-  poles: (VolunteerPoleInfo & { activities: VolunteerRoleSummary[] })[];
+  poles: (VolunteerPoleForViewer & { activities: VolunteerRoleSummary[] })[];
   fieldRoles: VolunteerRoleSummary[];
   stats: { poles: number; activities: number; fieldRoles: number; tasks: number };
   myApplicationCount: number;
@@ -1849,7 +1859,9 @@ export type VolunteerApplication = {
   decidedAt: string | null;
   /** Affecté directement par un responsable. */
   assigned: boolean;
-  role: { id: number; kind: VolunteerRoleKind; name: string; title: string | null; poleName: string; published: boolean };
+  pole: { id: number; name: string };
+  /** Fiche visée ; null = candidature au pôle, sans activité choisie. */
+  role: { id: number; kind: VolunteerRoleKind; name: string; title: string | null; poleName: string; published: boolean } | null;
   /** Écran responsables uniquement. */
   user?: { id: number; fullName: string; telephone: string | null; email: string };
   decidedBy?: string | null;

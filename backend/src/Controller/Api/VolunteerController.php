@@ -61,9 +61,12 @@ class VolunteerController extends AbstractController
         }
         $managed = $this->managedPoles($viewer, $campaign);
 
+        [$mineRoles, $minePoles] = $this->mine($viewer, $campaign);
+
         return new JsonResponse(['campaign' => $this->presenter->campaign(
             $campaign,
-            $this->mineByRole($viewer, $campaign),
+            $mineRoles,
+            $minePoles,
             $managed !== [],
             $this->applications->countPendingForPoles($managed),
         )]);
@@ -99,8 +102,9 @@ class VolunteerController extends AbstractController
             return new JsonResponse(['error' => 'Vous êtes déjà positionné(e) sur cette fiche.'], Response::HTTP_CONFLICT);
         }
         if ($application === null) {
-            $application = new VolunteerApplication($role, $viewer, $message);
+            $application = new VolunteerApplication($role->getPole(), $viewer, $role, $message);
             $role->getApplications()->add($application);
+            $role->getPole()->getApplications()->add($application);
             $this->em->persist($application);
         } else {
             // Nouvelle candidature après un refus : elle repart en attente.
@@ -138,15 +142,83 @@ class VolunteerController extends AbstractController
             );
         }
         $role->getApplications()->removeElement($application);
+        $role->getPole()->getApplications()->removeElement($application);
         $this->em->remove($application);
         $this->em->flush();
 
         return new JsonResponse($this->presenter->detail($role, null));
     }
 
-    /** Mes candidatures sur la campagne. */
+    /**
+     * Candidater à un pôle sans choisir d'activité (les responsables orienteront l'adhérent). JSON : { message? }.
+     * Renvoie le pôle avec l'état de la candidature.
+     */
+    #[Route('/poles/{id}/application', methods: ['POST'], requirements: ['id' => '\d+'])]
+    public function applyToPole(int $id, Request $request): JsonResponse
+    {
+        /** @var User $viewer */
+        $viewer = $this->getUser();
+        $pole = $this->findVisiblePoleOr404($id);
+        if (!$pole->getCampaign()->isApplicationsOpen()) {
+            return new JsonResponse(['error' => 'Les candidatures sont closes pour cet événement.'], Response::HTTP_CONFLICT);
+        }
+        $payload = json_decode($request->getContent(), true);
+        $message = is_array($payload) && is_string($payload['message'] ?? null) ? $payload['message'] : null;
+        if ($message !== null && mb_strlen(trim($message)) > VolunteerApplication::MESSAGE_MAX) {
+            return new JsonResponse(['error' => sprintf('Message trop long (%d caractères max).', VolunteerApplication::MESSAGE_MAX)], Response::HTTP_BAD_REQUEST);
+        }
+
+        $application = $this->applications->findOneForPoleOnly($pole, $viewer);
+        if ($application !== null && $application->getStatus() !== VolunteerApplication::STATUS_DECLINED) {
+            return new JsonResponse(['error' => 'Vous avez déjà candidaté à ce pôle.'], Response::HTTP_CONFLICT);
+        }
+        if ($application === null) {
+            $application = new VolunteerApplication($pole, $viewer, null, $message);
+            $pole->getApplications()->add($application);
+            $this->em->persist($application);
+        } else {
+            $application->reopen($message);
+        }
+        $this->em->flush();
+
+        $this->webPush->notifyUsers(
+            $this->managerIds($pole, $viewer),
+            sprintf('%s : nouvelle candidature', $pole->getCampaign()->getName()),
+            sprintf('%s souhaite rejoindre le pôle %s (activité à définir).', $viewer->getFullName(), $pole->getName()),
+            '/volunteer/manage',
+            'volunteer-manage',
+        );
+
+        return new JsonResponse($this->presenter->poleForViewer($pole, $application), Response::HTTP_CREATED);
+    }
+
+    /** Retirer sa candidature au pôle tant qu'elle est en attente. */
+    #[Route('/poles/{id}/application', methods: ['DELETE'], requirements: ['id' => '\d+'])]
+    public function withdrawFromPole(int $id): JsonResponse
+    {
+        /** @var User $viewer */
+        $viewer = $this->getUser();
+        $pole = $this->findVisiblePoleOr404($id);
+        $application = $this->applications->findOneForPoleOnly($pole, $viewer);
+        if ($application === null) {
+            throw $this->createNotFoundException('Aucune candidature à ce pôle.');
+        }
+        if ($application->getStatus() !== VolunteerApplication::STATUS_PENDING) {
+            return new JsonResponse(
+                ['error' => 'Candidature déjà traitée : contactez les responsables du pôle pour la modifier.'],
+                Response::HTTP_CONFLICT,
+            );
+        }
+        $pole->getApplications()->removeElement($application);
+        $this->em->remove($application);
+        $this->em->flush();
+
+        return new JsonResponse($this->presenter->poleForViewer($pole, null));
+    }
+
+    /** Mes candidatures sur la campagne (fiches et pôles). */
     #[Route('/campaigns/{id}/mine', methods: ['GET'], requirements: ['id' => '\d+'])]
-    public function mine(int $id): JsonResponse
+    public function mineList(int $id): JsonResponse
     {
         /** @var User $viewer */
         $viewer = $this->getUser();
@@ -196,7 +268,7 @@ class VolunteerController extends AbstractController
         if ($application === null) {
             throw $this->createNotFoundException();
         }
-        $this->denyUnlessManager($viewer, $application->getRole()->getPole());
+        $this->denyUnlessManager($viewer, $application->getPole());
 
         $payload = json_decode($request->getContent(), true);
         $status = is_array($payload) ? (string) ($payload['status'] ?? '') : '';
@@ -209,14 +281,15 @@ class VolunteerController extends AbstractController
 
         if ($status !== $previous && $status !== VolunteerApplication::STATUS_PENDING) {
             $role = $application->getRole();
+            $target = $application->getTargetName();
             $this->webPush->notifyUsers(
                 [(int) $application->getUser()->getId()],
-                sprintf('%s : candidature %s', $role->getCampaign()->getName(), $status === VolunteerApplication::STATUS_ACCEPTED ? 'validée' : 'déclinée'),
+                sprintf('%s : candidature %s', $application->getPole()->getCampaign()->getName(), $status === VolunteerApplication::STATUS_ACCEPTED ? 'validée' : 'déclinée'),
                 $status === VolunteerApplication::STATUS_ACCEPTED
-                    ? sprintf('Bienvenue dans l\'équipe « %s » !', $role->getName())
-                    : sprintf('Votre candidature sur « %s » n\'a pas été retenue. Merci pour votre proposition !', $role->getName()),
-                '/volunteer/role/'.$role->getId(),
-                'volunteer-role-'.$role->getId(),
+                    ? sprintf('Bienvenue dans l\'équipe « %s » !', $target)
+                    : sprintf('Votre candidature sur « %s » n\'a pas été retenue. Merci pour votre proposition !', $target),
+                $role !== null ? '/volunteer/role/'.$role->getId() : '/volunteer',
+                $role !== null ? 'volunteer-role-'.$role->getId() : 'volunteer-pole-'.$application->getPole()->getId(),
             );
         }
 
@@ -243,8 +316,9 @@ class VolunteerController extends AbstractController
 
         $application = $this->applications->findOneByRoleAndUser($role, $user);
         if ($application === null) {
-            $application = new VolunteerApplication($role, $user);
+            $application = new VolunteerApplication($role->getPole(), $user, $role);
             $role->getApplications()->add($application);
+            $role->getPole()->getApplications()->add($application);
             $this->em->persist($application);
         }
         $alreadyAccepted = $application->getStatus() === VolunteerApplication::STATUS_ACCEPTED;
@@ -316,14 +390,35 @@ class VolunteerController extends AbstractController
         return $ids;
     }
 
-    /** @return array<int, VolunteerApplication> */
-    private function mineByRole(User $viewer, VolunteerCampaign $campaign): array
+    /**
+     * Candidatures du viewer : [par id de fiche, par id de pôle (candidatures au pôle seul)].
+     *
+     * @return array{0: array<int, VolunteerApplication>, 1: array<int, VolunteerApplication>}
+     */
+    private function mine(User $viewer, VolunteerCampaign $campaign): array
     {
-        $out = [];
+        $roles = [];
+        $poles = [];
         foreach ($this->applications->findForUser($viewer, $campaign) as $a) {
-            $out[(int) $a->getRole()->getId()] = $a;
+            $role = $a->getRole();
+            if ($role !== null) {
+                $roles[(int) $role->getId()] = $a;
+            } else {
+                $poles[(int) $a->getPole()->getId()] = $a;
+            }
         }
-        return $out;
+        return [$roles, $poles];
+    }
+
+    private function findVisiblePoleOr404(int $id): VolunteerPole
+    {
+        /** @var User $viewer */
+        $viewer = $this->getUser();
+        $pole = $this->poles->find($id);
+        if ($pole === null || !$pole->getCampaign()->isVisibleTo($viewer)) {
+            throw $this->createNotFoundException('Pôle introuvable.');
+        }
+        return $pole;
     }
 
     /** Campagne publiée, ou en aperçu pour le testeur connecté. */

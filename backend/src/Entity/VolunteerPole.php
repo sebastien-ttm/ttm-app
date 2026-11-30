@@ -40,6 +40,20 @@ class VolunteerPole
     #[Assert\Length(max: 120)]
     private ?string $managerNames = null;
 
+    /** Présentation du pôle (« Le pôle en bref »), affichée en tête de sa section dans l'appli. */
+    #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\Length(max: 1000)]
+    private ?string $description = null;
+
+    /**
+     * Candidatures au pôle et à ses fiches (une candidature « au pôle » n'a pas de fiche : l'adhérent veut aider le
+     * pôle sans choisir d'activité, les responsables l'orientent ensuite).
+     *
+     * @var Collection<int, VolunteerApplication>
+     */
+    #[ORM\OneToMany(targetEntity: VolunteerApplication::class, mappedBy: 'pole')]
+    private Collection $applications;
+
     #[ORM\Column(length: 16, options: ['default' => 'teal'])]
     private string $color = 'teal';
 
@@ -64,6 +78,26 @@ class VolunteerPole
         $this->name = trim($name);
         $this->managers = new ArrayCollection();
         $this->roles = new ArrayCollection();
+        $this->applications = new ArrayCollection();
+    }
+
+    public function getDescription(): ?string { return $this->description; }
+    public function setDescription(?string $d): self { $this->description = $d !== null && trim($d) !== '' ? trim($d) : null; return $this; }
+
+    /** @return Collection<int, VolunteerApplication> */
+    public function getApplications(): Collection { return $this->applications; }
+
+    /**
+     * Candidatures validées « au pôle » (sans fiche) : membres du pôle pas encore affectés à une activité.
+     *
+     * @return list<VolunteerApplication>
+     */
+    public function getAcceptedPoleApplications(): array
+    {
+        return array_values(array_filter(
+            $this->applications->toArray(),
+            static fn (VolunteerApplication $a) => $a->getRole() === null && $a->getStatus() === VolunteerApplication::STATUS_ACCEPTED,
+        ));
     }
 
     public function getId(): ?int { return $this->id; }

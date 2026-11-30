@@ -11,6 +11,9 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * Candidatures de bénévolat : sur une fiche (role) ou au pôle seulement (role null). Le pôle est toujours renseigné
+ * sur la candidature, ce qui permet de filtrer les deux cas de la même façon.
+ *
  * @extends ServiceEntityRepository<VolunteerApplication>
  */
 class VolunteerApplicationRepository extends ServiceEntityRepository
@@ -25,16 +28,31 @@ class VolunteerApplicationRepository extends ServiceEntityRepository
         return $this->findOneBy(['role' => $role, 'user' => $user]);
     }
 
+    /** Candidature « au pôle » (sans fiche) d'un adhérent. */
+    public function findOneForPoleOnly(VolunteerPole $pole, User $user): ?VolunteerApplication
+    {
+        return $this->createQueryBuilder('a')
+            ->andWhere('a.pole = :pole')
+            ->andWhere('a.user = :user')
+            ->andWhere('a.role IS NULL')
+            ->setParameter('pole', $pole)
+            ->setParameter('user', $user)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /**
-     * Candidatures d'un adhérent sur une campagne, les plus récentes d'abord.
+     * Candidatures d'un adhérent sur une campagne (fiches et pôles), les plus récentes d'abord.
      *
      * @return list<VolunteerApplication>
      */
     public function findForUser(User $user, VolunteerCampaign $campaign): array
     {
         return $this->createQueryBuilder('a')
-            ->innerJoin('a.role', 'r')
-            ->innerJoin('r.pole', 'p')
+            ->innerJoin('a.pole', 'p')
+            ->leftJoin('a.role', 'r')
+            ->addSelect('p', 'r')
             ->andWhere('a.user = :user')
             ->andWhere('p.campaign = :campaign')
             ->setParameter('user', $user)
@@ -45,7 +63,7 @@ class VolunteerApplicationRepository extends ServiceEntityRepository
     }
 
     /**
-     * Candidatures sur les fiches des pôles donnés, en attente d'abord puis les plus récentes.
+     * Candidatures sur les pôles donnés (fiches et pôle seul), en attente d'abord puis les plus récentes.
      *
      * @param list<VolunteerPole> $poles
      * @return list<VolunteerApplication>
@@ -56,11 +74,11 @@ class VolunteerApplicationRepository extends ServiceEntityRepository
             return [];
         }
         return $this->createQueryBuilder('a')
-            ->innerJoin('a.role', 'r')
+            ->leftJoin('a.role', 'r')
             ->innerJoin('a.user', 'u')
             ->addSelect('r', 'u')
             ->addSelect("CASE WHEN a.status = 'pending' THEN 0 ELSE 1 END AS HIDDEN pendingFirst")
-            ->andWhere('r.pole IN (:poles)')
+            ->andWhere('a.pole IN (:poles)')
             ->setParameter('poles', $poles)
             ->addOrderBy('pendingFirst', 'ASC')
             ->addOrderBy('a.createdAt', 'DESC')
@@ -76,8 +94,7 @@ class VolunteerApplicationRepository extends ServiceEntityRepository
         }
         return (int) $this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
-            ->innerJoin('a.role', 'r')
-            ->andWhere('r.pole IN (:poles)')
+            ->andWhere('a.pole IN (:poles)')
             ->andWhere('a.status = :pending')
             ->setParameter('poles', $poles)
             ->setParameter('pending', VolunteerApplication::STATUS_PENDING)
@@ -86,20 +103,22 @@ class VolunteerApplicationRepository extends ServiceEntityRepository
     }
 
     /**
-     * Toutes les candidatures d'une campagne (export CSV), par pôle puis fiche.
+     * Toutes les candidatures d'une campagne (export CSV), par pôle (candidatures au pôle d'abord) puis fiche.
      *
      * @return list<VolunteerApplication>
      */
     public function findForCampaign(VolunteerCampaign $campaign): array
     {
         return $this->createQueryBuilder('a')
-            ->innerJoin('a.role', 'r')
-            ->innerJoin('r.pole', 'p')
+            ->innerJoin('a.pole', 'p')
+            ->leftJoin('a.role', 'r')
             ->innerJoin('a.user', 'u')
             ->addSelect('r', 'p', 'u')
+            ->addSelect('CASE WHEN r.id IS NULL THEN 0 ELSE 1 END AS HIDDEN poleOnlyFirst')
             ->andWhere('p.campaign = :campaign')
             ->setParameter('campaign', $campaign)
             ->addOrderBy('p.position', 'ASC')
+            ->addOrderBy('poleOnlyFirst', 'ASC')
             ->addOrderBy('r.kind', 'ASC')
             ->addOrderBy('r.position', 'ASC')
             ->addOrderBy('a.createdAt', 'ASC')

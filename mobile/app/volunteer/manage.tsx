@@ -114,7 +114,11 @@ function ApplicationCard({ a, busy, onDecide }: { a: VolunteerApplication; busy:
   const phone = a.user?.telephone ?? null;
   return (
     <View style={[styles.card, busy && { opacity: 0.6 }]}>
-      <Text style={styles.kicker}>{a.role.kind === 'field' ? 'Responsable terrain' : 'Activité'} · {a.role.name}</Text>
+      <Text style={styles.kicker}>
+        {a.role === null
+          ? `Pôle ${a.pole.name} · activité à définir`
+          : `${a.role.kind === 'field' ? 'Responsable terrain' : 'Activité'} · ${a.role.name}`}
+      </Text>
       <Text style={styles.name}>{a.user?.fullName}</Text>
       <StatusChip status={a.status} />
       {a.message ? <Text style={styles.message}>« {a.message} »</Text> : null}

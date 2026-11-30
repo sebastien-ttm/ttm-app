@@ -9,6 +9,7 @@
   "poles": [
     {
       "name": "Coordination générale",
+      "description": "Il tient la vision d'ensemble du Breathman. Programme des épreuves, budget et achats, relations avec la commune et les acteurs locaux, démarche éco-responsable : il fait le lien entre tous les pôles et arbitre les grandes décisions.",
       "managerNames": "Fabien & Seb",
       "color": "sun",
       "activities": [
@@ -399,6 +400,7 @@
     },
     {
       "name": "Courses",
+      "description": "Tout ce qui fait la course côté athlètes. Épreuves et inscriptions, chronométrage, retrait des dossards, dotations, lots et podiums ; il porte aussi le triathlon des écoles, le paratriathlon et la pratique féminine.",
       "managerNames": "Corentin & Chris",
       "color": "teal",
       "activities": [
@@ -1169,6 +1171,7 @@
     },
     {
       "name": "Sécurité & Parcours",
+      "description": "Il garantit que chacun court en sécurité. Autorisations administratives, PC sécurité et secours, sécurité de la natation, signaleurs sur les parcours vélo et course à pied, ravitaillements.",
       "managerNames": "Pascale & Eric",
       "color": "coral",
       "activities": [
@@ -1929,6 +1932,7 @@
     },
     {
       "name": "Site & Logistique",
+      "description": "Il fait sortir le site de terre. Plan d'implantation, matériel et achats, montage et démontage, signalétique et balisage des parcours, parc à vélos.",
       "managerNames": "PB & Lionel",
       "color": "orange",
       "activities": [
@@ -2502,6 +2506,7 @@
     },
     {
       "name": "Expérience participant et spectateur",
+      "description": "Il soigne l'accueil de tous ceux qui viennent au lac, athlètes comme spectateurs. Aire d'arrivée, village, buvette, repas du samedi soir, boutique, animations et speakers, parkings et circulation.",
       "managerNames": "Pauline & Anne",
       "color": "teal",
       "activities": [
@@ -3392,6 +3397,7 @@
     },
     {
       "name": "Bénévoles",
+      "description": "Il prend soin de celles et ceux qui font l'événement. Recrutement, planning et affectation des bénévoles, repas et hébergement, accueil et bien-être le jour J.",
       "managerNames": "Romain & Raphaël",
       "color": "sun",
       "activities": [
@@ -3776,6 +3782,7 @@
     },
     {
       "name": "Comm & Partenaires",
+      "description": "Il fait connaître et soutenir le Breathman. Réseaux sociaux et presse, photo et vidéo, relations avec les partenaires et les sponsors.",
       "managerNames": "Alix & Manon",
       "color": "coral",
       "activities": [

@@ -14,6 +14,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\EntityFilter;
 
@@ -45,6 +46,11 @@ class VolunteerPoleCrudController extends AbstractCrudController
     {
         yield AssociationField::new('campaign', 'Événement');
         yield TextField::new('name', 'Pôle');
+        yield TextareaField::new('description', 'Le pôle en bref')
+            ->setRequired(false)
+            ->setNumOfRows(3)
+            ->hideOnIndex()
+            ->setHelp('Présentation du pôle, affichée en tête de sa section dans l\'appli.');
         yield TextField::new('managerNames', 'Responsables (affichage)')
             ->setRequired(false)
             ->setHelp('Texte affiché sur les fiches, ex. « Pauline & Anne ».');

@@ -16,6 +16,7 @@ import type {
   VolunteerApplicationStatus,
   VolunteerCampaign,
   VolunteerManageResponse,
+  VolunteerPoleForViewer,
   VolunteerRoleDetail,
   AdminNotice,
   StaffYouth,
@@ -753,6 +754,10 @@ export const volunteer = {
     api.post<VolunteerRoleDetail>(`/api/volunteer/roles/${id}/application`, { message }),
   /** Retire sa candidature (seulement si elle est en attente). */
   withdraw: (id: number) => api.delete<VolunteerRoleDetail>(`/api/volunteer/roles/${id}/application`),
+  /** Candidater à un pôle sans choisir d'activité (les responsables orienteront). */
+  applyToPole: (poleId: number, message: string | null) =>
+    api.post<VolunteerPoleForViewer>(`/api/volunteer/poles/${poleId}/application`, { message }),
+  withdrawFromPole: (poleId: number) => api.delete<VolunteerPoleForViewer>(`/api/volunteer/poles/${poleId}/application`),
   mine: (campaignId: number) => api.get<{ data: VolunteerApplication[] }>(`/api/volunteer/campaigns/${campaignId}/mine`),
   /** Responsables de pôle : fiches et candidatures de leurs pôles. */
   manage: (campaignId: number) => api.get<VolunteerManageResponse>(`/api/volunteer/campaigns/${campaignId}/manage`),

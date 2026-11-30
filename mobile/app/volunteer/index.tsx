@@ -1,13 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { ApiError } from '@/api/client';
 import { volunteer as volunteerApi } from '@/api/resources';
-import type { VolunteerCampaign, VolunteerRoleSummary } from '@/api/types';
+import type { VolunteerCampaign, VolunteerPoleForViewer, VolunteerRoleSummary } from '@/api/types';
 import { EmptyState, ErrorState, FullScreenLoading } from '@/components/Loading';
-import { HoldersBadge, POLE_COLORS, PeopleRow, StatusChip, VOL, formatDay, formatDays } from '@/components/volunteer/ui';
+import { HoldersBadge, POLE_COLORS, PeopleRow, StatusChip, VOL, confirmAsync, formatDay, formatDays, showError } from '@/components/volunteer/ui';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 
 /**
@@ -130,7 +130,8 @@ export default function VolunteerHomeScreen() {
             'Un pôle regroupe tout un domaine de l\'organisation (les courses, la sécurité, le site, les bénévoles…). '
             + 'Il est piloté par deux responsables de pôle. Une activité est une mission précise au sein d\'un pôle, '
             + 'comme le chronométrage ou la buvette. Elle est confiée à un·e ou plusieurs référent·es. '
-            + `${campaign.stats.activities} activités réparties en ${campaign.stats.poles} pôles.`
+            + `${campaign.stats.activities} activités réparties en ${campaign.stats.poles} pôles. `
+            + 'Tu hésites ? Rejoins un pôle sans choisir d\'activité : ses responsables t\'orienteront.'
           }
         />
         {campaign.poles.map((pole) => (
@@ -144,12 +145,14 @@ export default function VolunteerHomeScreen() {
                 ) : null}
               </View>
             </View>
+            {pole.description ? <Text style={styles.poleDescription}>{pole.description}</Text> : null}
             {pole.managers.length > 0 && (
               <View>
                 <Text style={styles.poleManagers}>Responsables de pôle</Text>
                 <PeopleRow people={pole.managers} size={44} />
               </View>
             )}
+            <PoleJoin pole={pole} onChanged={load} />
             {pole.activities.map((r) => (
               <RoleTile key={r.id} role={r} kicker="Activité" meta={(r.title ?? '') + ' · ' + r.taskCount + ' tâches'} onPress={() => open(r)} />
             ))}
@@ -184,6 +187,91 @@ export default function VolunteerHomeScreen() {
           </>
         )}
       </ScrollView>
+    </View>
+  );
+}
+
+/**
+ * Candidature au pôle sans choisir d'activité : l'adhérent veut aider ce pôle, les responsables l'orienteront
+ * ensuite vers une activité. Affiche aussi les membres déjà acceptés au pôle (activité à définir).
+ */
+function PoleJoin({ pole, onChanged }: { pole: VolunteerPoleForViewer; onChanged: () => Promise<void> }) {
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function join() {
+    setBusy(true);
+    try {
+      await volunteerApi.applyToPole(pole.id, message.trim() === '' ? null : message.trim());
+      setOpen(false);
+      setMessage('');
+      await onChanged();
+    } catch (e) {
+      showError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function withdraw() {
+    if (!(await confirmAsync('Retirer ma candidature ?', `Tu ne seras plus candidat·e au pôle ${pole.name}.`, 'Retirer'))) return;
+    setBusy(true);
+    try {
+      await volunteerApi.withdrawFromPole(pole.id);
+      await onChanged();
+    } catch (e) {
+      showError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const canApply = pole.applicationsOpen && (pole.myStatus === null || pole.myStatus === 'declined');
+
+  return (
+    <View style={styles.join}>
+      {pole.members.length > 0 && (
+        <View>
+          <Text style={styles.poleManagers}>Déjà dans le pôle (activité à définir)</Text>
+          <PeopleRow people={pole.members} size={36} />
+        </View>
+      )}
+      {pole.myStatus === 'accepted' ? (
+        <StatusChip status="accepted" prefix="Ma candidature au pôle : " />
+      ) : pole.myStatus === 'pending' ? (
+        <View style={styles.joinRow}>
+          <StatusChip status="pending" prefix="Ma candidature au pôle : " />
+          <Pressable onPress={() => void withdraw()} disabled={busy}>
+            <Text style={styles.joinLink}>Retirer</Text>
+          </Pressable>
+        </View>
+      ) : canApply ? (
+        open ? (
+          <View style={{ gap: 6 }}>
+            <TextInput
+              value={message}
+              onChangeText={setMessage}
+              placeholder="Un mot pour les responsables (disponibilités, envies…) — facultatif"
+              placeholderTextColor={VOL.muted}
+              multiline
+              maxLength={500}
+              style={styles.joinInput}
+            />
+            <View style={styles.joinRow}>
+              <Pressable onPress={() => void join()} disabled={busy} style={[styles.joinBtn, busy && { opacity: 0.6 }]}>
+                {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.joinBtnLabel}>Envoyer ma candidature au pôle</Text>}
+              </Pressable>
+              <Pressable onPress={() => setOpen(false)}><Text style={styles.joinLink}>Annuler</Text></Pressable>
+            </View>
+          </View>
+        ) : (
+          <Pressable onPress={() => setOpen(true)} style={styles.joinOutline}>
+            <Ionicons name="hand-left-outline" size={16} color={VOL.navy} />
+            <Text style={styles.joinOutlineLabel}>Rejoindre ce pôle sans choisir d'activité</Text>
+          </Pressable>
+        )
+      ) : null}
     </View>
   );
 }
@@ -260,6 +348,15 @@ const styles = StyleSheet.create({
   poleDot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: VOL.navy },
   poleName: { fontSize: 17, fontWeight: '800', color: VOL.navy },
   poleManagers: { fontSize: 12, color: VOL.muted, fontWeight: '600' },
+  poleDescription: { fontSize: 13.5, color: VOL.navy, lineHeight: 19, fontStyle: 'italic' },
+  join: { gap: 8, paddingTop: 4, paddingBottom: 2 },
+  joinRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
+  joinLink: { color: VOL.coral, fontWeight: '700', fontSize: 13 },
+  joinOutline: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderWidth: 1.5, borderColor: VOL.navy, borderStyle: 'dashed', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
+  joinOutlineLabel: { color: VOL.navy, fontWeight: '700', fontSize: 13 },
+  joinInput: { minHeight: 60, borderWidth: 1, borderColor: VOL.border, borderRadius: 10, padding: 10, fontSize: 14, color: VOL.navy, backgroundColor: '#fffdf8', textAlignVertical: 'top' },
+  joinBtn: { backgroundColor: VOL.coral, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
+  joinBtnLabel: { color: '#fff', fontWeight: '800', fontSize: 13.5 },
   tile: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: VOL.border, borderRadius: 10, padding: 10, backgroundColor: '#fffdf8' },
   tileKicker: { fontSize: 10.5, fontWeight: '700', letterSpacing: 0.4, textTransform: 'uppercase', color: VOL.muted },
   tileName: { fontSize: 15, fontWeight: '800', color: VOL.navy, marginTop: 1 },

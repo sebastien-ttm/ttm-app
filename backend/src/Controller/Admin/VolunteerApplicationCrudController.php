@@ -49,7 +49,8 @@ class VolunteerApplicationCrudController extends AbstractCrudController
     {
         yield AssociationField::new('user', 'Adhérent')->hideWhenUpdating();
         yield TextField::new('poleName', 'Pôle')->hideOnForm()->setSortable(false);
-        yield AssociationField::new('role', 'Fiche')->hideWhenUpdating();
+        // Fiche visée, ou « Pôle (sans activité choisie) » pour une candidature au pôle.
+        yield TextField::new('roleLabel', 'Fiche')->hideOnForm()->setSortable(false);
         yield ChoiceField::new('status', 'Statut')
             ->setChoices(self::STATUS_CHOICES)
             ->renderAsBadges([
@@ -68,6 +69,7 @@ class VolunteerApplicationCrudController extends AbstractCrudController
     {
         return $filters
             ->add(ChoiceFilter::new('status', 'Statut')->setChoices(self::STATUS_CHOICES))
+            ->add(EntityFilter::new('pole', 'Pôle'))
             ->add(EntityFilter::new('role', 'Fiche'))
             ->add(EntityFilter::new('user', 'Adhérent'));
     }

@@ -24,10 +24,11 @@ class VolunteerPresenter
     }
 
     /**
-     * @param array<int, VolunteerApplication> $mine  candidatures du viewer indexées par id de fiche
+     * @param array<int, VolunteerApplication> $mine       candidatures du viewer indexées par id de fiche
+     * @param array<int, VolunteerApplication> $minePoles  candidatures du viewer « au pôle » indexées par id de pôle
      * @return array<string, mixed>
      */
-    public function campaign(VolunteerCampaign $campaign, array $mine, bool $isManager, int $pendingToReview): array
+    public function campaign(VolunteerCampaign $campaign, array $mine, array $minePoles, bool $isManager, int $pendingToReview): array
     {
         $poles = [];
         $fieldRoles = [];
@@ -50,7 +51,7 @@ class VolunteerPresenter
             if ($items === []) {
                 continue;
             }
-            $poles[] = $this->pole($pole) + ['activities' => $items];
+            $poles[] = $this->poleForViewer($pole, $minePoles[$pole->getId()] ?? null) + ['activities' => $items];
         }
 
         return [
@@ -72,7 +73,7 @@ class VolunteerPresenter
                 'fieldRoles' => count($fieldRoles),
                 'tasks' => $tasks,
             ],
-            'myApplicationCount' => count($mine),
+            'myApplicationCount' => count($mine) + count($minePoles),
             'isManager' => $isManager,
             'pendingToReview' => $pendingToReview,
         ];
@@ -84,10 +85,30 @@ class VolunteerPresenter
         return [
             'id' => $pole->getId(),
             'name' => $pole->getName(),
+            'description' => $pole->getDescription(),
             'managerNames' => $pole->getManagerNames(),
             'color' => $pole->getColor(),
             // Comptes des responsables de pôle, avec leur photo (null si pas de photo : l'appli affiche les initiales).
             'managers' => array_values(array_map(fn (User $u) => $this->person($u), $pole->getManagers()->toArray())),
+        ];
+    }
+
+    /**
+     * Pôle vu par un adhérent : état de sa candidature « au pôle » (sans activité) et membres déjà acceptés au pôle
+     * sans activité attribuée.
+     *
+     * @return array<string, mixed>
+     */
+    public function poleForViewer(VolunteerPole $pole, ?VolunteerApplication $mine): array
+    {
+        return $this->pole($pole) + [
+            'myStatus' => $mine?->getStatus(),
+            'myMessage' => $mine?->getMessage(),
+            'applicationsOpen' => $pole->getCampaign()->isApplicationsOpen(),
+            'members' => array_map(
+                fn (VolunteerApplication $a) => ['name' => self::shortName($a->getUser()), 'prenom' => $a->getUser()->getPrenom(), 'nom' => $a->getUser()->getNom(), 'avatarUrl' => $this->avatars->urlFor($a->getUser())],
+                $pole->getAcceptedPoleApplications(),
+            ),
         ];
     }
 
@@ -166,14 +187,16 @@ class VolunteerPresenter
             'createdAt' => $a->getCreatedAt()->format(\DATE_ATOM),
             'decidedAt' => $a->getDecidedAt()?->format(\DATE_ATOM),
             'assigned' => $a->getAssignedBy() !== null,
-            'role' => [
+            'pole' => ['id' => $a->getPole()->getId(), 'name' => $a->getPole()->getName()],
+            // null = candidature au pôle, sans activité choisie.
+            'role' => $role !== null ? [
                 'id' => $role->getId(),
                 'kind' => $role->getKind(),
                 'name' => $role->getName(),
                 'title' => $role->getTitle(),
                 'poleName' => $role->getPole()->getName(),
                 'published' => $role->isPublished(),
-            ],
+            ] : null,
         ];
         if ($forManager) {
             $user = $a->getUser();

@@ -53,20 +53,20 @@ export default function VolunteerMineScreen() {
         }
         renderItem={({ item }) => (
           <Pressable
-            disabled={!item.role.published}
-            onPress={() => router.push(('/volunteer/role/' + item.role.id) as never)}
+            disabled={item.role === null || !item.role.published}
+            onPress={() => item.role && router.push(('/volunteer/role/' + item.role.id) as never)}
             style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}
           >
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={styles.kicker}>
-                {item.role.kind === 'field' ? 'Responsable terrain' : 'Activité'} · Pôle {item.role.poleName}
+                {item.role === null ? 'Candidature au pôle' : item.role.kind === 'field' ? 'Responsable terrain' : 'Activité'} · Pôle {item.pole.name}
               </Text>
-              <Text style={styles.name}>{item.role.name}</Text>
+              <Text style={styles.name}>{item.role?.name ?? 'Activité à définir avec les responsables'}</Text>
               <StatusChip status={item.status} />
               {item.assigned ? <Text style={styles.meta}>Ajouté(e) par un responsable du pôle</Text> : null}
               {item.message ? <Text style={styles.meta}>Ton message : « {item.message} »</Text> : null}
             </View>
-            {item.role.published ? <Ionicons name="chevron-forward" size={18} color={VOL.muted} /> : null}
+            {item.role?.published ? <Ionicons name="chevron-forward" size={18} color={VOL.muted} /> : null}
           </Pressable>
         )}
       />

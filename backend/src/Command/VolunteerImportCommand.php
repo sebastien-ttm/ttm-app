@@ -66,6 +66,7 @@ class VolunteerImportCommand extends Command
 
         $created = ['pôles' => 0, 'activités' => 0, 'postes terrain' => 0];
         $updated = 0;
+        $poleDescriptions = 0;
 
         $campaign = $this->campaigns->findOneBySlug((string) $data['slug']);
         if ($campaign === null) {
@@ -103,6 +104,12 @@ class VolunteerImportCommand extends Command
                 $campaign->addPole($pole);
                 $this->em->persist($pole);
                 $created['pôles']++;
+            }
+            // Description du pôle : renseignée si absente (ou réécrite avec --overwrite), jamais effacée.
+            $description = trim((string) ($poleData['description'] ?? ''));
+            if ($description !== '' && ($pole->getDescription() === null || $overwrite)) {
+                $pole->setDescription($description);
+                $poleDescriptions++;
             }
 
             foreach ([VolunteerRole::KIND_ACTIVITY => 'activities', VolunteerRole::KIND_FIELD => 'fieldRoles'] as $kind => $key) {
@@ -157,6 +164,7 @@ class VolunteerImportCommand extends Command
         if ($overwrite) {
             $io->text(sprintf('Fiches réécrites : %d', $updated));
         }
+        $io->text(sprintf('Descriptions de pôle renseignées : %d', $poleDescriptions));
 
         if ($dryRun) {
             $io->note('Simulation : rien n\'a été enregistré.');
