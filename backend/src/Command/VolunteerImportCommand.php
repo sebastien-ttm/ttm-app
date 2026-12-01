@@ -44,7 +44,7 @@ class VolunteerImportCommand extends Command
         $this
             ->addArgument('file', InputArgument::REQUIRED, 'Chemin du fichier JSON (ex. data/volunteer/breathman-2027.json)')
             ->addOption('overwrite', null, InputOption::VALUE_NONE, 'Réécrit le contenu des fiches déjà présentes')
-            ->addOption('sync-tasks', null, InputOption::VALUE_NONE, 'Met à jour uniquement les tâches des activités déjà présentes (reprises du classeur)')
+            ->addOption('sync-tasks', null, InputOption::VALUE_NONE, 'Reprend du classeur les tâches des activités et la description des pôles déjà présents (rien d\'autre)')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Affiche ce qui serait fait sans écrire');
     }
 
@@ -108,9 +108,11 @@ class VolunteerImportCommand extends Command
                 $this->em->persist($pole);
                 $created['pôles']++;
             }
-            // Description du pôle : renseignée si absente (ou réécrite avec --overwrite), jamais effacée.
+            // Description du pôle : renseignée si absente, réécrite avec --overwrite ou --sync-tasks (reprise du
+            // classeur), jamais effacée.
             $description = trim((string) ($poleData['description'] ?? ''));
-            if ($description !== '' && ($pole->getDescription() === null || $overwrite)) {
+            if ($description !== '' && $pole->getDescription() !== $description
+                && ($pole->getDescription() === null || $overwrite || $syncTasks)) {
                 $pole->setDescription($description);
                 $poleDescriptions++;
             }
