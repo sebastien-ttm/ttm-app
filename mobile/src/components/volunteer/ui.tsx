@@ -65,8 +65,9 @@ export function StatusChip({ status, prefix }: { status: VolunteerApplicationSta
 }
 
 /**
- * Badge des personnes en place sur une fiche : turquoise si complet, jaune s'il manque quelqu'un (binôme
- * recherché ou postes encore à pourvoir), corail si personne n'est en place.
+ * Badge des bénévoles déjà positionnés sur une fiche : turquoise s'il y a quelqu'un, jaune s'il reste des postes
+ * terrain à pourvoir, corail si personne n'est positionné. Une activité avec une seule personne n'est pas signalée
+ * comme incomplète (pas de « binôme recherché »).
  */
 export function HoldersBadge({ role }: { role: VolunteerRoleSummary }) {
   if (role.holders.length === 0) {
@@ -79,9 +80,7 @@ export function HoldersBadge({ role }: { role: VolunteerRoleSummary }) {
     );
   }
   const names = role.holders.join(', ');
-  let extra = '';
-  if (role.kind === 'activity' && role.needsPartner) extra = ' · binôme recherché';
-  if (role.kind === 'field' && role.missing) extra = ` · encore ${role.missing} à pourvoir`;
+  const extra = role.kind === 'field' && role.missing ? ` · encore ${role.missing} à pourvoir` : '';
   const label = `${role.holderLabel} : ${names}`;
   return (
     <View style={[styles.badge, { backgroundColor: extra ? VOL.sun : VOL.teal }]}>

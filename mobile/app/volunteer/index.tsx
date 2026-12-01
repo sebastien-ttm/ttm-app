@@ -163,7 +163,7 @@ export default function VolunteerHomeScreen() {
 
         <PartHeader
           index={2}
-          title="Les activités et leurs référent·es"
+          title="Les activités des pôles et leurs référent·es"
           text={
             'Une activité est une mission précise au sein d\'un pôle, comme le chronométrage ou la buvette. '
             + 'Elle est confiée à un·e ou plusieurs référent·es. '
