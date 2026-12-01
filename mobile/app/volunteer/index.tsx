@@ -104,17 +104,21 @@ export default function VolunteerHomeScreen() {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Référent·e ou responsable terrain : quelle différence ?</Text>
+          <Text style={styles.cardTitle}>Trois façons de t'engager</Text>
           <View style={styles.two}>
+            <View style={styles.twoCol}>
+              <Text style={styles.twoTitle}><Text style={{ color: VOL.sun }}>●</Text> Bénévole d'un pôle</Text>
+              <Text style={styles.twoText}>Tu rejoins l'équipe d'un pôle, en renfort de ses référent·es, sans porter une activité.</Text>
+              <Bullet text="Engagement souple : tu donnes un coup de main là où le pôle en a besoin" />
+              <Bullet text="Les responsables du pôle te confient tes missions" />
+              <Bullet text="Possible en plus d'une activité, ou à la place" />
+            </View>
             <View style={styles.twoCol}>
               <Text style={styles.twoTitle}><Text style={{ color: VOL.teal }}>●</Text> Référent·e d'activité</Text>
               <Text style={styles.twoText}>Tu prends en charge une activité d'un pôle, de la préparation jusqu'au jour J.</Text>
               <Bullet text="Engagement sur plusieurs mois, surtout depuis chez toi" />
               <Bullet text="Tu prépares, tu décides et tu rends compte aux responsables de ton pôle" />
               <Bullet text="Le week-end, tu pilotes ton activité" />
-              <Text style={styles.twoAlt}>
-                En complément, ou à la place : rejoins un pôle comme bénévole, en renfort de ses référent·es, pour un engagement plus souple.
-              </Text>
             </View>
             <View style={styles.twoCol}>
               <Text style={styles.twoTitle}><Text style={{ color: VOL.coral }}>●</Text> Responsable terrain</Text>
@@ -128,13 +132,11 @@ export default function VolunteerHomeScreen() {
 
         <PartHeader
           index={1}
-          title="Les pôles et leurs référent·es"
+          title="Rejoindre un pôle comme bénévole"
           text={
-            'Un pôle regroupe tout un domaine de l\'organisation (les courses, la sécurité, le site, les bénévoles…). '
-            + 'Il est piloté par deux responsables de pôle. Une activité est une mission précise au sein d\'un pôle, '
-            + 'comme le chronométrage ou la buvette. Elle est confiée à un·e ou plusieurs référent·es. '
-            + `Seules les activités où il manque encore du monde sont affichées : ${campaign.stats.activities} activités, réparties en ${campaign.stats.poles} pôles. `
-            + 'En complément d\'une activité, ou à la place, tu peux aussi rejoindre un pôle comme bénévole, en renfort des référent·es.'
+            'Un pôle regroupe tout un domaine de l\'organisation (les courses, la sécurité, le site, les bénévoles…) '
+            + 'et il est piloté par deux responsables de pôle. Rejoins l\'équipe du pôle qui te parle : ses responsables '
+            + 'te confieront des missions, en renfort des référent·es. C\'est possible en plus d\'une activité, ou à la place.'
           }
         />
         {campaign.poles.map((pole) => (
@@ -156,6 +158,28 @@ export default function VolunteerHomeScreen() {
               </View>
             )}
             <PoleJoin pole={pole} onChanged={load} />
+          </View>
+        ))}
+
+        <PartHeader
+          index={2}
+          title="Les activités et leurs référent·es"
+          text={
+            'Une activité est une mission précise au sein d\'un pôle, comme le chronométrage ou la buvette. '
+            + 'Elle est confiée à un·e ou plusieurs référent·es. '
+            + `Seules les activités où il manque encore du monde sont affichées : ${campaign.stats.activities} activités, `
+            + `réparties en ${campaign.poles.filter((p) => p.activities.length > 0).length} pôles.`
+          }
+        />
+        {campaign.poles.filter((p) => p.activities.length > 0).map((pole) => (
+          <View key={pole.id} style={styles.pole}>
+            <View style={styles.poleHeader}>
+              <View style={[styles.poleDot, { backgroundColor: POLE_COLORS[pole.color] }]} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.poleName}>Pôle {pole.name}</Text>
+                {pole.managerNames ? <Text style={styles.poleManagers}>Responsables de pôle : {pole.managerNames}</Text> : null}
+              </View>
+            </View>
             {pole.activities.map((r) => (
               <RoleTile key={r.id} role={r} kicker="Activité" meta={(r.title ?? '') + ' · ' + r.taskCount + ' tâches'} onPress={() => open(r)} />
             ))}
@@ -165,7 +189,7 @@ export default function VolunteerHomeScreen() {
         {campaign.fieldRoles.length > 0 && (
           <>
             <PartHeader
-              index={2}
+              index={3}
               title="Les responsables terrain"
               text={`${campaign.stats.fieldRoles} postes d'encadrement pendant les jours J, chacun rattaché à une activité et à son ou sa référent·e.`}
             />
@@ -271,8 +295,8 @@ function PoleJoin({ pole, onChanged }: { pole: VolunteerPoleForViewer; onChanged
           </View>
         ) : (
           <Pressable onPress={() => setOpen(true)} style={styles.joinOutline}>
-            <Ionicons name="hand-left-outline" size={16} color={VOL.navy} />
-            <Text style={styles.joinOutlineLabel}>Rejoindre ce pôle comme bénévole, en renfort</Text>
+            <Ionicons name="hand-left" size={16} color="#fff" />
+            <Text style={styles.joinOutlineLabel}>Rejoindre ce pôle comme bénévole</Text>
           </Pressable>
         )
       ) : null}
@@ -341,7 +365,6 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: '800', color: VOL.navy, marginBottom: 10 },
   two: { gap: 10 },
   twoCol: { backgroundColor: VOL.cream, borderRadius: 10, padding: 12 },
-  twoAlt: { fontSize: 12.5, color: VOL.navy, marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderTopColor: VOL.border, fontStyle: 'italic' },
   twoTitle: { fontSize: 15, fontWeight: '800', color: VOL.navy, marginBottom: 4 },
   twoText: { fontSize: 13.5, color: VOL.navy, marginBottom: 4 },
   bullet: { fontSize: 13, color: VOL.navy, marginTop: 2 },
@@ -357,8 +380,8 @@ const styles = StyleSheet.create({
   join: { gap: 8, paddingTop: 4, paddingBottom: 2 },
   joinRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
   joinLink: { color: VOL.coral, fontWeight: '700', fontSize: 13 },
-  joinOutline: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderWidth: 1.5, borderColor: VOL.navy, borderStyle: 'dashed', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
-  joinOutlineLabel: { color: VOL.navy, fontWeight: '700', fontSize: 13 },
+  joinOutline: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: VOL.navy, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
+  joinOutlineLabel: { color: '#fff', fontWeight: '800', fontSize: 13.5 },
   joinInput: { minHeight: 60, borderWidth: 1, borderColor: VOL.border, borderRadius: 10, padding: 10, fontSize: 14, color: VOL.navy, backgroundColor: '#fffdf8', textAlignVertical: 'top' },
   joinBtn: { backgroundColor: VOL.coral, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
   joinBtnLabel: { color: '#fff', fontWeight: '800', fontSize: 13.5 },

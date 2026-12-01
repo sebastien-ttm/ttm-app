@@ -48,9 +48,8 @@ class VolunteerPresenter
                 $tasks += count($this->list($role->getContent()['tasks'] ?? []));
                 $activities++;
             }
-            if ($items === []) {
-                continue;
-            }
+            // Tous les pôles sont renvoyés (on peut rejoindre un pôle comme bénévole même s'il n'a plus d'activité
+            // affichée) ; l'appli ne liste dans la partie « activités » que ceux qui en ont.
             $poles[] = $this->poleForViewer($pole, $minePoles[$pole->getId()] ?? null) + ['activities' => $items];
         }
 
