@@ -141,7 +141,7 @@
                 "phase": "A",
                 "text": "Centraliser les devis et valider les engagements de dépense",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -246,7 +246,7 @@
                 "phase": "A",
                 "text": "Proposer aux entreprises de s'impliquer : dons de produits, prêt de matériel, équipes de salariés au relais",
                 "due": "J-2 mois",
-                "links": "Partenaires (Communication & Partenaires), Logistique (Site & Logistique), Recrutement (Bénévoles)"
+                "links": "Partenaires (Communication & Partenaires), Matériel & achats (Site & Logistique), Recrutement (Bénévoles)"
               },
               {
                 "phase": "P",
@@ -258,7 +258,7 @@
                 "phase": "P",
                 "text": "Confirmer la participation des entreprises locales : livraisons, salariés présents, horaires",
                 "due": "J-15",
-                "links": "Logistique (Site & Logistique), Planning & affectations (Bénévoles)"
+                "links": "Matériel & achats (Site & Logistique), Planning & affectations (Bénévoles)"
               },
               {
                 "phase": "P",
@@ -333,7 +333,7 @@
                 "phase": "A",
                 "text": "Privilégier des fournitures durables et locales dans les achats",
                 "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique), Budget & Achats (Coordination)"
+                "links": "Matériel & achats (Site & Logistique), Budget & Achats (Coordination)"
               },
               {
                 "phase": "A",
@@ -357,7 +357,7 @@
                 "phase": "O",
                 "text": "Faire évacuer les déchets et vérifier la propreté du site",
                 "due": "Dimanche soir",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -427,7 +427,7 @@
     },
     {
       "name": "Course",
-      "description": "Tout ce qui fait la course côté équipes. Règlement et horaires, inscriptions et retrait des dossards, chronométrage et résultats.",
+      "description": "Tout ce qui fait la course côté équipes. Règlement et horaires, inscriptions et retrait des dossards, chronométrage et résultats, tenue de la zone de transition.",
       "managerNames": null,
       "color": "teal",
       "activities": [
@@ -461,7 +461,7 @@
                 "phase": "A",
                 "text": "Écrire le livret des participants",
                 "due": "J-6 semaines",
-                "links": "Parcours (Sécurité & Parcours), Zone de passage de relais (Site & Logistique)"
+                "links": "Parcours (Sécurité & Parcours), Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -471,9 +471,9 @@
               },
               {
                 "phase": "A",
-                "text": "Définir le rôle de chacun, en particulier à la zone de passage de relais",
+                "text": "Définir le rôle de chacun, en particulier à la zone de transition",
                 "due": "J-2 mois",
-                "links": "Zone de passage de relais (Site & Logistique)"
+                "links": "Tenue de la zone de transition (Course)"
               },
               {
                 "phase": "A",
@@ -485,7 +485,7 @@
                 "phase": "A",
                 "text": "Définir avec les autres pôles l'emplacement de la zone de départ et d'arrivée",
                 "due": "J-2 mois",
-                "links": "Parcours (Sécurité & Parcours), Village (Expérience participant et spectateur)"
+                "links": "Parcours (Sécurité & Parcours), Implantation (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -497,7 +497,7 @@
                 "phase": "P",
                 "text": "Faire le point final avec les responsables des autres pôles",
                 "due": "J-7",
-                "links": "Zone de passage de relais (Site & Logistique)"
+                "links": "Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -509,7 +509,7 @@
                 "phase": "P",
                 "text": "Vérifier le matériel de départ et d'arrivée : arche, barrières, sono",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -566,7 +566,7 @@
                 "phase": "A",
                 "text": "Établir les besoins de chronométrage (tapis…), y compris à chaque passage de relais",
                 "due": "J-3 mois",
-                "links": "Zone de passage de relais (Site & Logistique), Parcours (Sécurité & Parcours)"
+                "links": "Zone de transition (Site & Logistique), Parcours (Sécurité & Parcours)"
               },
               {
                 "phase": "A",
@@ -576,9 +576,9 @@
               },
               {
                 "phase": "A",
-                "text": "Définir les points de chronométrage : départ, zone de passage de relais, arrivée",
+                "text": "Définir les points de chronométrage : départ, zone de transition, arrivée",
                 "due": "J-2 mois",
-                "links": "Zone de passage de relais (Site & Logistique)"
+                "links": "Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -590,7 +590,7 @@
                 "phase": "A",
                 "text": "Prévoir l'électricité et la connexion réseau aux points de chronométrage",
                 "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Implantation (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -602,7 +602,7 @@
                 "phase": "P",
                 "text": "Installer les tapis et tester le matériel",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -677,7 +677,7 @@
                 "phase": "A",
                 "text": "Décider si le retrait des dossards se fait la veille, le matin même ou les deux",
                 "due": "J-2 mois",
-                "links": "Village (Expérience participant et spectateur), Logistique (Site & Logistique)"
+                "links": "Implantation (Site & Logistique), Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -707,7 +707,7 @@
                 "phase": "P",
                 "text": "Installer le stand de retrait des dossards",
                 "due": "Veille",
-                "links": "Village (Expérience participant et spectateur), Logistique (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur), Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -720,6 +720,75 @@
                 "text": "Gérer les inscriptions de dernière minute et les changements de relayeur",
                 "due": "Dimanche 28 mars",
                 "links": "Chronométrage (Course)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Tenue de la zone de transition",
+          "title": "Maître·sse du relais",
+          "pitch": "Tu tiens la zone où les relayeurs se passent le tasuki : elle reste claire, sûre et réservée à eux, du premier au dernier relais.",
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Définir les règles de la zone avec la direction de course",
+              "Constituer et briefer l'équipe de la zone",
+              "Tenir la zone et accueillir les relayeurs le jour J"
+            ],
+            "strengths": [
+              "Avoir le sens du collectif : c'est l'esprit de l'Ekiden",
+              "Rester lucide quand tout va vite",
+              "Savoir guider sans hésiter"
+            ],
+            "gain": "Être au cœur de ce qui fait l'Ekiden : le passage du tasuki",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les règles de la zone : entrée, attente, passage, sortie",
+                "due": "J-2 mois",
+                "links": "Course (Course), Zone de transition (Site & Logistique)"
+              },
+              {
+                "phase": "A",
+                "text": "Estimer le nombre de bénévoles nécessaires à la zone",
+                "due": "J-2 mois",
+                "links": "Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Briefer l'équipe de la zone",
+                "due": "J-7",
+                "links": "Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Repérer la zone montée avec l'équipe de montage",
+                "due": "Veille",
+                "links": "Zone de transition (Site & Logistique), Montage & Démontage (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Appeler les relayeurs dans la zone d'attente avant leur relais",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Garder la zone dégagée et réservée aux relayeurs",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Signaler à la direction de course tout passage de tasuki litigieux",
+                "due": "Dimanche 28 mars",
+                "links": "Course (Course)"
               }
             ],
             "phaseDates": [
@@ -792,7 +861,7 @@
           "activity": "Chronométrage",
           "content": {
             "reportsTo": "Référent·e Chronométrage, en lien avec le prestataire",
-            "location": "Départ, zone de passage de relais et arrivée",
+            "location": "Départ, zone de transition et arrivée",
             "countNote": "Un seul, en lien avec le prestataire",
             "team": "Les bénévoles du chronométrage",
             "schedule": [
@@ -812,7 +881,7 @@
             "missions": [
               "Accueillir le prestataire et l'aider à s'installer",
               "Vérifier que tapis, puces et liaison réseau fonctionnent avant le premier départ",
-              "Suivre les passages à la zone de passage de relais et à l'arrivée",
+              "Suivre les passages à la zone de transition et à l'arrivée",
               "Signaler tout passage manquant au prestataire et à la direction de course",
               "Afficher les résultats et remettre les classements à la direction de course"
             ],
@@ -879,6 +948,56 @@
               "À l'aise avec un ordinateur ou une tablette"
             ]
           }
+        },
+        {
+          "name": "Responsable de la zone de transition",
+          "title": "Garde le relais",
+          "pitch": "Tu tiens la zone où les relayeurs se passent le tasuki : elle doit rester claire, sûre et réservée à eux.",
+          "published": false,
+          "manualNames": null,
+          "activity": "Tenue de la zone de transition",
+          "content": {
+            "reportsTo": "Référent·e Tenue de la zone de transition",
+            "location": "Zone de transition (plan à définir)",
+            "countNote": "Un par zone de transition",
+            "team": "Les bénévoles de la zone de transition",
+            "schedule": [
+              {
+                "when": "Vers J-7",
+                "what": "Briefing avec le référent, remise du plan de la zone"
+              },
+              {
+                "when": "Veille · samedi 27 mars",
+                "what": "Repérage de la zone montée par l'équipe de montage"
+              },
+              {
+                "when": "Dimanche 28 mars",
+                "what": "Du premier au dernier relais"
+              }
+            ],
+            "missions": [
+              "Tenir la zone dégagée et réservée aux relayeurs",
+              "Appeler les relayeurs dans la zone d'attente avant leur relais",
+              "Guider chaque relayeur vers l'entrée de la zone au bon moment",
+              "Signaler à la direction de course tout passage de tasuki litigieux",
+              "Aider les relayeurs qui ont fini à quitter la zone"
+            ],
+            "rules": [
+              "La décision reste à la direction de course : on signale, on ne sanctionne pas",
+              "Le public reste en dehors de la zone",
+              "Un relayeur blessé : on reste avec lui et on alerte le PC sécurité"
+            ],
+            "equipment": [
+              "Radio",
+              "Gilet haute visibilité",
+              "Plan de la zone",
+              "Liste de l'ordre des équipes"
+            ],
+            "prerequisites": [
+              "Majeur·e",
+              "Calme et sens de l'équipe"
+            ]
+          }
         }
       ]
     },
@@ -923,7 +1042,7 @@
                 "phase": "A",
                 "text": "Obtenir l'autorisation d'occuper le site auprès de la mairie de Toulouse",
                 "due": "J-3 mois",
-                "links": "Village (Expérience participant et spectateur)"
+                "links": "Implantation (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -947,7 +1066,7 @@
                 "phase": "P",
                 "text": "Diffuser les arrêtés et informer les riverains",
                 "due": "J-15",
-                "links": "Village (Expérience participant et spectateur), Parkings & circulation (Expérience participant et spectateur)"
+                "links": "Implantation (Site & Logistique), Parkings & circulation (Expérience participant et spectateur)"
               },
               {
                 "phase": "P",
@@ -1097,7 +1216,7 @@
                 "phase": "A",
                 "text": "Mesurer le parcours et la distance de chaque relais",
                 "due": "J-2 mois",
-                "links": "Zone de passage de relais (Site & Logistique)"
+                "links": "Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -1121,7 +1240,7 @@
                 "phase": "A",
                 "text": "Prévoir le matériel de balisage : flèches, rubalise, panneaux, plots",
                 "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -1191,13 +1310,13 @@
                 "phase": "A",
                 "text": "Prévoir le lieu de ravitaillement",
                 "due": "J-3 mois",
-                "links": "Parcours (Sécurité & Parcours), Village (Expérience participant et spectateur)"
+                "links": "Parcours (Sécurité & Parcours), Implantation (Site & Logistique)"
               },
               {
                 "phase": "A",
                 "text": "Définir les besoins : eau, matériel, contenants, nourriture, boissons",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique), Éco-responsabilité (Coordination)"
+                "links": "Matériel & achats (Site & Logistique), Éco-responsabilité (Coordination)"
               },
               {
                 "phase": "A",
@@ -1215,7 +1334,7 @@
                 "phase": "P",
                 "text": "Récupérer le matériel et les denrées",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -1400,12 +1519,170 @@
     },
     {
       "name": "Site & Logistique",
-      "description": "Il fait sortir le site de terre. Matériel et prestataires, montage et démontage, zone de passage de relais.",
+      "description": "Il fait sortir le site de terre. Plan d'implantation, matériel et achats, montage et démontage, signalétique, plan et montage de la zone de transition.",
       "managerNames": null,
       "color": "orange",
       "activities": [
         {
-          "name": "Logistique",
+          "name": "Implantation",
+          "title": "Architecte du site",
+          "pitch": "Tu dessines le plan de l'Ekiden : village, aire d'arrivée, départ, zone de transition et PC.",
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Dessiner et faire valider le plan du site",
+              "Prévoir l'eau et l'électricité",
+              "Gérer les états des lieux avec la mairie de Toulouse"
+            ],
+            "strengths": [
+              "Avoir le sens de l'espace",
+              "Aimer les plans et les cartes",
+              "Savoir concilier les besoins de chaque pôle"
+            ],
+            "eco": "Tu places les points de tri là où passent les coureurs et le public.",
+            "gain": "Voir ton plan prendre vie la veille de l'Ekiden",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les plans d'implantation : village, aire d'arrivée, zone de transition, électricité, toilettes, retrait des dossards, consigne",
+                "due": "J-3 mois",
+                "links": "Village (Expérience participant et spectateur), Zone de transition (Site & Logistique), Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Faire valider le plan par la mairie de Toulouse",
+                "due": "J-3 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir l'électricité et les points d'alimentation du village et des points de chronométrage",
+                "due": "J-6 semaines",
+                "links": "Matériel & achats (Site & Logistique), Chronométrage (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Préparer les flyers pour les riverains",
+                "due": "J-1 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Fixer avec la mairie de Toulouse la date de l'état des lieux d'entrée et de sortie",
+                "due": "J-2 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "P",
+                "text": "Envoyer le plan définitif à tous les pôles",
+                "due": "J-7",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "P",
+                "text": "Distribuer des flyers aux riverains",
+                "due": "J-7",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Repérer le site et marquer les emplacements au sol avec l'équipe de montage",
+                "due": "Veille",
+                "links": "Montage & Démontage (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Faire l'état des lieux de sortie et restituer le site à la mairie de Toulouse",
+                "due": "Dimanche soir",
+                "links": "Montage & Démontage (Site & Logistique)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Signalétique",
+          "title": "Chef·fe du fléchage",
+          "pitch": "Tu fais en sorte que les équipes, le public et les bénévoles trouvent toujours leur chemin.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Concevoir les panneaux et le fléchage",
+              "Commander les impressions",
+              "Poser, vérifier et retirer la signalétique"
+            ],
+            "strengths": [
+              "Avoir l'œil pour les détails",
+              "Aimer le concret",
+              "Se mettre à la place de quelqu'un qui découvre le site"
+            ],
+            "eco": "Tu réutilises la signalétique d'une édition à l'autre et tu limites les impressions.",
+            "gain": "Un travail visible de tous",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Faire l'inventaire de la signalétique existante",
+                "due": "J-3 mois",
+                "links": "Matériel & achats (Site & Logistique)"
+              },
+              {
+                "phase": "A",
+                "text": "Concevoir les panneaux et le fléchage : site, parkings, zone de transition, partenaires",
+                "due": "J-2 mois",
+                "links": "Réseaux & presse (Communication & Partenaires), Partenaires (Communication & Partenaires), Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Commander les impressions et les panneaux de stationnement et de direction sur le site",
+                "due": "J-6 semaines",
+                "links": "Budget & Achats (Coordination), Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Poser le fléchage routier d'accès",
+                "due": "J-2",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Poser la signalétique du site",
+                "due": "Veille",
+                "links": ""
+              },
+              {
+                "phase": "P",
+                "text": "Installer les banderoles et les oriflammes des partenaires",
+                "due": "Veille",
+                "links": "Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "O",
+                "text": "Vérifier et remettre en place la signalétique",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Retirer et ranger la signalétique",
+                "due": "Dimanche soir",
+                "links": "Montage & Démontage (Site & Logistique)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Matériel & achats",
           "title": "Chef·fe du magasin",
           "pitch": "Tu trouves, réserves et fais livrer tout le matériel dont les pôles ont besoin, et tu le rends en bon état.",
           "published": false,
@@ -1414,7 +1691,7 @@
             "missions": [
               "Établir la liste du matériel avec les pôles",
               "Réserver ou se procurer le matériel",
-              "Piloter les prestataires, le montage et le démontage"
+              "Piloter les prestataires et les livraisons"
             ],
             "strengths": [
               "Être organisé·e et anticiper",
@@ -1422,7 +1699,7 @@
               "Oser relancer un prestataire"
             ],
             "eco": "Tu privilégies le prêt et la location à l'achat, et tu rends le matériel en bon état.",
-            "gain": "Voir comment un site se monte en une journée et se rend en une soirée",
+            "gain": "Savoir où se trouve chaque objet de l'Ekiden",
             "tasks": [
               {
                 "phase": "A",
@@ -1434,7 +1711,7 @@
                 "phase": "A",
                 "text": "Réserver et se procurer le matériel : prêt de la mairie, location, achat",
                 "due": "J-2 mois",
-                "links": ""
+                "links": "Budget & Achats (Coordination)"
               },
               {
                 "phase": "A",
@@ -1444,27 +1721,79 @@
               },
               {
                 "phase": "A",
-                "text": "Organiser le transport en navette",
-                "due": "J-6 semaines",
-                "links": "Parkings & circulation (Expérience participant et spectateur)"
-              },
-              {
-                "phase": "A",
                 "text": "Établir le calendrier des livraisons et des retours de matériel",
                 "due": "J-1 mois",
-                "links": ""
-              },
-              {
-                "phase": "P",
-                "text": "Mettre en place et monter le village",
-                "due": "Veille",
-                "links": "Village (Expérience participant et spectateur)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "P",
                 "text": "Réceptionner le matériel et le contrôler",
                 "due": "Veille",
+                "links": "Montage & Démontage (Site & Logistique)"
+              },
+              {
+                "phase": "P",
+                "text": "Préparer un kit de matériel par pôle",
+                "due": "J-3",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "O",
+                "text": "Tenir le magasin central : prêts, radios, consommables",
+                "due": "Dimanche 28 mars",
                 "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Faire l'inventaire du matériel au démontage et le rendre",
+                "due": "Dimanche soir",
+                "links": "Montage & Démontage (Site & Logistique)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Montage & Démontage",
+          "title": "Chef·fe de chantier",
+          "pitch": "Tu montes le site la veille de l'Ekiden et tu le rends propre le soir même.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Planifier le montage et le démontage",
+              "Organiser le transport en navette",
+              "Diriger les équipes de montage et de démontage"
+            ],
+            "strengths": [
+              "Aimer le travail physique en équipe",
+              "Savoir organiser un chantier",
+              "Être endurant·e"
+            ],
+            "eco": "Tu fais trier les déchets du montage et rapporter le matériel intact.",
+            "gain": "Voir comment un site se monte en une journée et se rend en une soirée",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Planifier le montage et le démontage",
+                "due": "J-2 mois",
+                "links": "Implantation (Site & Logistique)"
+              },
+              {
+                "phase": "A",
+                "text": "Estimer le nombre de bénévoles par créneau de montage et de démontage",
+                "due": "J-2 mois",
+                "links": "Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser le transport en navette",
+                "due": "J-6 semaines",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
               },
               {
                 "phase": "P",
@@ -1473,16 +1802,22 @@
                 "links": "Planning & affectations (Bénévoles)"
               },
               {
-                "phase": "O",
-                "text": "Démonter le village",
-                "due": "Dimanche soir",
-                "links": ""
+                "phase": "P",
+                "text": "Mettre en place et monter le village : barnums, barrières, arche, podium, sono",
+                "due": "Veille",
+                "links": "Village (Expérience participant et spectateur), Implantation (Site & Logistique)"
+              },
+              {
+                "phase": "P",
+                "text": "Monter la zone de transition avec le référent de la zone",
+                "due": "Veille",
+                "links": "Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "O",
-                "text": "Faire l'inventaire du matériel au démontage et le rendre",
+                "text": "Démonter le village et la zone de transition, puis charger le matériel",
                 "due": "Dimanche soir",
-                "links": ""
+                "links": "Zone de transition (Site & Logistique), Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -1499,41 +1834,41 @@
           }
         },
         {
-          "name": "Zone de passage de relais",
-          "title": "Maître·sse du relais",
-          "pitch": "Tu aménages la zone où les relayeurs se passent le tasuki : un endroit clair, sûr et bien tenu.",
+          "name": "Zone de transition",
+          "title": "Architecte de la zone",
+          "pitch": "Tu dessines et tu montes la zone où les relayeurs se passent le tasuki : un endroit clair, sûr et prêt dès la veille.",
           "published": false,
           "manualNames": "PB",
           "content": {
             "missions": [
-              "Définir le plan de la zone de passage de relais",
-              "Demander le matériel nécessaire à la Logistique",
-              "Tenir la zone et accueillir les relayeurs le jour J"
+              "Définir le plan de la zone de transition",
+              "Demander le matériel nécessaire au magasin",
+              "Monter et marquer la zone la veille"
             ],
             "strengths": [
-              "Avoir le sens du collectif : c'est l'esprit de l'Ekiden",
-              "Rester lucide quand tout va vite",
-              "Savoir guider sans hésiter"
+              "Avoir le sens de l'espace et des flux : attente, passage, sortie",
+              "Aimer le concret : barrières, marquage, panneaux",
+              "Penser à ceux qui tiendront la zone le jour J"
             ],
-            "gain": "Être au cœur de ce qui fait l'Ekiden : le passage du tasuki",
+            "gain": "Voir prendre forme le lieu où se joue le passage du tasuki",
             "tasks": [
               {
                 "phase": "A",
-                "text": "Définir le plan de la zone de passage de relais",
+                "text": "Définir le plan de la zone de transition : attente, entrée, passage, sortie",
                 "due": "J-3 mois",
                 "links": "Parcours (Sécurité & Parcours), Course (Course)"
               },
               {
                 "phase": "A",
-                "text": "Demander le matériel nécessaire à la Logistique",
+                "text": "Dimensionner la zone selon le nombre d'équipes",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Inscriptions & dossards (Course)"
               },
               {
                 "phase": "A",
-                "text": "Définir les règles de la zone : entrée, attente, passage, sortie",
+                "text": "Demander le matériel nécessaire : barrières, panneaux, marquage",
                 "due": "J-2 mois",
-                "links": "Course (Course)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -1549,33 +1884,21 @@
               },
               {
                 "phase": "P",
-                "text": "Marquer la zone au sol et poser barrières et panneaux",
-                "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "text": "Remettre le plan de la zone au référent de la tenue de la zone",
+                "due": "J-7",
+                "links": "Tenue de la zone de transition (Course)"
               },
               {
                 "phase": "P",
-                "text": "Briefer l'équipe de la zone",
-                "due": "J-7",
-                "links": "Planning & affectations (Bénévoles)"
+                "text": "Marquer la zone au sol et poser barrières et panneaux",
+                "due": "Veille",
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
-                "text": "Appeler les relayeurs dans la zone d'attente avant leur relais",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Garder la zone dégagée et réservée aux relayeurs",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Signaler à la direction de course tout passage de tasuki litigieux",
-                "due": "Dimanche 28 mars",
-                "links": "Course (Course)"
+                "text": "Démonter la zone et ranger le matériel",
+                "due": "Dimanche soir",
+                "links": "Montage & Démontage (Site & Logistique)"
               }
             ],
             "phaseDates": [
@@ -1588,65 +1911,15 @@
       ],
       "fieldRoles": [
         {
-          "name": "Responsable de la zone de passage de relais",
-          "title": "Garde le relais",
-          "pitch": "Tu tiens la zone où les relayeurs se passent le tasuki : elle doit rester claire, sûre et réservée à eux.",
-          "published": false,
-          "manualNames": null,
-          "activity": "Zone de passage de relais",
-          "content": {
-            "reportsTo": "Référent·e Zone de passage de relais",
-            "location": "Zone de passage de relais (plan à définir)",
-            "countNote": "Un par zone de passage de relais",
-            "team": "Les bénévoles de la zone de passage de relais",
-            "schedule": [
-              {
-                "when": "Vers J-7",
-                "what": "Briefing avec le référent, remise du plan de la zone"
-              },
-              {
-                "when": "Veille · samedi 27 mars",
-                "what": "Marquage de la zone et pose des barrières"
-              },
-              {
-                "when": "Dimanche 28 mars",
-                "what": "Du premier au dernier relais"
-              }
-            ],
-            "missions": [
-              "Tenir la zone dégagée et réservée aux relayeurs",
-              "Appeler les relayeurs dans la zone d'attente avant leur relais",
-              "Guider chaque relayeur vers l'entrée de la zone au bon moment",
-              "Signaler à la direction de course tout passage de tasuki litigieux",
-              "Aider les relayeurs qui ont fini à quitter la zone"
-            ],
-            "rules": [
-              "La décision reste à la direction de course : on signale, on ne sanctionne pas",
-              "Le public reste en dehors de la zone",
-              "Un relayeur blessé : on reste avec lui et on alerte le PC sécurité"
-            ],
-            "equipment": [
-              "Radio",
-              "Gilet haute visibilité",
-              "Plan de la zone",
-              "Liste de l'ordre des équipes"
-            ],
-            "prerequisites": [
-              "Majeur·e",
-              "Calme et sens de l'équipe"
-            ]
-          }
-        },
-        {
           "name": "Chef·fe d'équipe montage & démontage",
           "title": "Monte et démonte",
           "pitch": "Tu diriges l'équipe qui monte le site la veille et le rend propre le dimanche soir.",
           "published": false,
           "requiredCount": 2,
           "manualNames": null,
-          "activity": "Logistique",
+          "activity": "Montage & Démontage",
           "content": {
-            "reportsTo": "Référent·e Logistique",
+            "reportsTo": "Référent·e Montage & Démontage",
             "location": "Site de l'Ekiden",
             "countNote": "Un au montage, un au démontage",
             "team": "L'équipe de montage ou de démontage",
@@ -1730,7 +2003,7 @@
                 "phase": "A",
                 "text": "Prévoir des barrières et une zone dégagée sur la ligne d'arrivée, sans accès au public",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique), Course (Course)"
+                "links": "Matériel & achats (Site & Logistique), Course (Course)"
               },
               {
                 "phase": "A",
@@ -1748,7 +2021,7 @@
                 "phase": "P",
                 "text": "Installer l'arche, les barrières et la ligne d'arrivée : espace dégagé sur la ligne, sans accès au public",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -1778,42 +2051,23 @@
         },
         {
           "name": "Village",
-          "title": "Architecte du village",
-          "pitch": "Tu dessines le village où les équipes se retrouvent avant et après la course : arrivée, consigne, toilettes, retrait des dossards.",
+          "title": "Chef·fe du village",
+          "pitch": "Tu fais vivre le village où les équipes se retrouvent avant et après la course : consigne, toilettes, retrait des dossards, stands et écran.",
           "published": false,
           "manualNames": "PB",
           "content": {
             "missions": [
-              "Définir les plans d'implantation",
-              "Gérer la signalétique et informer les riverains",
-              "Organiser l'état des lieux et la restitution du site avec la mairie de Toulouse"
+              "Organiser la consigne, les toilettes et le retrait des dossards",
+              "Prévoir la sono, l'écran et les stands des partenaires et des clubs",
+              "Ouvrir et faire vivre le village le jour J"
             ],
             "strengths": [
-              "Savoir lire un plan et se représenter l'espace",
               "Penser au confort de chacun",
-              "Être à l'aise avec les riverains et la mairie"
+              "Savoir accueillir équipes, public et partenaires",
+              "Rester disponible toute la journée"
             ],
-            "eco": "Tu réutilises la signalétique d'une édition à l'autre et tu limites les impressions.",
-            "gain": "Dessiner le lieu où des centaines de personnes vont se retrouver",
+            "gain": "Faire vivre le lieu où des centaines de personnes vont se retrouver",
             "tasks": [
-              {
-                "phase": "A",
-                "text": "Définir les plans d'implantation : village, aire d'arrivée, électricité, toilettes, retrait des dossards, consigne",
-                "due": "J-3 mois",
-                "links": "Zone de passage de relais (Site & Logistique), Logistique (Site & Logistique), Inscriptions & dossards (Course)"
-              },
-              {
-                "phase": "A",
-                "text": "Définir et commander la signalétique : panneaux de stationnement et panneaux de direction sur le site",
-                "due": "J-6 semaines",
-                "links": "Parkings & circulation (Expérience participant et spectateur)"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir l'électricité et les points d'alimentation du village",
-                "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique), Chronométrage (Course)"
-              },
               {
                 "phase": "A",
                 "text": "Organiser la consigne des affaires des équipes",
@@ -1822,21 +2076,15 @@
               },
               {
                 "phase": "A",
-                "text": "Préparer les flyers pour les riverains",
-                "due": "J-1 mois",
-                "links": "Autorisations administratives (Sécurité & Parcours)"
-              },
-              {
-                "phase": "A",
-                "text": "Fixer avec la mairie de Toulouse la date de l'état des lieux d'entrée et de sortie",
+                "text": "Prévoir les toilettes et leur entretien tout au long de la journée",
                 "due": "J-2 mois",
-                "links": "Autorisations administratives (Sécurité & Parcours)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "A",
                 "text": "Prévoir une sono et un écran pour suivre la course depuis le village",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique), Animations & speakers (Expérience participant et spectateur)"
+                "links": "Matériel & achats (Site & Logistique), Animations & speakers (Expérience participant et spectateur)"
               },
               {
                 "phase": "A",
@@ -1846,27 +2094,9 @@
               },
               {
                 "phase": "P",
-                "text": "Distribuer des flyers aux riverains",
-                "due": "J-7",
-                "links": "Parkings & circulation (Expérience participant et spectateur)"
-              },
-              {
-                "phase": "P",
-                "text": "Poser la signalétique",
-                "due": "Veille",
-                "links": ""
-              },
-              {
-                "phase": "P",
                 "text": "Installer les stands des partenaires et les oriflammes",
                 "due": "Veille",
-                "links": "Partenaires (Communication & Partenaires), Logistique (Site & Logistique)"
-              },
-              {
-                "phase": "P",
-                "text": "Implanter le village selon le plan avec l'équipe de montage",
-                "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Partenaires (Communication & Partenaires), Signalétique (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -1885,12 +2115,6 @@
                 "text": "Faire vivre le village pendant la journée : écran, musique, stands",
                 "due": "Dimanche 28 mars",
                 "links": "Animations & speakers (Expérience participant et spectateur)"
-              },
-              {
-                "phase": "O",
-                "text": "Faire l'état des lieux de sortie et restituer le site à la mairie de Toulouse",
-                "due": "Dimanche soir",
-                "links": "Logistique (Site & Logistique)"
               }
             ],
             "phaseDates": [
@@ -1924,7 +2148,7 @@
                 "phase": "A",
                 "text": "Établir la liste du matériel et des consommables nécessaires",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique), Éco-responsabilité (Coordination)"
+                "links": "Matériel & achats (Site & Logistique), Éco-responsabilité (Coordination)"
               },
               {
                 "phase": "A",
@@ -1960,13 +2184,13 @@
                 "phase": "P",
                 "text": "Réceptionner et stocker les produits au froid",
                 "due": "J-2",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "P",
                 "text": "Installer la buvette et vérifier la chaîne du froid",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -1996,7 +2220,7 @@
                 "phase": "O",
                 "text": "Faire les comptes et rendre le matériel",
                 "due": "Dimanche soir",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               }
             ],
             "phaseDates": [
@@ -2053,13 +2277,13 @@
                 "phase": "A",
                 "text": "Préparer le panneau des prix et le matériel de vente : table, miroir pour les essayages",
                 "due": "J-1 mois",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "P",
                 "text": "Préparer le stand, le stock et les précommandes",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -2120,9 +2344,9 @@
               },
               {
                 "phase": "A",
-                "text": "Créer une fan zone à la zone de passage de relais, avec de la musique et un commentaire en direct",
+                "text": "Créer une fan zone à la zone de transition, avec de la musique et un commentaire en direct",
                 "due": "J-2 mois",
-                "links": "Zone de passage de relais (Site & Logistique)"
+                "links": "Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -2140,7 +2364,7 @@
                 "phase": "P",
                 "text": "Installer et tester la sono",
                 "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Montage & Démontage (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -2198,7 +2422,7 @@
                 "phase": "A",
                 "text": "Définir les zones de stationnement",
                 "due": "J-3 mois",
-                "links": "Autorisations administratives (Sécurité & Parcours), Village (Expérience participant et spectateur)"
+                "links": "Autorisations administratives (Sécurité & Parcours), Implantation (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -2222,7 +2446,7 @@
                 "phase": "A",
                 "text": "Prévoir les panneaux de stationnement et de direction",
                 "due": "J-6 semaines",
-                "links": "Village (Expérience participant et spectateur)"
+                "links": "Signalétique (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -2234,7 +2458,7 @@
                 "phase": "P",
                 "text": "Informer les riverains des restrictions de stationnement",
                 "due": "J-7",
-                "links": "Village (Expérience participant et spectateur)"
+                "links": "Implantation (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -2363,7 +2587,7 @@
             "rules": [
               "Les issues et les accès des secours restent libres",
               "Un objet suspect ou un souci de sécurité : on prévient le PC sécurité",
-              "Un souci d'installation : on prévient la Logistique tout de suite"
+              "Un souci d'installation : on prévient le pôle Site & Logistique tout de suite"
             ],
             "equipment": [
               "Plan d'implantation",
@@ -2703,7 +2927,7 @@
                 "phase": "A",
                 "text": "Prévoir les tee-shirts ou gilets qui permettent de reconnaître les bénévoles",
                 "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Matériel & achats (Site & Logistique)"
               },
               {
                 "phase": "A",
@@ -2960,7 +3184,7 @@
                 "phase": "P",
                 "text": "Préparer la feuille de route des photographes et des vidéastes : zones, horaires, passages de relais",
                 "due": "J-7",
-                "links": "Planning & affectations (Bénévoles), Zone de passage de relais (Site & Logistique)"
+                "links": "Planning & affectations (Bénévoles), Zone de transition (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -3029,7 +3253,7 @@
                 "phase": "A",
                 "text": "Faire la demande d'oriflammes et de branding à la mairie de Toulouse",
                 "due": "J-2 mois",
-                "links": "Village (Expérience participant et spectateur), Autorisations administratives (Sécurité & Parcours)"
+                "links": "Signalétique (Site & Logistique), Autorisations administratives (Sécurité & Parcours)"
               },
               {
                 "phase": "P",
@@ -3041,7 +3265,7 @@
                 "phase": "P",
                 "text": "Installer les stands et les banderoles des partenaires",
                 "due": "Veille",
-                "links": "Village (Expérience participant et spectateur), Logistique (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur), Signalétique (Site & Logistique)"
               },
               {
                 "phase": "O",
