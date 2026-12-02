@@ -15,6 +15,7 @@ import type {
   VolunteerApplication,
   VolunteerApplicationStatus,
   VolunteerCampaign,
+  VolunteerCampaignRef,
   VolunteerManageResponse,
   VolunteerPoleForViewer,
   VolunteerRoleDetail,
@@ -757,8 +758,14 @@ export const board = {
 
 /** Bénévolat d'événement (Breathman…) : fiches, candidatures, espace des responsables de pôle. */
 export const volunteer = {
-  /** Campagne en cours, ou null s'il n'y en a pas. */
-  current: () => api.get<{ campaign: VolunteerCampaign | null }>('/api/volunteer/current'),
+  /**
+   * Campagne en cours (la plus proche, ou celle désignée par `campaignId`), ou null s'il n'y en a pas ; `campaigns` liste
+   * tous les appels ouverts (le club peut en avoir deux en même temps).
+   */
+  current: (campaignId?: number) =>
+    api.get<{ campaign: VolunteerCampaign | null; campaigns?: VolunteerCampaignRef[] }>(
+      `/api/volunteer/current${campaignId ? `?campaign=${campaignId}` : ''}`,
+    ),
   role: (id: number) => api.get<VolunteerRoleDetail>(`/api/volunteer/roles/${id}`),
   apply: (id: number, message: string | null) =>
     api.post<VolunteerRoleDetail>(`/api/volunteer/roles/${id}/application`, { message }),

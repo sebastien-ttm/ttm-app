@@ -1827,6 +1827,16 @@ export type VolunteerRoleSummary = {
   published?: boolean;
 };
 
+/** Un appel à bénévoles ouvert (liste du sélecteur quand le club en a plusieurs en même temps). */
+export type VolunteerCampaignRef = {
+  id: number;
+  name: string;
+  startsOn: string;
+  endsOn: string | null;
+  /** Non publié : visible seulement par ses testeurs. */
+  preview: boolean;
+};
+
 export type VolunteerCampaign = {
   id: number;
   name: string;

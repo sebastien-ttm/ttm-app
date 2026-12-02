@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack, useFocusEffect } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -18,6 +18,8 @@ type Tab = 'pending' | 'done' | 'roles';
  * directement un adhérent à une fiche.
  */
 export default function VolunteerManageScreen() {
+  const params = useLocalSearchParams<{ campaign?: string }>();
+  const campaignParam = params.campaign ? Number(params.campaign) || undefined : undefined;
   const [campaignId, setCampaignId] = useState<number | null>(null);
   const [data, setData] = useState<VolunteerManageResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +31,7 @@ export default function VolunteerManageScreen() {
   const load = useCallback(async () => {
     try {
       setError(null);
-      const { campaign } = await volunteerApi.current();
+      const { campaign } = await volunteerApi.current(campaignParam);
       if (!campaign || !campaign.isManager) {
         setError('Cet espace est réservé aux responsables de pôle.');
         return;
@@ -41,7 +43,7 @@ export default function VolunteerManageScreen() {
     } finally {
       setRefreshing(false);
     }
-  }, []);
+  }, [campaignParam]);
 
   useFocusEffect(useCallback(() => { void load(); }, [load]));
 

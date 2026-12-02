@@ -1,0 +1,658 @@
+{
+  "slug": "ekiden-toulouse-2027",
+  "name": "Ekiden de Toulouse 2027",
+  "startsOn": "2027-04-04",
+  "endsOn": null,
+  "location": "Toulouse",
+  "applicationsDeadline": null,
+  "intro": "L'Ekiden de Toulouse est un marathon en relais : six coureurs se partagent les 42,195 km. Pour l'organiser, chaque activité a besoin de bénévoles. Choisis celle qui te ressemble : son responsable te répond dans l'appli.",
+  "poles": [
+    {
+      "name": "Organisation sportive",
+      "description": "Il réunit les équipes qui font tourner l'épreuve (course, parcours, sécurité, ravitaillements, zone de passage de relais, chronométrage, logistique, village, buvette, stationnement, gestion des bénévoles). Le pôle organise son fonctionnement interne, définit le nombre de bénévoles et le matériel dont il a besoin le jour de l'événement, et partage son avancement, ses points durs et ses besoins vis-à-vis des autres pôles lors de la réunion hebdomadaire.",
+      "managerNames": null,
+      "color": "teal",
+      "activities": [
+        {
+          "name": "Course",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Définir les horaires de la course",
+              "Échanger avec les arbitres",
+              "Écrire le livret des participants"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les horaires de la course",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Échanger avec les arbitres",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Écrire le livret des participants",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Sécurité",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Définir le besoin de sécurité de l'événement",
+              "Identifier les zones à risque",
+              "Choisir le prestataire de secours",
+              "Gérer le pool de signaleurs",
+              "Organiser le contrôle antidopage",
+              "Fournir les informations au pôle « Demandes administratives »"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir le besoin de sécurité de l'événement",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Identifier les zones à risque",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Choisir le prestataire de secours",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Gérer le pool de signaleurs",
+                "due": "À définir",
+                "links": "Parcours"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser le contrôle antidopage",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Fournir les informations au pôle « Demandes administratives »",
+                "due": "À définir",
+                "links": "Demandes administratives (autre pôle)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Parcours",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "Nicolas LH, Romain A",
+          "content": {
+            "missions": [
+              "Choisir le parcours",
+              "Mesurer le parcours",
+              "Tracer le parcours",
+              "Marquer le parcours",
+              "Prévoir le positionnement des signaleurs"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Choisir le parcours",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Mesurer le parcours",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Tracer le parcours",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Marquer le parcours",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir le positionnement des signaleurs",
+                "due": "À définir",
+                "links": "Sécurité"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ravitaillement",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "Pascale J",
+          "content": {
+            "missions": [
+              "Prévoir le lieu de ravitaillement",
+              "Définir les besoins : eau, matériel, contenants, nourriture, boissons"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Prévoir le lieu de ravitaillement",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Définir les besoins : eau, matériel, contenants, nourriture, boissons",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Zone de passage de relais",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Définir le plan de la zone de passage de relais",
+              "Demander le matériel nécessaire à la Logistique"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir le plan de la zone de passage de relais",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Demander le matériel nécessaire à la Logistique",
+                "due": "À définir",
+                "links": "Logistique"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Éco-responsabilité",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [],
+            "tasks": []
+          }
+        },
+        {
+          "name": "Gestion bénévoles",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "Mathilde M",
+          "content": {
+            "missions": [
+              "Choisir une plateforme d'inscription des bénévoles",
+              "Gérer la campagne d'inscription des bénévoles",
+              "Relancer les adhérents non positionnés",
+              "Recueillir les besoins de chaque pôle",
+              "Saisir les postes, les plages horaires et le nombre de bénévoles de chaque pôle",
+              "Affecter les bénévoles aux postes définis",
+              "Prévoir les repas des bénévoles et s'assurer que tout se passe bien pour eux"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Choisir une plateforme d'inscription des bénévoles",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Gérer la campagne d'inscription des bénévoles",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Relancer les adhérents non positionnés",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Recueillir les besoins de chaque pôle",
+                "due": "À définir",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Saisir les postes, les plages horaires et le nombre de bénévoles de chaque pôle",
+                "due": "À définir",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Affecter les bénévoles aux postes définis",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les repas des bénévoles et s'assurer que tout se passe bien pour eux",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Chronométrage",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Établir les besoins de chronométrage (tapis…)",
+              "Choisir le prestataire de chronométrage"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Établir les besoins de chronométrage (tapis…)",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Choisir le prestataire de chronométrage",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Logistique",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Établir avec les différents pôles la liste du matériel nécessaire : tentes, podium, arches, barrières, tables, chaises, sono, remorque frigo, camion, consigne, retrait des dossards, toilettes",
+              "Réserver et se procurer le matériel : prêt de la mairie, location, achat",
+              "Gérer les prestataires externes",
+              "Mettre en place, monter et démonter le village",
+              "Organiser le transport en navette"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Établir avec les différents pôles la liste du matériel nécessaire : tentes, podium, arches, barrières, tables, chaises, sono, remorque frigo, camion, consigne, retrait des dossards, toilettes",
+                "due": "À définir",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Réserver et se procurer le matériel : prêt de la mairie, location, achat",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Gérer les prestataires externes",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Mettre en place, monter et démonter le village",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Organiser le transport en navette",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Village",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Définir les plans d'implantation : village, aire d'arrivée, électricité, toilettes, retrait des dossards, consigne",
+              "Gérer la signalétique : panneaux de stationnement et panneaux de direction sur le site",
+              "Distribuer des flyers aux riverains",
+              "Organiser l'état des lieux et la restitution du site avec la mairie de Toulouse"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les plans d'implantation : village, aire d'arrivée, électricité, toilettes, retrait des dossards, consigne",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Gérer la signalétique : panneaux de stationnement et panneaux de direction sur le site",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Distribuer des flyers aux riverains",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Organiser l'état des lieux et la restitution du site avec la mairie de Toulouse",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Buvette",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Établir la liste du matériel et des consommables nécessaires",
+              "Définir les prix de vente",
+              "Prévoir les moyens de paiement"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Établir la liste du matériel et des consommables nécessaires",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Définir les prix de vente",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les moyens de paiement",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Stationnement",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Définir les zones de stationnement",
+              "Prévoir les plans pour la communication"
+            ],
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les zones de stationnement",
+                "due": "À définir",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les plans pour la communication",
+                "due": "À définir",
+                "links": ""
+              }
+            ]
+          }
+        }
+      ],
+      "fieldRoles": [
+        {
+          "name": "Responsable course",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "activity": "Course",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Définir les horaires de la course",
+              "Échanger avec les arbitres",
+              "Écrire le livret des participants"
+            ]
+          }
+        },
+        {
+          "name": "Responsable sécurité",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "activity": "Sécurité",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Définir le besoin de sécurité de l'événement",
+              "Identifier les zones à risque",
+              "Choisir le prestataire de secours",
+              "Gérer le pool de signaleurs",
+              "Organiser le contrôle antidopage",
+              "Fournir les informations au pôle « Demandes administratives »"
+            ]
+          }
+        },
+        {
+          "name": "Responsable parcours",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "Nicolas LH, Romain A",
+          "activity": "Parcours",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Choisir le parcours",
+              "Mesurer le parcours",
+              "Tracer le parcours",
+              "Marquer le parcours",
+              "Prévoir le positionnement des signaleurs"
+            ]
+          }
+        },
+        {
+          "name": "Responsable ravitaillement",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "Pascale J",
+          "activity": "Ravitaillement",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Prévoir le lieu de ravitaillement",
+              "Définir les besoins : eau, matériel, contenants, nourriture, boissons"
+            ]
+          }
+        },
+        {
+          "name": "Responsable de la zone de passage de relais",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "PB",
+          "activity": "Zone de passage de relais",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Définir le plan de la zone de passage de relais",
+              "Demander le matériel nécessaire à la Logistique"
+            ]
+          }
+        },
+        {
+          "name": "Responsable éco-responsabilité",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "activity": "Éco-responsabilité",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": []
+          }
+        },
+        {
+          "name": "Responsable de la gestion des bénévoles",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "Mathilde M",
+          "activity": "Gestion bénévoles",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Choisir une plateforme d'inscription des bénévoles",
+              "Gérer la campagne d'inscription des bénévoles",
+              "Relancer les adhérents non positionnés",
+              "Recueillir les besoins de chaque pôle",
+              "Saisir les postes, les plages horaires et le nombre de bénévoles de chaque pôle",
+              "Affecter les bénévoles aux postes définis",
+              "Prévoir les repas des bénévoles et s'assurer que tout se passe bien pour eux"
+            ]
+          }
+        },
+        {
+          "name": "Responsable chronométrage",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "activity": "Chronométrage",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Établir les besoins de chronométrage (tapis…)",
+              "Choisir le prestataire de chronométrage"
+            ]
+          }
+        },
+        {
+          "name": "Responsable logistique",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "activity": "Logistique",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Établir avec les différents pôles la liste du matériel nécessaire : tentes, podium, arches, barrières, tables, chaises, sono, remorque frigo, camion, consigne, retrait des dossards, toilettes",
+              "Réserver et se procurer le matériel : prêt de la mairie, location, achat",
+              "Gérer les prestataires externes",
+              "Mettre en place, monter et démonter le village",
+              "Organiser le transport en navette"
+            ]
+          }
+        },
+        {
+          "name": "Responsable village",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "PB",
+          "activity": "Village",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Définir les plans d'implantation : village, aire d'arrivée, électricité, toilettes, retrait des dossards, consigne",
+              "Gérer la signalétique : panneaux de stationnement et panneaux de direction sur le site",
+              "Distribuer des flyers aux riverains",
+              "Organiser l'état des lieux et la restitution du site avec la mairie de Toulouse"
+            ]
+          }
+        },
+        {
+          "name": "Responsable buvette",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": "PB",
+          "activity": "Buvette",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Établir la liste du matériel et des consommables nécessaires",
+              "Définir les prix de vente",
+              "Prévoir les moyens de paiement"
+            ]
+          }
+        },
+        {
+          "name": "Responsable stationnement",
+          "title": null,
+          "pitch": null,
+          "published": false,
+          "manualNames": null,
+          "activity": "Stationnement",
+          "content": {
+            "reportsTo": "Responsable du pôle Organisation sportive",
+            "missions": [
+              "Définir les zones de stationnement",
+              "Prévoir les plans pour la communication"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

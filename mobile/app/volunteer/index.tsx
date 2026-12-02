@@ -1,24 +1,29 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { ApiError } from '@/api/client';
 import { volunteer as volunteerApi } from '@/api/resources';
-import type { VolunteerCampaign, VolunteerPoleForViewer, VolunteerRoleSummary } from '@/api/types';
+import type { VolunteerCampaign, VolunteerCampaignRef, VolunteerPoleForViewer, VolunteerRoleSummary } from '@/api/types';
 import { EmptyState, ErrorState, FullScreenLoading } from '@/components/Loading';
 import { HoldersBadge, POLE_COLORS, PeopleRow, StatusChip, VOL, confirmAsync, formatDay, formatDays, showError } from '@/components/volunteer/ui';
 import { useRefreshOnResume } from '@/lib/useRefreshOnResume';
 
 /**
- * Bénévolat d'événement (Breathman…) : page d'accueil de la campagne en cours.
+ * Bénévolat d'événement (Breathman, Ekiden…) : page d'accueil de la campagne en cours (`?campaign=<id>` pour en choisir
+ * une quand le club a plusieurs appels ouverts en même temps : un sélecteur apparaît alors en haut de page).
  * Partie 1 : les pôles et leurs activités (référent·es, engagement en amont).
  * Partie 2 : les responsables terrain (encadrement d'une équipe les jours J).
  * Chaque fiche s'ouvre en détail, où l'adhérent se positionne.
  */
 export default function VolunteerHomeScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ campaign?: string }>();
   const [campaign, setCampaign] = useState<VolunteerCampaign | null>(null);
+  const [campaigns, setCampaigns] = useState<VolunteerCampaignRef[]>([]);
+  // Campagne choisie : celle du lien, puis celle que touche l'adhérent dans le sélecteur ; à défaut, la plus proche.
+  const [chosenId, setChosenId] = useState<number | null>(params.campaign ? Number(params.campaign) || null : null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,15 +31,16 @@ export default function VolunteerHomeScreen() {
   const load = useCallback(async () => {
     try {
       setError(null);
-      const resp = await volunteerApi.current();
+      const resp = await volunteerApi.current(chosenId ?? undefined);
       setCampaign(resp.campaign);
+      setCampaigns(resp.campaigns ?? []);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : 'Erreur de chargement');
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [chosenId]);
 
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   useRefreshOnResume(() => { void load(); });
@@ -59,6 +65,28 @@ export default function VolunteerHomeScreen() {
         contentContainerStyle={styles.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(); }} />}
       >
+        {campaigns.length > 1 && (
+          <View style={styles.picker} accessibilityRole="tablist">
+            {campaigns.map((c) => {
+              const active = c.id === campaign.id;
+              return (
+                <Pressable
+                  key={c.id}
+                  onPress={() => setChosenId(c.id)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
+                  style={[styles.pickerChip, active && styles.pickerChipActive]}
+                >
+                  <Text style={[styles.pickerLabel, active && styles.pickerLabelActive]} numberOfLines={2}>
+                    {c.name}{c.preview ? ' (aperçu)' : ''}
+                  </Text>
+                  <Text style={[styles.pickerDate, active && styles.pickerLabelActive]}>{formatDays(c.startsOn, c.endsOn)}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+
         {campaign.preview && (
           <View style={styles.previewBanner}>
             <Text style={styles.previewText}>
@@ -87,14 +115,14 @@ export default function VolunteerHomeScreen() {
         </View>
 
         <View style={styles.actions}>
-          <Pressable style={styles.actionBtn} onPress={() => router.push('/volunteer/mine' as never)}>
+          <Pressable style={styles.actionBtn} onPress={() => router.push(`/volunteer/mine?campaign=${campaign.id}` as never)}>
             <Ionicons name="person-circle-outline" size={18} color={VOL.navy} />
             <Text style={styles.actionLabel}>
               Mes candidatures{campaign.myApplicationCount > 0 ? ' · ' + campaign.myApplicationCount : ''}
             </Text>
           </Pressable>
           {campaign.isManager && (
-            <Pressable style={[styles.actionBtn, styles.actionBtnManager]} onPress={() => router.push('/volunteer/manage' as never)}>
+            <Pressable style={[styles.actionBtn, styles.actionBtnManager]} onPress={() => router.push(`/volunteer/manage?campaign=${campaign.id}` as never)}>
               <Ionicons name="checkmark-done-outline" size={18} color="#fff" />
               <Text style={[styles.actionLabel, { color: '#fff' }]}>
                 Candidatures à traiter{campaign.pendingToReview > 0 ? ' · ' + campaign.pendingToReview : ''}
@@ -345,6 +373,15 @@ function RoleTile({ role, kicker, meta, onPress }: { role: VolunteerRoleSummary;
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: VOL.cream },
   content: { padding: 14, gap: 12, maxWidth: 760, width: '100%', alignSelf: 'center', paddingBottom: 40 },
+  picker: { flexDirection: 'row', gap: 8 },
+  pickerChip: {
+    flex: 1, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12, backgroundColor: '#fff',
+    borderWidth: 1, borderColor: '#d8dee6',
+  },
+  pickerChipActive: { backgroundColor: VOL.navy, borderColor: VOL.navy },
+  pickerLabel: { fontSize: 13.5, fontWeight: '800', color: VOL.navy },
+  pickerLabelActive: { color: '#fff' },
+  pickerDate: { fontSize: 11.5, color: VOL.muted, marginTop: 2 },
   previewBanner: { backgroundColor: VOL.sun, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#e9c46a' },
   previewText: { color: VOL.navy, fontWeight: '700', fontSize: 13.5 },
   hero: { backgroundColor: VOL.navy, borderRadius: 16, padding: 18 },

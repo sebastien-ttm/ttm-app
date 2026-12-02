@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
@@ -12,6 +12,8 @@ import { StatusChip, VOL } from '@/components/volunteer/ui';
 /** Mes candidatures sur la campagne de bénévolat en cours, avec leur état. */
 export default function VolunteerMineScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ campaign?: string }>();
+  const campaignParam = params.campaign ? Number(params.campaign) || undefined : undefined;
   const [items, setItems] = useState<VolunteerApplication[] | null>(null);
   const [campaignName, setCampaignName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -20,7 +22,7 @@ export default function VolunteerMineScreen() {
   const load = useCallback(async () => {
     try {
       setError(null);
-      const { campaign } = await volunteerApi.current();
+      const { campaign } = await volunteerApi.current(campaignParam);
       if (!campaign) {
         setItems([]);
         return;
@@ -32,7 +34,7 @@ export default function VolunteerMineScreen() {
     } finally {
       setRefreshing(false);
     }
-  }, []);
+  }, [campaignParam]);
 
   useFocusEffect(useCallback(() => { void load(); }, [load]));
 

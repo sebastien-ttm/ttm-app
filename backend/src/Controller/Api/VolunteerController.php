@@ -48,28 +48,51 @@ class VolunteerController extends AbstractController
     ) {
     }
 
-    /** Campagne en cours (la plus proche des campagnes publiées), ou null s'il n'y en a pas. */
+    /**
+     * Campagne en cours, ou null s'il n'y en a pas. Plusieurs appels à bénévoles peuvent être ouverts en même temps
+     * (deux événements du club) : `campaign` est la plus proche, ou celle que désigne `?campaign=<id>` si le viewer la
+     * voit ; `campaigns` les liste toutes (la plus proche d'abord), pour le sélecteur de l'appli.
+     */
     #[Route('/current', methods: ['GET'])]
-    public function current(): JsonResponse
+    public function current(Request $request): JsonResponse
     {
         /** @var User $viewer */
         $viewer = $this->getUser();
         // Publiée, ou en aperçu pour un testeur désigné dans l'admin.
-        $campaign = $this->campaigns->findVisibleFor($viewer)[0] ?? null;
+        $visible = $this->campaigns->findVisibleFor($viewer);
+        $campaign = $visible[0] ?? null;
+        $wanted = $request->query->getInt('campaign');
+        if ($wanted > 0) {
+            foreach ($visible as $candidate) {
+                if ($candidate->getId() === $wanted) {
+                    $campaign = $candidate;
+                    break;
+                }
+            }
+        }
         if ($campaign === null) {
-            return new JsonResponse(['campaign' => null]);
+            return new JsonResponse(['campaign' => null, 'campaigns' => []]);
         }
         $managed = $this->managedPoles($viewer, $campaign);
 
         [$mineRoles, $minePoles] = $this->mine($viewer, $campaign);
 
-        return new JsonResponse(['campaign' => $this->presenter->campaign(
-            $campaign,
-            $mineRoles,
-            $minePoles,
-            $managed !== [],
-            $this->applications->countPendingForPoles($managed),
-        )]);
+        return new JsonResponse([
+            'campaign' => $this->presenter->campaign(
+                $campaign,
+                $mineRoles,
+                $minePoles,
+                $managed !== [],
+                $this->applications->countPendingForPoles($managed),
+            ),
+            'campaigns' => array_map(static fn (VolunteerCampaign $c) => [
+                'id' => $c->getId(),
+                'name' => $c->getName(),
+                'startsOn' => $c->getStartsOn()->format('Y-m-d'),
+                'endsOn' => $c->getEndsOn()?->format('Y-m-d'),
+                'preview' => !$c->isPublished(),
+            ], $visible),
+        ]);
     }
 
     #[Route('/roles/{id}', methods: ['GET'], requirements: ['id' => '\d+'])]

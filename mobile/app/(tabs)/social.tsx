@@ -95,7 +95,7 @@ export default function ContactScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [volunteerCampaign, setVolunteerCampaign] = useState<VolunteerCampaign | null>(null);
+  const [volunteerCampaigns, setVolunteerCampaigns] = useState<VolunteerCampaign[]>([]);
 
   const load = useCallback(async () => {
     try {
@@ -105,8 +105,18 @@ export default function ContactScreen() {
         auth.listMessages(false).then((r) => setSent(r.data)),
         auth.listMessages(true).then((r) => setArchivedSent(r.data)),
         surveysApi.list().then((r) => setOpenSurveys(r.data)).catch(() => setOpenSurveys([])),
-        // Appel à bénévoles en cours (Breathman…) : la carte n'apparaît que s'il y en a un.
-        volunteerApi.current().then((r) => setVolunteerCampaign(r.campaign)).catch(() => setVolunteerCampaign(null)),
+        // Appels à bénévoles en cours (Breathman, Ekiden…) : une carte par appel, rien s'il n'y en a pas. Le premier
+        // appel (le plus proche) arrive avec la liste des autres, dont on charge chacun pour ses compteurs.
+        volunteerApi.current()
+          .then(async (r) => {
+            const first = r.campaign;
+            if (!first) return setVolunteerCampaigns([]);
+            const others = await Promise.all(
+              (r.campaigns ?? []).filter((c) => c.id !== first.id).map((c) => volunteerApi.current(c.id).then((x) => x.campaign).catch(() => null)),
+            );
+            setVolunteerCampaigns([first, ...others.filter((c): c is VolunteerCampaign => c !== null)]);
+          })
+          .catch(() => setVolunteerCampaigns([])),
       ];
       if (hasInbox) {
         jobs.push(auth.listInbox(false).then((r) => setInbox(r.data)));
@@ -321,13 +331,13 @@ export default function ContactScreen() {
             </View>
           )}
 
-          {volunteerCampaign && (
-            <View style={styles.surveysSection}>
+          {volunteerCampaigns.map((volunteerCampaign) => (
+            <View key={volunteerCampaign.id} style={styles.surveysSection}>
               <Text style={styles.surveysSectionTitle}>
                 🙌 Bénévolat · {volunteerCampaign.name}{volunteerCampaign.preview ? ' · aperçu (non publié)' : ''}
               </Text>
               <Pressable
-                onPress={() => router.push('/volunteer' as never)}
+                onPress={() => router.push(`/volunteer?campaign=${volunteerCampaign.id}` as never)}
                 style={({ pressed }) => [styles.marketCard, styles.volunteerCard, pressed && { opacity: 0.75 }]}
               >
                 <View style={[styles.marketIconWrap, styles.volunteerIconWrap]}>
@@ -345,7 +355,7 @@ export default function ContactScreen() {
                 <Ionicons name="chevron-forward" size={20} color={COLORS.textMuted} />
               </Pressable>
             </View>
-          )}
+          ))}
 
           <View style={styles.surveysSection}>
             <Text style={styles.surveysSectionTitle}>📸 Photos du club</Text>
