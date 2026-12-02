@@ -104,17 +104,27 @@ class TrainingGroupRepository extends ServiceEntityRepository
     }
 
     /**
-     * Groupes terminés ou expirés avant cette date (nettoyage des fichiers et des données).
+     * Groupes terminés (expirés, ou supprimés par un encadrant) avant cette date qui ont encore une trace jointe : leurs
+     * fichiers sont à effacer. Les groupes eux-mêmes sont conservés (historique du back-office).
      *
      * @return list<TrainingGroup>
      */
-    public function findFinishedBefore(\DateTimeImmutable $limit): array
+    public function findFinishedWithAttachmentsBefore(\DateTimeImmutable $limit): array
     {
         return $this->createQueryBuilder('g')
-            ->where('g.expiresAt < :l')
-            ->orWhere('g.closedAt IS NOT NULL AND g.closedAt < :l')
+            ->where('(g.expiresAt < :l OR (g.closedAt IS NOT NULL AND g.closedAt < :l))')
+            ->andWhere('EXISTS (SELECT a.id FROM App\Entity\TrainingGroupAttachment a WHERE a.trainingGroup = g)')
             ->setParameter('l', $limit)
             ->getQuery()
             ->getResult();
+    }
+
+    /** Efface les positions GPS partagées des groupes terminés avant cette date (données de localisation, non conservées). */
+    public function deletePositionsOfFinishedBefore(\DateTimeImmutable $limit): void
+    {
+        $this->getEntityManager()->createQuery(
+            'DELETE FROM App\Entity\TrainingGroupPosition p WHERE p.trainingGroup IN ('
+            .'SELECT g.id FROM App\Entity\TrainingGroup g WHERE g.expiresAt < :l OR (g.closedAt IS NOT NULL AND g.closedAt < :l))'
+        )->setParameter('l', $limit)->execute();
     }
 }

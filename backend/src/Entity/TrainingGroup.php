@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\Sport;
 use App\Repository\TrainingGroupRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -9,8 +10,11 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Groupe d'entraînement « à la volée », créé depuis l'espace Staff par un encadrant / entraîneur juste avant une
- * séance. Éphémère : il reste actif jusqu'à 8 h après le début de la séance (`expiresAt`, voir TrainingGroupService::expiryFor()) ou
- * jusqu'à ce qu'un encadrant le supprime (`closedAt`).
+ * séance. Actif jusqu'à 8 h après le début de la séance (`expiresAt`, voir TrainingGroupService::expiryFor()) ou
+ * jusqu'à ce qu'un encadrant le supprime (`closedAt`) : il disparaît alors de l'appli, mais reste enregistré — sa composition
+ * (encadrants et adhérents) forme l'HISTORIQUE consultable dans le back-office (Entraînements › Groupes d'entraînement).
+ * Seules les positions GPS partagées et les traces jointes sont effacées, une semaine après la fin
+ * (TrainingGroupService::purgeFinished()).
  *
  * Le groupe est adossé à une séance de vélo ou de course à pied (voir `slotTemplate` / `slot`) : un encadrant /
  * entraîneur y a au plus un groupe, et un adhérent n'est que dans un groupe par séance. Le groupe a un nombre maximal
@@ -311,6 +315,61 @@ class TrainingGroup
             }
         }
         return $this;
+    }
+
+    // ---- Historique (back-office) : lecture seule -------------------------------------------------------------------
+
+    public function getDisplayName(): string { return $this->displayName(); }
+
+    /** « Actif » tant que la séance n'est pas finie, « Terminé » ensuite, ou « Supprimé par un encadrant » s'il l'a clos à la main. */
+    public function getStatusLabel(): string
+    {
+        if ($this->closedAt !== null) {
+            return 'Supprimé par un encadrant';
+        }
+
+        return $this->isActive() ? 'Actif' : 'Terminé';
+    }
+
+    /** Libellé du sport (« Vélo », « Course à pied »…) ; la valeur brute si elle n'est plus connue. */
+    public function getSportLabel(): ?string
+    {
+        return $this->sport === null ? null : (Sport::tryFrom($this->sport)?->label() ?? $this->sport);
+    }
+
+    public function getMembersCount(): int { return $this->members->count(); }
+
+    /** Encadrants par ordre alphabétique (nom, prénom). @return list<User> */
+    public function sortedCoaches(): array { return self::sortedByName($this->coaches->toArray()); }
+
+    /** Adhérents par ordre alphabétique (nom, prénom). @return list<User> */
+    public function sortedMembers(): array { return self::sortedByName($this->members->toArray()); }
+
+    /** « Prénom Nom, Prénom Nom » : les encadrants, pour une colonne de liste. */
+    public function getCoachesNames(): string
+    {
+        return implode(', ', array_map(static fn (User $u) => $u->getFullName(), $this->sortedCoaches()));
+    }
+
+    /** « Prénom Nom, Prénom Nom » : les adhérents. */
+    public function getMembersNames(): string
+    {
+        return implode(', ', array_map(static fn (User $u) => $u->getFullName(), $this->sortedMembers()));
+    }
+
+    public function getCreatedByName(): string { return $this->createdBy->getFullName(); }
+
+    /**
+     * @param array<int, User> $users
+     *
+     * @return list<User>
+     */
+    private static function sortedByName(array $users): array
+    {
+        usort($users, static fn (User $a, User $b): int => [mb_strtolower($a->getNom()), mb_strtolower($a->getPrenom()), $a->getId()]
+            <=> [mb_strtolower($b->getNom()), mb_strtolower($b->getPrenom()), $b->getId()]);
+
+        return array_values($users);
     }
 
     public function __toString(): string { return $this->displayName(); }

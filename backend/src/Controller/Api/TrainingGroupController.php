@@ -530,7 +530,10 @@ class TrainingGroupController extends AbstractController
         return new JsonResponse(['ok' => true]);
     }
 
-    /** Supprime le groupe pour tout le monde (il disparaît tout de suite ; ses données sont purgées une semaine plus tard). */
+    /**
+     * Supprime le groupe pour tout le monde : il disparaît tout de suite de l'appli. Sa composition reste enregistrée
+     * (historique du back-office) ; ses traces jointes et positions GPS sont effacées une semaine plus tard.
+     */
     #[Route('/api/training-groups/{id}/close', methods: ['POST'], requirements: ['id' => '\d+'])]
     public function close(int $id): JsonResponse
     {

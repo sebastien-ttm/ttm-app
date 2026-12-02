@@ -25,6 +25,7 @@ use App\Entity\PoolBadge;
 use App\Entity\StaticPage;
 use App\Entity\Stage;
 use App\Entity\Survey;
+use App\Entity\TrainingGroup;
 use App\Entity\TrainingPlan;
 use App\Entity\TrainingSeason;
 use App\Entity\TrainingSlotTemplate;
@@ -256,6 +257,7 @@ class DashboardController extends AbstractDashboardController
                 ['ROLE_ENTRAINEUR', fn () => AdminMenuItem::linkToRoute('Créneaux de la semaine', 'fa fa-calendar-week', 'admin_training_schedule')],
                 ['ROLE_ENTRAINEUR', fn () => AdminMenuItem::linkToCrud('Semaine type', 'fa fa-repeat', TrainingSlotTemplate::class)],
                 ['ROLE_ENTRAINEUR', fn () => AdminMenuItem::linkToCrud('Saison d\'entraînement', 'fa fa-calendar-day', TrainingSeason::class)],
+                ['ROLE_ENTRAINEUR', fn () => AdminMenuItem::linkToCrud('Groupes d\'entraînement', 'fa fa-clipboard-list', TrainingGroup::class)],
                 ['ROLE_ENTRAINEUR', fn () => AdminMenuItem::linkToCrud('Tests chronométrés', 'fa fa-stopwatch', PerfTestSession::class)],
                 ['ROLE_ENTRAINEUR', fn () => AdminMenuItem::linkToRoute('Temps déclarés', 'fa fa-user-clock', 'admin_perf_test_declarations')
                     ->setBadge($this->pendingPerfDeclarations() ?: null, 'danger')],

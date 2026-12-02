@@ -16,7 +16,8 @@ use Doctrine\ORM\EntityManagerInterface;
 /**
  * Cycle de vie des groupes d'entraînement : séances auxquelles on peut les adosser (tous sports), durée de
  * validité d'après le planning, création, choix d'un groupe par les adhérents (avec le nombre de places), gestion des
- * encadrants et des adhérents (avec notification des personnes ajoutées), nettoyage.
+ * encadrants et des adhérents (avec notification des personnes ajoutées), nettoyage des traces et positions des groupes
+ * terminés (les groupes restent consultables dans l'historique du back-office).
  *
  * Une « séance » est une ligne de WeeklyScheduleService::buildWeek complétée de ses heures de début et de fin et de la
  * clé de son occurrence (`occ` : « t12:2026-10-26 » pour un créneau de la semaine type, « s45 » pour un occasionnel).
@@ -29,7 +30,7 @@ class TrainingGroupService
     private const SESSION_HORIZON = '+14 days';
     /** Semaines de planning parcourues, à partir d'hier : de quoi couvrir l'horizon des séances proposées. */
     private const PLANNING_WEEKS = 3;
-    /** Les groupes terminés sont supprimés (données et fichiers) après ce délai. */
+    /** Les traces jointes et les positions GPS des groupes terminés sont effacées après ce délai (les groupes sont conservés). */
     private const PURGE_AFTER = '-7 days';
 
     public function __construct(
@@ -162,7 +163,7 @@ class TrainingGroupService
         ?int $paceLevel,
         ?string $speed,
     ): TrainingGroup {
-        $this->purgeOld();
+        $this->purgeFinished();
 
         $row = $session['row'];
         $group = new TrainingGroup($creator, self::expiryFor($session));
@@ -359,15 +360,21 @@ class TrainingGroupService
         $this->notify($group, $added, '%s vous a ajouté comme encadrant de son groupe.', $by);
     }
 
-    /** Supprime les groupes terminés depuis plus d'une semaine, avec leurs fichiers. Appelé à chaque création. */
-    public function purgeOld(): void
+    /**
+     * Nettoie les groupes terminés depuis plus d'une semaine : leurs traces jointes (fichiers et lignes) et les positions
+     * GPS partagées sont effacées. Les groupes eux-mêmes — nom, séance, encadrants, adhérents, commentaires — sont
+     * CONSERVÉS : c'est l'historique consultable dans le back-office. Appelé à chaque création de groupe.
+     */
+    public function purgeFinished(): void
     {
         $limit = (new \DateTimeImmutable())->modify(self::PURGE_AFTER);
-        foreach ($this->groups->findFinishedBefore($limit) as $old) {
+        foreach ($this->groups->findFinishedWithAttachmentsBefore($limit) as $old) {
             $this->files->removeFiles($old);
-            $this->em->remove($old);
+            $this->em->createQuery('DELETE FROM App\Entity\TrainingGroupAttachment a WHERE a.trainingGroup = :g')
+                ->setParameter('g', $old)
+                ->execute();
         }
-        $this->em->flush();
+        $this->groups->deletePositionsOfFinishedBefore($limit);
     }
 
     /** @return array{code: string, message: string, status: int} */
