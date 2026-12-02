@@ -8,6 +8,424 @@
   "intro": "L'Ekiden de Toulouse est un marathon en relais : six coureurs se partagent les 42,195 km. Deux façons de rejoindre l'équipe : piloter une activité en amont comme référent·e, ou encadrer une équipe comme responsable terrain le jour J. Choisis celle qui te ressemble.",
   "poles": [
     {
+      "name": "Coordination",
+      "description": "Il tient la vision d'ensemble de l'Ekiden. Programme et rétroplanning, budget et achats, relations avec les acteurs locaux, démarche éco-responsable : il fait le lien entre tous les pôles et arbitre les grandes décisions.",
+      "managerNames": null,
+      "color": "navy",
+      "activities": [
+        {
+          "name": "Programme",
+          "title": "Chef·fe d'orchestre",
+          "pitch": "Tu tiens le fil de toute l'organisation : le rétroplanning, les rendez-vous entre pôles et les grandes décisions, jusqu'au débriefing.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Fixer le rétroplanning général et les dates des comités de pilotage",
+              "Animer les échanges entre les responsables de pôle",
+              "Arbitrer les grandes décisions et suivre le déroulé le jour J"
+            ],
+            "strengths": [
+              "Garder une vue d'ensemble sans perdre les détails",
+              "Savoir trancher et expliquer ses choix",
+              "Aimer animer des réunions qui avancent"
+            ],
+            "gain": "Voir l'Ekiden se construire de l'intérieur, du premier rendez-vous au débriefing",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Valider le programme de la journée : format en relais de six, horaires de départ et d'arrivée, remise des récompenses",
+                "due": "J-3 mois",
+                "links": "Course (Course), Parcours (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Fixer le rétroplanning général et les dates des comités de pilotage",
+                "due": "J-3 mois",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser des échanges réguliers entre les responsables de pôle et leurs référents : avancement, points durs, besoins vis-à-vis des autres pôles",
+                "due": "En continu",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Préparer le dossier de présentation de l'Ekiden pour la mairie de Toulouse et les partenaires institutionnels",
+                "due": "J-2 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours), Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Recruter les bénévoles de l'organisation et les répartir dans les équipes",
+                "due": "J-3 mois",
+                "links": "Recrutement (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Diffuser le programme définitif et le livret des participants",
+                "due": "J-15",
+                "links": "Réseaux & presse (Communication & Partenaires), Course (Course)"
+              },
+              {
+                "phase": "P",
+                "text": "Réunir tous les responsables de pôle pour la revue finale",
+                "due": "J-7",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "P",
+                "text": "Valider l'annuaire des contacts et le plan radio de la journée",
+                "due": "J-3",
+                "links": "Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "O",
+                "text": "Suivre le déroulé horaire de la journée depuis le PC course",
+                "due": "Dimanche 28 mars",
+                "links": "Course (Course)"
+              },
+              {
+                "phase": "O",
+                "text": "Décider des adaptations (météo, retard, incident) avec le directeur de course et le PC sécurité",
+                "due": "Dimanche 28 mars",
+                "links": "Course (Course), Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "O",
+                "text": "Animer le débriefing à chaud avec les responsables de pôle",
+                "due": "J+7",
+                "links": "Tous les pôles"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Budget & Achats",
+          "title": "Gardien·ne du budget",
+          "pitch": "Tu fais en sorte que l'Ekiden tienne dans son budget : prévisions, devis, caisses et justificatifs.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Construire le budget prévisionnel avec chaque pôle",
+              "Valider les devis et suivre les dépenses et les recettes",
+              "Tenir la caisse centrale le jour J"
+            ],
+            "strengths": [
+              "Aimer les chiffres et les tableaux",
+              "Savoir dire non à une dépense",
+              "Être rigoureux·se avec les justificatifs"
+            ],
+            "gain": "Comprendre ce que coûte, et ce que rapporte, un événement de cette taille",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Construire le budget prévisionnel par pôle à partir de l'édition précédente et des tarifs d'inscription",
+                "due": "J-3 mois",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Suivre les recettes d'inscription à chaque palier tarifaire",
+                "due": "À chaque palier",
+                "links": "Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Centraliser les devis et valider les engagements de dépense",
+                "due": "J-2 mois",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "A",
+                "text": "Vérifier que l'assurance du club couvre l'événement et la compléter si besoin",
+                "due": "J-2 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les moyens de paiement et les fonds de caisse : buvette, boutique, inscriptions de dernière minute",
+                "due": "J-6 semaines",
+                "links": "Buvette (Expérience participant et spectateur), Boutique (Expérience participant et spectateur), Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "P",
+                "text": "Préparer les fonds de caisse",
+                "due": "J-7",
+                "links": "Buvette (Expérience participant et spectateur), Boutique (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Mettre en service les terminaux de paiement par carte",
+                "due": "J-7",
+                "links": "Buvette (Expérience participant et spectateur), Boutique (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "O",
+                "text": "Tenir la caisse centrale : remises et retraits d'espèces des points de vente",
+                "due": "Dimanche 28 mars",
+                "links": "Buvette (Expérience participant et spectateur), Boutique (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "O",
+                "text": "Collecter les justificatifs des achats faits sur place",
+                "due": "Dimanche 28 mars",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "O",
+                "text": "Compter les caisses et mettre les recettes en sécurité",
+                "due": "Dimanche soir",
+                "links": "Buvette (Expérience participant et spectateur), Boutique (Expérience participant et spectateur)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Tissu local",
+          "title": "Trait d'union avec la ville",
+          "pitch": "Tu fais de l'Ekiden l'affaire de tout le territoire : associations, clubs, écoles et entreprises de Toulouse.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Identifier les associations et les entreprises locales à associer",
+              "Proposer des missions ou un soutien et signer les conventions",
+              "Accueillir leurs représentants le jour J"
+            ],
+            "strengths": [
+              "Aimer aller vers les gens et les structures",
+              "Savoir expliquer un projet en deux minutes",
+              "Tenir parole et relancer poliment"
+            ],
+            "gain": "Tisser des liens durables entre le club et sa ville",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Identifier les associations locales à associer : clubs sportifs, comités de quartier, écoles",
+                "due": "J-3 mois",
+                "links": "Recrutement (Bénévoles)"
+              },
+              {
+                "phase": "A",
+                "text": "Proposer aux associations des missions contre une rétribution : signalisation, buvette, parkings",
+                "due": "J-2 mois",
+                "links": "Recrutement (Bénévoles), Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Signer une convention avec chaque association",
+                "due": "J-6 semaines",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Promouvoir l'Ekiden auprès des clubs : équipes inter-clubs, challenge du club le plus représenté",
+                "due": "J-2 mois",
+                "links": "Inscriptions & dossards (Course), Réseaux & presse (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Identifier les entreprises locales à associer : commerces, artisans, producteurs, employeurs de Toulouse",
+                "due": "J-3 mois",
+                "links": "Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Proposer aux entreprises de s'impliquer : dons de produits, prêt de matériel, équipes de salariés au relais",
+                "due": "J-2 mois",
+                "links": "Partenaires (Communication & Partenaires), Logistique (Site & Logistique), Recrutement (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Confirmer les effectifs et les créneaux de chaque association",
+                "due": "J-15",
+                "links": "Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Confirmer la participation des entreprises locales : livraisons, salariés présents, horaires",
+                "due": "J-15",
+                "links": "Logistique (Site & Logistique), Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Préparer l'accueil des clubs : espace réservé au village, retrait groupé des dossards, référent dédié",
+                "due": "J-7",
+                "links": "Inscriptions & dossards (Course), Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "O",
+                "text": "Accueillir les représentants des associations et des clubs",
+                "due": "Dimanche 28 mars",
+                "links": "Repas & accueil (Bénévoles)"
+              },
+              {
+                "phase": "O",
+                "text": "Accueillir les entreprises locales et les remercier au micro",
+                "due": "Dimanche 28 mars",
+                "links": "Animations & speakers (Expérience participant et spectateur)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Éco-responsabilité",
+          "title": "Gardien·ne de la charte verte",
+          "pitch": "Tu fais de l'Ekiden une course plus propre : tri des déchets, contenants, déplacements.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Définir les engagements éco-responsables de l'événement",
+              "Prévoir le tri et la gestion des déchets",
+              "Suivre leur application le jour J"
+            ],
+            "strengths": [
+              "Avoir envie de laisser un site propre",
+              "Savoir expliquer un geste sans faire la leçon",
+              "Être constant·e du matin au soir"
+            ],
+            "gain": "Faire de l'Ekiden un événement dont on est fier·e jusque dans les poubelles",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Rédiger la charte de l'Ekiden durable : engagements et actions retenues",
+                "due": "J-3 mois",
+                "links": "Tous les pôles"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir la collecte et le tri des déchets au village, aux ravitaillements et à l'arrivée",
+                "due": "J-2 mois",
+                "links": "Ravitaillement (Sécurité & Parcours), Buvette (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Fournir aux ravitaillements et à la buvette des contenants réutilisables ou recyclables",
+                "due": "J-6 semaines",
+                "links": "Ravitaillement (Sécurité & Parcours), Buvette (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Encourager le covoiturage et les mobilités douces dans la communication",
+                "due": "J-1 mois",
+                "links": "Parkings & circulation (Expérience participant et spectateur), Course (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Privilégier des fournitures durables et locales dans les achats",
+                "due": "J-6 semaines",
+                "links": "Logistique (Site & Logistique), Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser une opération de nettoyage du site",
+                "due": "Date à fixer",
+                "links": "Village (Expérience participant et spectateur), Tissu local (Coordination)"
+              },
+              {
+                "phase": "P",
+                "text": "Installer les bacs de tri et leur signalétique",
+                "due": "Veille",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Veiller au tri et vider les bacs pendant la journée",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Faire évacuer les déchets et vérifier la propreté du site",
+                "due": "Dimanche soir",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Faire le bilan des actions de la charte",
+                "due": "J+7",
+                "links": "Programme (Coordination)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        }
+      ],
+      "fieldRoles": [
+        {
+          "name": "Responsable éco-responsabilité",
+          "title": "Zéro déchet laissé",
+          "pitch": "Tu fais en sorte que le tri soit respecté et que le site soit propre à la fin de la journée.",
+          "published": false,
+          "requiredCount": 1,
+          "manualNames": null,
+          "activity": "Éco-responsabilité",
+          "content": {
+            "reportsTo": "Référent·e Éco-responsabilité",
+            "location": "Village, ravitaillements et arrivée",
+            "countNote": "Un seul pour la journée",
+            "team": "Les bénévoles des points de tri",
+            "schedule": [
+              {
+                "when": "Vers J-7",
+                "what": "Briefing et remise de la liste des points de tri"
+              },
+              {
+                "when": "Veille · samedi 27 mars",
+                "what": "Installation des bacs de tri"
+              },
+              {
+                "when": "Dimanche 28 mars",
+                "what": "Pendant toute la journée, jusqu'au nettoyage final"
+              }
+            ],
+            "missions": [
+              "Placer les bacs de tri au village, aux ravitaillements et à l'arrivée",
+              "Expliquer le tri aux bénévoles et aux participants",
+              "Vider et remplacer les sacs pendant la journée",
+              "Faire évacuer les déchets et vérifier la propreté du site en fin de journée"
+            ],
+            "rules": [
+              "Aucun déchet laissé sur le site ou sur le parcours",
+              "Les contenants réutilisables sont récupérés, pas jetés",
+              "Un doute sur le tri : on demande, on ne mélange pas"
+            ],
+            "equipment": [
+              "Bacs et sacs de tri",
+              "Gants",
+              "Panneaux de consignes de tri"
+            ],
+            "prerequisites": [
+              "Aucun : l'envie de laisser un site propre"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Course",
       "description": "Tout ce qui fait la course côté équipes. Règlement, horaires et arbitres, inscriptions et retrait des dossards, chronométrage et résultats.",
       "managerNames": null,
@@ -73,7 +491,7 @@
                 "phase": "A",
                 "text": "Définir avec les autres pôles l'emplacement de la zone de départ et d'arrivée",
                 "due": "J-2 mois",
-                "links": "Parcours (Sécurité & Parcours), Village (Site & Logistique)"
+                "links": "Parcours (Sécurité & Parcours), Village (Expérience participant et spectateur)"
               },
               {
                 "phase": "P",
@@ -265,7 +683,7 @@
                 "phase": "A",
                 "text": "Décider si le retrait des dossards se fait la veille, le matin même ou les deux",
                 "due": "J-2 mois",
-                "links": "Village (Site & Logistique), Logistique (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur), Logistique (Site & Logistique)"
               },
               {
                 "phase": "P",
@@ -295,7 +713,7 @@
                 "phase": "P",
                 "text": "Installer le stand de retrait des dossards",
                 "due": "Veille",
-                "links": "Village (Site & Logistique), Logistique (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur), Logistique (Site & Logistique)"
               },
               {
                 "phase": "O",
@@ -472,10 +890,91 @@
     },
     {
       "name": "Sécurité & Parcours",
-      "description": "Il garantit que chacun court en sécurité. Choix et balisage du parcours, secours et signaleurs, ravitaillements.",
+      "description": "Il garantit que chacun court en sécurité. Autorisations administratives, choix et balisage du parcours, secours et signaleurs, ravitaillements.",
       "managerNames": null,
       "color": "coral",
       "activities": [
+        {
+          "name": "Autorisations administratives",
+          "title": "As des autorisations",
+          "pitch": "Tu obtiens les feux verts de la préfecture et de la mairie de Toulouse : c'est ce qui rend la course possible.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Déposer le dossier de manifestation sportive",
+              "Obtenir les arrêtés et l'autorisation d'occuper le site",
+              "Tenir le classeur des autorisations"
+            ],
+            "strengths": [
+              "Être rigoureux·se et méthodique",
+              "Ne pas avoir peur des formulaires",
+              "Savoir relancer poliment"
+            ],
+            "gain": "Comprendre comment un événement se monte, de l'intérieur",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Recueillir auprès des pôles les informations nécessaires aux dossiers : parcours, sécurité, stationnement, buvette",
+                "due": "J-3 mois",
+                "links": "Sécurité (Sécurité & Parcours), Parcours (Sécurité & Parcours), Parkings & circulation (Expérience participant et spectateur), Buvette (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Déposer le dossier de manifestation sportive en préfecture, avec l'attestation d'assurance",
+                "due": "J-3 mois",
+                "links": "Parcours (Sécurité & Parcours), Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Obtenir l'autorisation d'occuper le site auprès de la mairie de Toulouse",
+                "due": "J-3 mois",
+                "links": "Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Obtenir les arrêtés de circulation et de stationnement auprès de la mairie de Toulouse",
+                "due": "J-2 mois",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Demander l'autorisation de débit de boissons temporaire",
+                "due": "J-2 mois",
+                "links": "Buvette (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Faire valider le dispositif de secours par les autorités",
+                "due": "J-6 semaines",
+                "links": "Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "P",
+                "text": "Diffuser les arrêtés et informer les riverains",
+                "due": "J-15",
+                "links": "Village (Expérience participant et spectateur), Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Rassembler toutes les autorisations dans un classeur remis au PC sécurité",
+                "due": "J-3",
+                "links": "Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "O",
+                "text": "Répondre aux autorités (police, mairie, préfecture) en cas de question",
+                "due": "Dimanche 28 mars",
+                "links": "Sécurité (Sécurité & Parcours)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
         {
           "name": "Sécurité",
           "title": "Vigie de la sécurité",
@@ -499,7 +998,7 @@
                 "phase": "A",
                 "text": "Définir le besoin de sécurité de l'événement",
                 "due": "J-3 mois",
-                "links": "Autorisations administratives (Demandes administratives)"
+                "links": "Autorisations administratives (Sécurité & Parcours)"
               },
               {
                 "phase": "A",
@@ -511,7 +1010,7 @@
                 "phase": "A",
                 "text": "Choisir le prestataire de secours",
                 "due": "J-2 mois",
-                "links": "Autorisations administratives (Demandes administratives)"
+                "links": "Autorisations administratives (Sécurité & Parcours)"
               },
               {
                 "phase": "A",
@@ -523,13 +1022,13 @@
                 "phase": "A",
                 "text": "Organiser le contrôle antidopage",
                 "due": "J-2 mois",
-                "links": "Village (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur)"
               },
               {
                 "phase": "A",
-                "text": "Fournir les informations au pôle « Demandes administratives »",
+                "text": "Fournir les informations à l'activité « Autorisations administratives »",
                 "due": "J-3 mois",
-                "links": "Autorisations administratives (Demandes administratives)"
+                "links": "Autorisations administratives (Sécurité & Parcours)"
               },
               {
                 "phase": "P",
@@ -547,7 +1046,7 @@
                 "phase": "P",
                 "text": "Vérifier les accès des secours sur tout le parcours et au village",
                 "due": "Veille",
-                "links": "Stationnement (Site & Logistique)"
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
               },
               {
                 "phase": "O",
@@ -598,7 +1097,7 @@
                 "phase": "A",
                 "text": "Choisir le parcours",
                 "due": "J-3 mois",
-                "links": "Autorisations administratives (Demandes administratives), Sécurité (Sécurité & Parcours)"
+                "links": "Autorisations administratives (Sécurité & Parcours), Sécurité (Sécurité & Parcours)"
               },
               {
                 "phase": "A",
@@ -634,7 +1133,7 @@
                 "phase": "A",
                 "text": "Remettre le plan du parcours aux autres pôles et au livret des participants",
                 "due": "J-1 mois",
-                "links": "Course (Course), Stationnement (Site & Logistique)"
+                "links": "Course (Course), Parkings & circulation (Expérience participant et spectateur)"
               },
               {
                 "phase": "P",
@@ -698,13 +1197,13 @@
                 "phase": "A",
                 "text": "Prévoir le lieu de ravitaillement",
                 "due": "J-3 mois",
-                "links": "Parcours (Sécurité & Parcours), Village (Site & Logistique)"
+                "links": "Parcours (Sécurité & Parcours), Village (Expérience participant et spectateur)"
               },
               {
                 "phase": "A",
                 "text": "Définir les besoins : eau, matériel, contenants, nourriture, boissons",
                 "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique), Éco-responsabilité (Site & Logistique)"
+                "links": "Logistique (Site & Logistique), Éco-responsabilité (Coordination)"
               },
               {
                 "phase": "A",
@@ -746,7 +1245,7 @@
                 "phase": "O",
                 "text": "Tenir et nettoyer la zone de déchets, démonter et rapporter le matériel",
                 "due": "Dimanche 28 mars",
-                "links": "Éco-responsabilité (Site & Logistique)"
+                "links": "Éco-responsabilité (Coordination)"
               }
             ],
             "phaseDates": [
@@ -907,7 +1406,7 @@
     },
     {
       "name": "Site & Logistique",
-      "description": "Il fait sortir le site de terre. Matériel et prestataires, village, zone de passage de relais, buvette, stationnement et démarche éco-responsable.",
+      "description": "Il fait sortir le site de terre. Matériel et prestataires, montage et démontage, zone de passage de relais.",
       "managerNames": null,
       "color": "orange",
       "activities": [
@@ -953,7 +1452,7 @@
                 "phase": "A",
                 "text": "Organiser le transport en navette",
                 "due": "J-6 semaines",
-                "links": "Stationnement (Site & Logistique)"
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
               },
               {
                 "phase": "A",
@@ -965,7 +1464,7 @@
                 "phase": "P",
                 "text": "Mettre en place et monter le village",
                 "due": "Veille",
-                "links": "Village (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur)"
               },
               {
                 "phase": "P",
@@ -995,107 +1494,7 @@
                 "phase": "O",
                 "text": "Rendre le site propre",
                 "due": "Dimanche soir",
-                "links": "Village (Site & Logistique), Éco-responsabilité (Site & Logistique)"
-              }
-            ],
-            "phaseDates": [
-              "De J-4 mois à J-1 mois",
-              "De J-15 à la veille",
-              "Dimanche 28 mars"
-            ]
-          }
-        },
-        {
-          "name": "Village",
-          "title": "Architecte du village",
-          "pitch": "Tu dessines le village où les équipes se retrouvent avant et après la course : arrivée, consigne, toilettes, retrait des dossards.",
-          "published": false,
-          "manualNames": "PB",
-          "content": {
-            "missions": [
-              "Définir les plans d'implantation",
-              "Gérer la signalétique et informer les riverains",
-              "Organiser l'état des lieux et la restitution du site avec la mairie de Toulouse"
-            ],
-            "strengths": [
-              "Savoir lire un plan et se représenter l'espace",
-              "Penser au confort de chacun",
-              "Être à l'aise avec les riverains et la mairie"
-            ],
-            "eco": "Tu réutilises la signalétique d'une édition à l'autre et tu limites les impressions.",
-            "gain": "Dessiner le lieu où des centaines de personnes vont se retrouver",
-            "tasks": [
-              {
-                "phase": "A",
-                "text": "Définir les plans d'implantation : village, aire d'arrivée, électricité, toilettes, retrait des dossards, consigne",
-                "due": "J-3 mois",
-                "links": "Zone de passage de relais (Site & Logistique), Logistique (Site & Logistique), Inscriptions & dossards (Course)"
-              },
-              {
-                "phase": "A",
-                "text": "Définir et commander la signalétique : panneaux de stationnement et panneaux de direction sur le site",
-                "due": "J-6 semaines",
-                "links": "Stationnement (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir l'électricité et les points d'alimentation du village",
-                "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique), Chronométrage (Course)"
-              },
-              {
-                "phase": "A",
-                "text": "Organiser la consigne des affaires des équipes",
-                "due": "J-1 mois",
-                "links": "Repas & accueil (Bénévoles)"
-              },
-              {
-                "phase": "A",
-                "text": "Préparer les flyers pour les riverains",
-                "due": "J-1 mois",
-                "links": "Autorisations administratives (Demandes administratives)"
-              },
-              {
-                "phase": "A",
-                "text": "Fixer avec la mairie de Toulouse la date de l'état des lieux d'entrée et de sortie",
-                "due": "J-2 mois",
-                "links": "Autorisations administratives (Demandes administratives)"
-              },
-              {
-                "phase": "P",
-                "text": "Distribuer des flyers aux riverains",
-                "due": "J-7",
-                "links": "Stationnement (Site & Logistique)"
-              },
-              {
-                "phase": "P",
-                "text": "Poser la signalétique",
-                "due": "Veille",
-                "links": ""
-              },
-              {
-                "phase": "P",
-                "text": "Implanter le village selon le plan avec l'équipe de montage",
-                "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
-              },
-              {
-                "phase": "O",
-                "text": "Ouvrir le village, la consigne et les toilettes",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Répondre aux questions du public et des équipes",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Faire l'état des lieux de sortie et restituer le site à la mairie de Toulouse",
-                "due": "Dimanche soir",
-                "links": "Logistique (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur), Éco-responsabilité (Coordination)"
               }
             ],
             "phaseDates": [
@@ -1183,245 +1582,6 @@
                 "text": "Signaler aux arbitres tout passage de tasuki litigieux",
                 "due": "Dimanche 28 mars",
                 "links": "Course (Course)"
-              }
-            ],
-            "phaseDates": [
-              "De J-4 mois à J-1 mois",
-              "De J-15 à la veille",
-              "Dimanche 28 mars"
-            ]
-          }
-        },
-        {
-          "name": "Buvette",
-          "title": "Chef·fe de la buvette",
-          "pitch": "Tu tiens la buvette où coureurs, familles et bénévoles se retrouvent.",
-          "published": false,
-          "manualNames": "PB",
-          "content": {
-            "missions": [
-              "Établir la liste du matériel et des consommables",
-              "Fixer les prix de vente et les moyens de paiement",
-              "Tenir la buvette le jour J"
-            ],
-            "strengths": [
-              "Savoir tenir une caisse",
-              "Aimer l'ambiance d'une buvette",
-              "Respecter l'hygiène et la chaîne du froid"
-            ],
-            "eco": "Tu privilégies gobelets réutilisables, tri des déchets et produits locaux.",
-            "gain": "Faire de la buvette le lieu où tout le monde se retrouve",
-            "tasks": [
-              {
-                "phase": "A",
-                "text": "Établir la liste du matériel et des consommables nécessaires",
-                "due": "J-2 mois",
-                "links": "Logistique (Site & Logistique), Éco-responsabilité (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Définir les prix de vente",
-                "due": "J-6 semaines",
-                "links": ""
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir les moyens de paiement",
-                "due": "J-6 semaines",
-                "links": ""
-              },
-              {
-                "phase": "A",
-                "text": "Demander l'autorisation de débit de boissons temporaire",
-                "due": "J-2 mois",
-                "links": "Autorisations administratives (Demandes administratives)"
-              },
-              {
-                "phase": "A",
-                "text": "Passer commande des boissons et de la nourriture",
-                "due": "J-1 mois",
-                "links": ""
-              },
-              {
-                "phase": "P",
-                "text": "Constituer les créneaux de bénévoles de la buvette",
-                "due": "J-7",
-                "links": "Planning & affectations (Bénévoles)"
-              },
-              {
-                "phase": "P",
-                "text": "Installer la buvette et vérifier la chaîne du froid",
-                "due": "Veille",
-                "links": "Logistique (Site & Logistique)"
-              },
-              {
-                "phase": "O",
-                "text": "Ouvrir la buvette et tenir la caisse",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Faire les comptes et rendre le matériel",
-                "due": "Dimanche soir",
-                "links": "Logistique (Site & Logistique)"
-              }
-            ],
-            "phaseDates": [
-              "De J-4 mois à J-1 mois",
-              "De J-15 à la veille",
-              "Dimanche 28 mars"
-            ]
-          }
-        },
-        {
-          "name": "Stationnement",
-          "title": "Chef·fe des parkings",
-          "pitch": "Tu fais arriver et repartir équipes et public sans bouchon et sans danger.",
-          "published": false,
-          "manualNames": null,
-          "content": {
-            "missions": [
-              "Définir les zones de stationnement",
-              "Prévoir les plans pour la communication",
-              "Orienter les véhicules le jour J"
-            ],
-            "strengths": [
-              "Savoir se représenter les flux de véhicules",
-              "Rester courtois·e avec tout le monde",
-              "Penser aux accès des secours"
-            ],
-            "eco": "Tu encourages le covoiturage et les mobilités douces dans les informations aux participants.",
-            "gain": "Faire que tout le monde arrive et reparte sans encombre",
-            "tasks": [
-              {
-                "phase": "A",
-                "text": "Définir les zones de stationnement",
-                "due": "J-3 mois",
-                "links": "Autorisations administratives (Demandes administratives), Village (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir les plans pour la communication",
-                "due": "J-1 mois",
-                "links": "Course (Course)"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir les accès et les places pour les secours, les bénévoles et les personnes à mobilité réduite",
-                "due": "J-2 mois",
-                "links": "Sécurité (Sécurité & Parcours)"
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir les panneaux de stationnement et de direction",
-                "due": "J-6 semaines",
-                "links": "Village (Site & Logistique)"
-              },
-              {
-                "phase": "P",
-                "text": "Informer les riverains des restrictions de stationnement",
-                "due": "J-7",
-                "links": "Village (Site & Logistique)"
-              },
-              {
-                "phase": "P",
-                "text": "Poser les barrières et le fléchage",
-                "due": "Veille",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Placer l'équipe aux entrées des parkings",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Orienter athlètes, public et bénévoles",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Garder l'accès des secours libre en permanence",
-                "due": "Dimanche 28 mars",
-                "links": "Sécurité (Sécurité & Parcours)"
-              }
-            ],
-            "phaseDates": [
-              "De J-4 mois à J-1 mois",
-              "De J-15 à la veille",
-              "Dimanche 28 mars"
-            ]
-          }
-        },
-        {
-          "name": "Éco-responsabilité",
-          "title": "Gardien·ne de la charte verte",
-          "pitch": "Tu fais de l'Ekiden une course plus propre : tri des déchets, contenants, déplacements.",
-          "published": false,
-          "manualNames": null,
-          "content": {
-            "missions": [
-              "Définir les engagements éco-responsables de l'événement",
-              "Prévoir le tri et la gestion des déchets",
-              "Suivre leur application le jour J"
-            ],
-            "strengths": [
-              "Avoir envie de laisser un site propre",
-              "Savoir expliquer un geste sans faire la leçon",
-              "Être constant·e du matin au soir"
-            ],
-            "gain": "Faire de l'Ekiden un événement dont on est fier·e jusque dans les poubelles",
-            "tasks": [
-              {
-                "phase": "A",
-                "text": "Définir les engagements éco-responsables de l'Ekiden",
-                "due": "J-3 mois",
-                "links": ""
-              },
-              {
-                "phase": "A",
-                "text": "Prévoir la collecte et le tri des déchets au village, aux ravitaillements et à l'arrivée",
-                "due": "J-2 mois",
-                "links": "Ravitaillement (Sécurité & Parcours), Buvette (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Fournir aux ravitaillements et à la buvette des contenants réutilisables ou recyclables",
-                "due": "J-6 semaines",
-                "links": "Ravitaillement (Sécurité & Parcours), Buvette (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Encourager le covoiturage et les mobilités douces dans la communication",
-                "due": "J-1 mois",
-                "links": "Stationnement (Site & Logistique), Course (Course)"
-              },
-              {
-                "phase": "A",
-                "text": "Privilégier des fournitures durables et locales dans les achats",
-                "due": "J-6 semaines",
-                "links": "Logistique (Site & Logistique)"
-              },
-              {
-                "phase": "P",
-                "text": "Installer les bacs de tri et leur signalétique",
-                "due": "Veille",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Veiller au tri et vider les bacs pendant la journée",
-                "due": "Dimanche 28 mars",
-                "links": ""
-              },
-              {
-                "phase": "O",
-                "text": "Faire évacuer les déchets et vérifier la propreté du site",
-                "due": "Dimanche soir",
-                "links": "Logistique (Site & Logistique)"
               }
             ],
             "phaseDates": [
@@ -1532,6 +1692,645 @@
               "Permis B apprécié (camion)"
             ]
           }
+        }
+      ]
+    },
+    {
+      "name": "Expérience participant et spectateur",
+      "description": "Il soigne l'accueil de tous ceux qui viennent à l'Ekiden, équipes comme spectateurs. Aire d'arrivée, village, buvette, boutique, animations et speakers, parkings et circulation.",
+      "managerNames": null,
+      "color": "teal",
+      "activities": [
+        {
+          "name": "Aire d'arrivée",
+          "title": "Maître·sse de l'arrivée",
+          "pitch": "Tu fais de l'arrivée un moment à part : chaque équipe est accueillie, médaillée et fêtée.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Choisir les médailles, l'arche et l'aménagement de l'arrivée",
+              "Prévoir la zone de récupération et le cadeau d'arrivée",
+              "Accueillir chaque équipe à l'arrivée le jour J"
+            ],
+            "strengths": [
+              "Aimer l'émotion d'une ligne d'arrivée",
+              "Penser au confort des coureurs qui viennent de finir",
+              "Rester souriant·e même après des heures debout"
+            ],
+            "gain": "Être la première personne que voient les finishers après la ligne",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Faire réaliser les médailles",
+                "due": "J-3 mois",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Choisir l'arche d'arrivée et y prévoir le branding des partenaires",
+                "due": "J-2 mois",
+                "links": "Partenaires (Communication & Partenaires), Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir des barrières et une zone dégagée sur la ligne d'arrivée, sans accès au public",
+                "due": "J-2 mois",
+                "links": "Logistique (Site & Logistique), Course (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Aménager une zone pour le public et les équipes autour de l'arrivée, pour fêter chaque finisher",
+                "due": "J-2 mois",
+                "links": "Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir un ravitaillement et une zone de récupération pour les coureurs à l'arrivée",
+                "due": "J-6 semaines",
+                "links": "Ravitaillement (Sécurité & Parcours)"
+              },
+              {
+                "phase": "P",
+                "text": "Installer l'arche, les barrières et la ligne d'arrivée : espace dégagé sur la ligne, sans accès au public",
+                "due": "Veille",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Accueillir chaque équipe à l'arrivée, remettre les médailles et récupérer les puces",
+                "due": "Dimanche 28 mars",
+                "links": "Chronométrage (Course), Course (Course)"
+              },
+              {
+                "phase": "O",
+                "text": "Distribuer le cadeau d'arrivée",
+                "due": "Dimanche 28 mars",
+                "links": "Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "O",
+                "text": "Orienter les finishers vers la zone de récupération et le village",
+                "due": "Dimanche 28 mars",
+                "links": "Village (Expérience participant et spectateur)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Village",
+          "title": "Architecte du village",
+          "pitch": "Tu dessines le village où les équipes se retrouvent avant et après la course : arrivée, consigne, toilettes, retrait des dossards.",
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Définir les plans d'implantation",
+              "Gérer la signalétique et informer les riverains",
+              "Organiser l'état des lieux et la restitution du site avec la mairie de Toulouse"
+            ],
+            "strengths": [
+              "Savoir lire un plan et se représenter l'espace",
+              "Penser au confort de chacun",
+              "Être à l'aise avec les riverains et la mairie"
+            ],
+            "eco": "Tu réutilises la signalétique d'une édition à l'autre et tu limites les impressions.",
+            "gain": "Dessiner le lieu où des centaines de personnes vont se retrouver",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les plans d'implantation : village, aire d'arrivée, électricité, toilettes, retrait des dossards, consigne",
+                "due": "J-3 mois",
+                "links": "Zone de passage de relais (Site & Logistique), Logistique (Site & Logistique), Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Définir et commander la signalétique : panneaux de stationnement et panneaux de direction sur le site",
+                "due": "J-6 semaines",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir l'électricité et les points d'alimentation du village",
+                "due": "J-6 semaines",
+                "links": "Logistique (Site & Logistique), Chronométrage (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser la consigne des affaires des équipes",
+                "due": "J-1 mois",
+                "links": "Repas & accueil (Bénévoles)"
+              },
+              {
+                "phase": "A",
+                "text": "Préparer les flyers pour les riverains",
+                "due": "J-1 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Fixer avec la mairie de Toulouse la date de l'état des lieux d'entrée et de sortie",
+                "due": "J-2 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir une sono et un écran pour suivre la course depuis le village",
+                "due": "J-2 mois",
+                "links": "Logistique (Site & Logistique), Animations & speakers (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir des emplacements pour les stands des partenaires et des clubs",
+                "due": "J-2 mois",
+                "links": "Partenaires (Communication & Partenaires), Tissu local (Coordination)"
+              },
+              {
+                "phase": "P",
+                "text": "Distribuer des flyers aux riverains",
+                "due": "J-7",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Poser la signalétique",
+                "due": "Veille",
+                "links": ""
+              },
+              {
+                "phase": "P",
+                "text": "Installer les stands des partenaires et les oriflammes",
+                "due": "Veille",
+                "links": "Partenaires (Communication & Partenaires), Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "P",
+                "text": "Implanter le village selon le plan avec l'équipe de montage",
+                "due": "Veille",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Ouvrir le village, la consigne et les toilettes",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Répondre aux questions du public et des équipes",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Faire vivre le village pendant la journée : écran, musique, stands",
+                "due": "Dimanche 28 mars",
+                "links": "Animations & speakers (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "O",
+                "text": "Faire l'état des lieux de sortie et restituer le site à la mairie de Toulouse",
+                "due": "Dimanche soir",
+                "links": "Logistique (Site & Logistique)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Buvette",
+          "title": "Chef·fe de la buvette",
+          "pitch": "Tu tiens la buvette où coureurs, familles et bénévoles se retrouvent.",
+          "published": false,
+          "manualNames": "PB",
+          "content": {
+            "missions": [
+              "Établir la liste du matériel et des consommables",
+              "Fixer les prix de vente et les moyens de paiement",
+              "Tenir la buvette le jour J"
+            ],
+            "strengths": [
+              "Savoir tenir une caisse",
+              "Aimer l'ambiance d'une buvette",
+              "Respecter l'hygiène et la chaîne du froid"
+            ],
+            "eco": "Tu privilégies gobelets réutilisables, tri des déchets et produits locaux.",
+            "gain": "Faire de la buvette le lieu où tout le monde se retrouve",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Établir la liste du matériel et des consommables nécessaires",
+                "due": "J-2 mois",
+                "links": "Logistique (Site & Logistique), Éco-responsabilité (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Définir les prix de vente",
+                "due": "J-6 semaines",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les moyens de paiement",
+                "due": "J-6 semaines",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Demander l'autorisation de débit de boissons temporaire",
+                "due": "J-2 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Choisir les fournisseurs (produits locaux, gobelets consignés) et passer commande des boissons et de la nourriture",
+                "due": "J-1 mois",
+                "links": "Partenaires (Communication & Partenaires), Éco-responsabilité (Coordination)"
+              },
+              {
+                "phase": "P",
+                "text": "Constituer les créneaux de bénévoles de la buvette",
+                "due": "J-7",
+                "links": "Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Réceptionner et stocker les produits au froid",
+                "due": "J-2",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "P",
+                "text": "Installer la buvette et vérifier la chaîne du froid",
+                "due": "Veille",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "P",
+                "text": "Installer les poubelles et les points de tri autour de la buvette",
+                "due": "Veille",
+                "links": "Éco-responsabilité (Coordination)"
+              },
+              {
+                "phase": "O",
+                "text": "Ouvrir la buvette et tenir la caisse",
+                "due": "Dimanche 28 mars",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "O",
+                "text": "Garder le site propre et trier les déchets en continu",
+                "due": "Dimanche 28 mars",
+                "links": "Éco-responsabilité (Coordination)"
+              },
+              {
+                "phase": "O",
+                "text": "Centraliser les objets trouvés à la buvette",
+                "due": "Dimanche 28 mars",
+                "links": "Animations & speakers (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "O",
+                "text": "Faire les comptes et rendre le matériel",
+                "due": "Dimanche soir",
+                "links": "Logistique (Site & Logistique)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Boutique",
+          "title": "Chef·fe de la boutique",
+          "pitch": "Tu proposes aux équipes et au public de repartir avec un souvenir de l'Ekiden.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Choisir les produits, les fournisseurs et les prix",
+              "Ouvrir les précommandes et commander le stock",
+              "Tenir la boutique le jour J"
+            ],
+            "strengths": [
+              "Avoir le sens du produit qui plaît",
+              "Savoir tenir un stock et une caisse",
+              "Aimer conseiller les clients"
+            ],
+            "gain": "Voir des centaines de personnes repartir avec un morceau de l'Ekiden",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Choisir les produits : tee-shirts, tasukis personnalisés, goodies",
+                "due": "J-3 mois",
+                "links": "Réseaux & presse (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Choisir les fournisseurs et fixer les prix de vente",
+                "due": "J-2 mois",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Ouvrir les précommandes en ligne et calculer les frais d'envoi",
+                "due": "J-2 mois",
+                "links": "Inscriptions & dossards (Course), Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Commander le stock et répartir les tailles",
+                "due": "J-6 semaines",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Préparer le panneau des prix et le matériel de vente : table, miroir pour les essayages",
+                "due": "J-1 mois",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "P",
+                "text": "Préparer le stand, le stock et les précommandes",
+                "due": "Veille",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Tenir la boutique et remettre les précommandes",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Faire l'inventaire et le comptage de caisse",
+                "due": "Dimanche soir",
+                "links": "Budget & Achats (Coordination)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Animations & speakers",
+          "title": "Maître·sse de cérémonie",
+          "pitch": "Tu mets de l'ambiance du départ à la dernière arrivée : speakers, musique, fan zone et remise des récompenses.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Confirmer les speakers et réserver la sonorisation",
+              "Construire le programme d'animations du village et du parcours",
+              "Animer la journée et diffuser les messages de service"
+            ],
+            "strengths": [
+              "Aimer l'ambiance et savoir la faire monter",
+              "Parler au micro sans stress",
+              "Savoir préparer un programme minuté"
+            ],
+            "gain": "Donner le tempo de la journée et faire vibrer le public",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Confirmer le ou les speakers et réserver la sonorisation",
+                "due": "J-3 mois",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Contacter des bandas, groupes ou DJ pour mettre de l'ambiance sur le parcours et au village",
+                "due": "J-2 mois",
+                "links": "Tissu local (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Construire le programme d'animations : village, enfants, musique",
+                "due": "J-2 mois",
+                "links": "Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Créer une fan zone à la zone de passage de relais, avec de la musique et un commentaire en direct",
+                "due": "J-2 mois",
+                "links": "Zone de passage de relais (Site & Logistique)"
+              },
+              {
+                "phase": "A",
+                "text": "Préparer la playlist",
+                "due": "J-1 mois",
+                "links": ""
+              },
+              {
+                "phase": "P",
+                "text": "Préparer les fiches speaker : équipes à suivre, ordre des relais, partenaires à citer",
+                "due": "J-7",
+                "links": "Inscriptions & dossards (Course), Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "P",
+                "text": "Installer et tester la sono",
+                "due": "Veille",
+                "links": "Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Animer le départ, les relais, les arrivées et la remise des récompenses",
+                "due": "Dimanche 28 mars",
+                "links": "Course (Course)"
+              },
+              {
+                "phase": "O",
+                "text": "Tenir une remise des récompenses courte, à heure annoncée",
+                "due": "Dimanche 28 mars",
+                "links": "Course (Course)"
+              },
+              {
+                "phase": "O",
+                "text": "Diffuser les messages de service : sécurité, consignes",
+                "due": "Dimanche 28 mars",
+                "links": "Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "O",
+                "text": "Recueillir le ressenti des équipes à chaud, avec deux tablettes tenues par des bénévoles",
+                "due": "Dimanche 28 mars",
+                "links": "Planning & affectations (Bénévoles)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Parkings & circulation",
+          "title": "Chef·fe des parkings",
+          "pitch": "Tu fais arriver et repartir équipes et public sans bouchon et sans danger : parkings, plan de circulation, covoiturage.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Définir les zones de stationnement",
+              "Prévoir les plans pour la communication",
+              "Orienter les véhicules le jour J"
+            ],
+            "strengths": [
+              "Savoir se représenter les flux de véhicules",
+              "Rester courtois·e avec tout le monde",
+              "Penser aux accès des secours"
+            ],
+            "eco": "Tu encourages le covoiturage et les mobilités douces dans les informations aux participants.",
+            "gain": "Faire que tout le monde arrive et reparte sans encombre",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Définir les zones de stationnement",
+                "due": "J-3 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours), Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les plans pour la communication",
+                "due": "J-1 mois",
+                "links": "Course (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les accès et les places pour les secours, les bénévoles et les personnes à mobilité réduite",
+                "due": "J-2 mois",
+                "links": "Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Établir le plan de circulation avec la mairie de Toulouse",
+                "due": "J-2 mois",
+                "links": "Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir les panneaux de stationnement et de direction",
+                "due": "J-6 semaines",
+                "links": "Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser le covoiturage des bénévoles",
+                "due": "J-1 mois",
+                "links": "Recrutement (Bénévoles), Planning & affectations (Bénévoles)"
+              },
+              {
+                "phase": "P",
+                "text": "Informer les riverains des restrictions de stationnement",
+                "due": "J-7",
+                "links": "Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Poser les barrières et le fléchage",
+                "due": "Veille",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Placer l'équipe aux entrées des parkings",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Orienter athlètes, public et bénévoles",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Contrôler l'accès des véhicules aux zones fermées",
+                "due": "Dimanche 28 mars",
+                "links": "Sécurité (Sécurité & Parcours)"
+              },
+              {
+                "phase": "O",
+                "text": "Garder l'accès des secours libre en permanence",
+                "due": "Dimanche 28 mars",
+                "links": "Sécurité (Sécurité & Parcours)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        }
+      ],
+      "fieldRoles": [
+        {
+          "name": "Responsable de l'aire d'arrivée",
+          "title": "Accueille les finishers",
+          "pitch": "Tu fais de l'arrivée un moment de fête : chaque équipe est accueillie, médaillée et orientée vers le village.",
+          "published": false,
+          "requiredCount": 1,
+          "manualNames": null,
+          "activity": "Aire d'arrivée",
+          "content": {
+            "reportsTo": "Référent·e Aire d'arrivée, en lien avec les arbitres et le chronométrage",
+            "location": "Aire d'arrivée, derrière la ligne (emplacement à confirmer)",
+            "countNote": "Un seul pour la journée",
+            "team": "Les bénévoles de l'aire d'arrivée",
+            "schedule": [
+              {
+                "when": "Vers J-7",
+                "what": "Briefing avec le référent et remise du plan de l'aire d'arrivée"
+              },
+              {
+                "when": "Veille · samedi 27 mars",
+                "what": "Installation de l'arche, des barrières et de la zone de récupération"
+              },
+              {
+                "when": "Dimanche 28 mars",
+                "what": "Du premier au dernier finisher"
+              }
+            ],
+            "missions": [
+              "Accueillir chaque équipe à l'arrivée et lui remettre sa médaille",
+              "Récupérer les puces avec le chronométrage",
+              "Distribuer le cadeau d'arrivée",
+              "Orienter les finishers vers la zone de récupération, le ravitaillement et le village",
+              "Garder la ligne d'arrivée dégagée avec le responsable de la ligne"
+            ],
+            "rules": [
+              "La ligne d'arrivée reste dégagée, le public reste derrière les barrières",
+              "Un coureur qui ne va pas bien : direction les secours",
+              "Chaque puce récupérée est notée"
+            ],
+            "equipment": [
+              "Médailles et cadeaux",
+              "Radio",
+              "Gilet haute visibilité",
+              "Caisse pour les puces"
+            ],
+            "prerequisites": [
+              "Aucun : le sourire pour accueillir chaque équipe"
+            ]
+          }
         },
         {
           "name": "Responsable du village",
@@ -1545,7 +2344,7 @@
             "reportsTo": "Référent·e Village",
             "location": "Village de l'Ekiden",
             "countNote": "Un seul pour la journée",
-            "team": "Les bénévoles du village et de la consigne",
+            "team": "Les bénévoles du village",
             "schedule": [
               {
                 "when": "Vers J-7",
@@ -1561,15 +2360,15 @@
               }
             ],
             "missions": [
-              "Ouvrir le village, la consigne et les toilettes",
+              "Ouvrir le village et les toilettes",
               "Vérifier l'électricité, la signalétique et la propreté tout au long de la journée",
               "Orienter les équipes et le public",
-              "Tenir la consigne avec les bénévoles dédiés",
+              "Travailler avec le responsable de la consigne pour que le dépôt des sacs se passe bien",
               "Préparer l'état des lieux de sortie avec la mairie de Toulouse"
             ],
             "rules": [
               "Les issues et les accès des secours restent libres",
-              "Chaque sac déposé à la consigne est numéroté",
+              "Un objet suspect ou un souci de sécurité : on prévient le PC sécurité",
               "Un souci d'installation : on prévient la Logistique tout de suite"
             ],
             "equipment": [
@@ -1581,6 +2380,57 @@
             "prerequisites": [
               "Majeur·e",
               "À l'aise pour orienter et renseigner"
+            ]
+          }
+        },
+        {
+          "name": "Responsable de la consigne",
+          "title": "Garde les sacs",
+          "pitch": "Tu gardes les affaires des équipes pendant qu'elles courent : chaque sac est rendu à son propriétaire, sans erreur.",
+          "published": false,
+          "requiredCount": 1,
+          "manualNames": null,
+          "activity": "Village",
+          "content": {
+            "reportsTo": "Référent·e Village",
+            "location": "Consigne, au village (emplacement à confirmer)",
+            "countNote": "Un seul pour la journée",
+            "team": "Les bénévoles de la consigne",
+            "schedule": [
+              {
+                "when": "Vers J-7",
+                "what": "Briefing avec le référent Village et remise du plan de la consigne"
+              },
+              {
+                "when": "Veille · samedi 27 mars",
+                "what": "Installation de la consigne et numérotation des emplacements"
+              },
+              {
+                "when": "Dimanche 28 mars",
+                "what": "De l'ouverture de la consigne jusqu'à la restitution du dernier sac"
+              }
+            ],
+            "missions": [
+              "Installer la consigne et numéroter les emplacements",
+              "Prendre les sacs en charge : un numéro remis à chaque dépôt",
+              "Rendre chaque sac contre son numéro",
+              "Surveiller la consigne en permanence",
+              "Remettre les affaires non réclamées au point des objets trouvés, à la buvette"
+            ],
+            "rules": [
+              "Un sac ne sort que contre son numéro",
+              "Les objets de valeur sont déconseillés : on le dit au moment du dépôt",
+              "La consigne n'est jamais laissée sans surveillance"
+            ],
+            "equipment": [
+              "Tickets ou étiquettes numérotés",
+              "Bacs ou étagères de rangement",
+              "Gilet",
+              "Téléphone du référent"
+            ],
+            "prerequisites": [
+              "Majeur·e",
+              "Rigueur et sens de l'accueil"
             ]
           }
         },
@@ -1637,9 +2487,9 @@
           "pitch": "Tu organises l'arrivée et le départ des véhicules, sans bouchon et sans bloquer les secours.",
           "published": false,
           "manualNames": null,
-          "activity": "Stationnement",
+          "activity": "Parkings & circulation",
           "content": {
-            "reportsTo": "Référent·e Stationnement, et le PC sécurité",
+            "reportsTo": "Référent·e Parkings & circulation, et le PC sécurité",
             "location": "Parkings des équipes, du public et des bénévoles (à définir)",
             "countNote": "Un par zone de stationnement · zones à définir",
             "team": "Les bénévoles des parkings",
@@ -1675,54 +2525,6 @@
             ],
             "prerequisites": [
               "Majeur·e"
-            ]
-          }
-        },
-        {
-          "name": "Responsable éco-responsabilité",
-          "title": "Zéro déchet laissé",
-          "pitch": "Tu fais en sorte que le tri soit respecté et que le site soit propre à la fin de la journée.",
-          "published": false,
-          "requiredCount": 1,
-          "manualNames": null,
-          "activity": "Éco-responsabilité",
-          "content": {
-            "reportsTo": "Référent·e Éco-responsabilité",
-            "location": "Village, ravitaillements et arrivée",
-            "countNote": "Un seul pour la journée",
-            "team": "Les bénévoles des points de tri",
-            "schedule": [
-              {
-                "when": "Vers J-7",
-                "what": "Briefing et remise de la liste des points de tri"
-              },
-              {
-                "when": "Veille · samedi 27 mars",
-                "what": "Installation des bacs de tri"
-              },
-              {
-                "when": "Dimanche 28 mars",
-                "what": "Pendant toute la journée, jusqu'au nettoyage final"
-              }
-            ],
-            "missions": [
-              "Placer les bacs de tri au village, aux ravitaillements et à l'arrivée",
-              "Expliquer le tri aux bénévoles et aux participants",
-              "Vider et remplacer les sacs pendant la journée",
-              "Faire évacuer les déchets et vérifier la propreté du site en fin de journée"
-            ],
-            "rules": [
-              "Aucun déchet laissé sur le site ou sur le parcours",
-              "Les contenants réutilisables sont récupérés, pas jetés",
-              "Un doute sur le tri : on demande, on ne mélange pas"
-            ],
-            "equipment": [
-              "Bacs et sacs de tri",
-              "Gants",
-              "Panneaux de consignes de tri"
-            ],
-            "prerequisites": [
-              "Aucun : l'envie de laisser un site propre"
             ]
           }
         }
@@ -1913,7 +2715,7 @@
                 "phase": "A",
                 "text": "Prévoir un espace de repos et de l'eau pour les bénévoles",
                 "due": "J-1 mois",
-                "links": "Village (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur)"
               },
               {
                 "phase": "P",
@@ -1925,7 +2727,7 @@
                 "phase": "P",
                 "text": "Installer le point d'accueil des bénévoles",
                 "due": "Veille",
-                "links": "Village (Site & Logistique)"
+                "links": "Village (Expérience participant et spectateur)"
               },
               {
                 "phase": "O",
@@ -2013,89 +2815,245 @@
       ]
     },
     {
-      "name": "Demandes administratives",
-      "description": "Il obtient les autorisations qui rendent l'Ekiden possible. Il s'appuie sur les informations que lui fournissent les autres pôles, en premier lieu la Sécurité.",
+      "name": "Communication & Partenaires",
+      "description": "Il fait connaître et soutenir l'Ekiden. Réseaux sociaux et presse, photo et vidéo, relations avec les partenaires et les sponsors.",
       "managerNames": null,
-      "color": "navy",
+      "color": "coral",
       "activities": [
         {
-          "name": "Autorisations administratives",
-          "title": "As des autorisations",
-          "pitch": "Tu obtiens les feux verts de la préfecture et de la mairie de Toulouse : c'est ce qui rend la course possible.",
+          "name": "Réseaux & presse",
+          "title": "Voix de l'Ekiden",
+          "pitch": "Tu fais parler de l'Ekiden : réseaux sociaux, presse et site web, jusqu'au jour J.",
           "published": false,
           "manualNames": null,
           "content": {
             "missions": [
-              "Déposer le dossier de manifestation sportive",
-              "Obtenir les arrêtés et l'autorisation d'occuper le site",
-              "Tenir le classeur des autorisations"
+              "Établir le plan de communication jusqu'à l'Ekiden",
+              "Animer les réseaux sociaux et le site web",
+              "Gérer les relations avec la presse"
             ],
             "strengths": [
-              "Être rigoureux·se et méthodique",
-              "Ne pas avoir peur des formulaires",
-              "Savoir relancer poliment"
+              "Aimer écrire et trouver la bonne accroche",
+              "Être à l'aise avec les réseaux sociaux et un outil de visuels",
+              "Savoir tenir un calendrier de publication"
             ],
-            "gain": "Comprendre comment un événement se monte, de l'intérieur",
+            "gain": "Voir l'Ekiden prendre vie sur les écrans avant de la voir sur la route",
             "tasks": [
               {
                 "phase": "A",
-                "text": "Recueillir auprès des pôles les informations nécessaires aux dossiers : parcours, sécurité, stationnement, buvette",
+                "text": "Établir le plan de communication jusqu'au jour de l'Ekiden",
                 "due": "J-3 mois",
-                "links": "Sécurité (Sécurité & Parcours), Parcours (Sécurité & Parcours), Stationnement (Site & Logistique), Buvette (Site & Logistique)"
+                "links": "Programme (Coordination)"
               },
               {
                 "phase": "A",
-                "text": "Déposer le dossier de manifestation sportive en préfecture",
+                "text": "Animer les réseaux sociaux : ouverture et clôture des inscriptions, portraits d'équipes, coulisses",
+                "due": "En continu",
+                "links": "Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Créer l'affiche de l'événement",
                 "due": "J-3 mois",
-                "links": "Parcours (Sécurité & Parcours)"
-              },
-              {
-                "phase": "A",
-                "text": "Obtenir l'autorisation d'occuper le site auprès de la mairie de Toulouse",
-                "due": "J-3 mois",
-                "links": "Village (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Obtenir les arrêtés de circulation et de stationnement auprès de la mairie de Toulouse",
-                "due": "J-2 mois",
-                "links": "Stationnement (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Demander l'autorisation de débit de boissons temporaire",
-                "due": "J-2 mois",
-                "links": "Buvette (Site & Logistique)"
-              },
-              {
-                "phase": "A",
-                "text": "Vérifier que l'assurance du club couvre l'événement",
-                "due": "J-2 mois",
                 "links": ""
               },
               {
                 "phase": "A",
-                "text": "Faire valider le dispositif de secours par les autorités",
-                "due": "J-6 semaines",
-                "links": "Sécurité (Sécurité & Parcours)"
+                "text": "Créer les visuels et les contenus pour les réseaux sociaux",
+                "due": "En continu",
+                "links": ""
+              },
+              {
+                "phase": "A",
+                "text": "Rédiger le dossier de presse",
+                "due": "J-2 mois",
+                "links": "Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Envoyer des campagnes d'e-mails aux clubs et aux anciens participants",
+                "due": "J-2 mois",
+                "links": "Inscriptions & dossards (Course), Tissu local (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Lancer des campagnes de publicité : radio, journaux, réseaux sociaux",
+                "due": "J-2 mois",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Trouver des ambassadeurs pour l'événement",
+                "due": "J-2 mois",
+                "links": "Partenaires (Communication & Partenaires)"
+              },
+              {
+                "phase": "A",
+                "text": "Tenir le site web à jour",
+                "due": "En continu",
+                "links": "Inscriptions & dossards (Course)"
               },
               {
                 "phase": "P",
-                "text": "Diffuser les arrêtés et informer les riverains",
+                "text": "Envoyer le communiqué et inviter la presse",
                 "due": "J-15",
-                "links": "Village (Site & Logistique), Stationnement (Site & Logistique)"
+                "links": "Partenaires (Communication & Partenaires)"
               },
               {
                 "phase": "P",
-                "text": "Rassembler toutes les autorisations dans un classeur remis au PC sécurité",
-                "due": "J-3",
-                "links": "Sécurité (Sécurité & Parcours)"
+                "text": "Publier les infos pratiques : accès, horaires, parkings",
+                "due": "J-7",
+                "links": "Parkings & circulation (Expérience participant et spectateur)"
               },
               {
                 "phase": "O",
-                "text": "Répondre aux autorités (police, mairie, préfecture) en cas de question",
+                "text": "Couvrir l'Ekiden en direct sur les réseaux sociaux",
                 "due": "Dimanche 28 mars",
-                "links": "Sécurité (Sécurité & Parcours)"
+                "links": "Photo & vidéo (Communication & Partenaires)"
+              },
+              {
+                "phase": "O",
+                "text": "Accueillir les journalistes",
+                "due": "Dimanche 28 mars",
+                "links": "Partenaires (Communication & Partenaires)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Photo & vidéo",
+          "title": "Chasseur·se d'images",
+          "pitch": "Tu captures les relais, les arrivées et l'ambiance du village pour les montrer à tout le monde, en direct et après.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Recruter les photographes et les vidéastes",
+              "Préparer leur feuille de route : zones, horaires, passages de relais",
+              "Couvrir la journée et fournir des images en direct"
+            ],
+            "strengths": [
+              "Avoir l'œil pour un cadrage",
+              "Savoir anticiper où sera l'action",
+              "Livrer vite des images utilisables"
+            ],
+            "gain": "Garder la trace de l'Ekiden et la voir partagée par tous les participants",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Recruter les photographes et les vidéastes",
+                "due": "J-3 mois",
+                "links": "Recrutement (Bénévoles)"
+              },
+              {
+                "phase": "A",
+                "text": "Prévoir le droit à l'image dans le formulaire d'inscription",
+                "due": "J-3 mois",
+                "links": "Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "A",
+                "text": "Organiser la photo officielle de chaque équipe, avec son tasuki",
+                "due": "J-6 semaines",
+                "links": "Inscriptions & dossards (Course)"
+              },
+              {
+                "phase": "P",
+                "text": "Préparer la feuille de route des photographes et des vidéastes : zones, horaires, passages de relais",
+                "due": "J-7",
+                "links": "Planning & affectations (Bénévoles), Zone de passage de relais (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Couvrir les départs, les passages de relais, les arrivées et le village",
+                "due": "Dimanche 28 mars",
+                "links": ""
+              },
+              {
+                "phase": "O",
+                "text": "Fournir des images en direct pour les réseaux sociaux",
+                "due": "Dimanche 28 mars",
+                "links": "Réseaux & presse (Communication & Partenaires)"
+              },
+              {
+                "phase": "O",
+                "text": "Photographier la remise des récompenses",
+                "due": "Dimanche 28 mars",
+                "links": "Animations & speakers (Expérience participant et spectateur)"
+              }
+            ],
+            "phaseDates": [
+              "De J-4 mois à J-1 mois",
+              "De J-15 à la veille",
+              "Dimanche 28 mars"
+            ]
+          }
+        },
+        {
+          "name": "Partenaires",
+          "title": "Dénicheur·se de partenaires",
+          "pitch": "Tu trouves et tu fidélises celles et ceux qui soutiennent l'Ekiden : entreprises, commerces, institutions.",
+          "published": false,
+          "manualNames": null,
+          "content": {
+            "missions": [
+              "Mettre à jour le dossier de partenariat",
+              "Démarcher et signer les partenaires",
+              "Tenir les contreparties promises et les accueillir le jour J"
+            ],
+            "strengths": [
+              "Oser aller vers les entreprises",
+              "Savoir présenter un projet avec conviction",
+              "Tenir parole sur les contreparties"
+            ],
+            "gain": "Faire grandir l'Ekiden avec celles et ceux qui y croient",
+            "tasks": [
+              {
+                "phase": "A",
+                "text": "Mettre à jour le dossier de partenariat",
+                "due": "J-3 mois",
+                "links": "Budget & Achats (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Démarcher et signer les partenaires : stand, réductions, apport financier, dotation, équipes de collaborateurs",
+                "due": "J-3 mois à J-1 mois",
+                "links": "Budget & Achats (Coordination), Tissu local (Coordination)"
+              },
+              {
+                "phase": "A",
+                "text": "Suivre les contreparties promises : logos, stands, lots",
+                "due": "J-2 mois",
+                "links": "Village (Expérience participant et spectateur), Animations & speakers (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "A",
+                "text": "Faire la demande d'oriflammes et de branding à la mairie de Toulouse",
+                "due": "J-2 mois",
+                "links": "Village (Expérience participant et spectateur), Autorisations administratives (Sécurité & Parcours)"
+              },
+              {
+                "phase": "P",
+                "text": "Organiser l'accueil des partenaires sur le site",
+                "due": "J-7",
+                "links": "Village (Expérience participant et spectateur)"
+              },
+              {
+                "phase": "P",
+                "text": "Installer les stands et les banderoles des partenaires",
+                "due": "Veille",
+                "links": "Village (Expérience participant et spectateur), Logistique (Site & Logistique)"
+              },
+              {
+                "phase": "O",
+                "text": "Accueillir les partenaires et les inviter à la remise des récompenses",
+                "due": "Dimanche 28 mars",
+                "links": "Animations & speakers (Expérience participant et spectateur)"
               }
             ],
             "phaseDates": [

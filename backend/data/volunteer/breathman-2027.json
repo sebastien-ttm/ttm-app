@@ -2411,6 +2411,57 @@
           }
         },
         {
+          "name": "Responsable de la consigne",
+          "title": "Garde les sacs",
+          "pitch": "Tu gardes les affaires des athlètes pendant qu'ils courent : chaque sac est rendu à son propriétaire, sans erreur.",
+          "published": false,
+          "requiredCount": 2,
+          "manualNames": null,
+          "activity": "Parc à vélos",
+          "content": {
+            "reportsTo": "Référent·e Parc à vélos",
+            "location": "Consigne, près du parc à vélos (emplacement à confirmer)",
+            "countNote": "Un par jour (samedi et dimanche)",
+            "team": "Les bénévoles de la consigne",
+            "schedule": [
+              {
+                "when": "Vers J-7",
+                "what": "Briefing avec le référent Parc à vélos et remise du plan de la consigne"
+              },
+              {
+                "when": "Veille · vendredi 18 juin",
+                "what": "Installation de la consigne et numérotation des emplacements"
+              },
+              {
+                "when": "Samedi et dimanche",
+                "what": "De l'ouverture de la consigne jusqu'à la restitution du dernier sac"
+              }
+            ],
+            "missions": [
+              "Installer la consigne et numéroter les emplacements",
+              "Prendre les sacs en charge : un numéro remis à chaque dépôt",
+              "Rendre chaque sac contre son numéro",
+              "Surveiller la consigne en permanence",
+              "Remettre les affaires non réclamées au point des objets trouvés, à la buvette"
+            ],
+            "rules": [
+              "Un sac ne sort que contre son numéro",
+              "Les objets de valeur sont déconseillés : on le dit au moment du dépôt",
+              "La consigne n'est jamais laissée sans surveillance"
+            ],
+            "equipment": [
+              "Tickets ou étiquettes numérotés",
+              "Bacs ou étagères de rangement",
+              "Gilet",
+              "Téléphone du référent"
+            ],
+            "prerequisites": [
+              "Majeur·e",
+              "Rigueur et sens de l'accueil"
+            ]
+          }
+        },
+        {
           "name": "Chef·fe d'équipe montage & démontage",
           "title": "Monte le village",
           "pitch": "Avant et après la course, tu mènes une équipe qui transforme le parc en site de course, puis le rend comme neuf.",
