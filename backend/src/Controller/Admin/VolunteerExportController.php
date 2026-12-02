@@ -15,6 +15,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 /**
  * Export CSV d'une campagne de bénévolat (remplace le classeur pour le suivi) : une ligne par fiche avec les
  * personnes en place, puis une ligne par candidature. Campagne = ?campaign=ID, sinon la plus récente.
+ * La liste des candidatures de l'admin propose un bouton d'export par événement.
  */
 #[IsGranted('ROLE_ADMIN')]
 class VolunteerExportController extends AbstractController
@@ -42,6 +43,8 @@ class VolunteerExportController extends AbstractController
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
 
+            fputcsv($out, ['Événement', $campaign->getName()], ';');
+            fputcsv($out, [], ';');
             fputcsv($out, ['Fiches'], ';');
             fputcsv($out, ['Pôle', 'Type', 'Fiche', 'Publiée', 'Nb requis', 'En place', 'Candidatures en attente'], ';');
             foreach ($campaign->getPoles() as $pole) {

@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\VolunteerApplication;
+use App\Repository\VolunteerCampaignRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
@@ -28,6 +29,10 @@ class VolunteerApplicationCrudController extends AbstractCrudController
         'Validée' => VolunteerApplication::STATUS_ACCEPTED,
         'Déclinée' => VolunteerApplication::STATUS_DECLINED,
     ];
+
+    public function __construct(private readonly VolunteerCampaignRepository $campaigns)
+    {
+    }
 
     public static function getEntityFqcn(): string
     {
@@ -77,13 +82,17 @@ class VolunteerApplicationCrudController extends AbstractCrudController
 
     public function configureActions(Actions $actions): Actions
     {
-        $export = Action::new('exportCsv', 'Exporter en CSV', 'fa fa-file-csv')
-            ->linkToRoute('admin_volunteer_export')
-            ->createAsGlobalAction();
+        $actions->add(Crud::PAGE_INDEX, Action::DETAIL)->disable(Action::NEW);
 
-        return $actions
-            ->add(Crud::PAGE_INDEX, Action::DETAIL)
-            ->add(Crud::PAGE_INDEX, $export)
-            ->disable(Action::NEW);
+        // Un export par événement (le CSV ne porte que sur un événement) : un bouton chacun, le plus proche d'abord.
+        $campaigns = $this->campaigns->findBy([], ['startsOn' => 'DESC'], 6);
+        foreach ($campaigns as $campaign) {
+            $label = count($campaigns) > 1 ? 'Exporter en CSV · '.$campaign->getName() : 'Exporter en CSV';
+            $actions->add(Crud::PAGE_INDEX, Action::new('exportCsv_'.$campaign->getId(), $label, 'fa fa-file-csv')
+                ->linkToRoute('admin_volunteer_export', ['campaign' => $campaign->getId()])
+                ->createAsGlobalAction());
+        }
+
+        return $actions;
     }
 }
