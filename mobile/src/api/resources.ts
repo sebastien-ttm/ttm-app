@@ -97,6 +97,7 @@ import type {
   StaticPageSummary,
   TrainingPlan,
   TrainingRegistration,
+  TrainingAttendanceSession,
   TrainingRegistrationDetail,
   StageDetail,
   StageSummary,
@@ -151,6 +152,15 @@ export const perfTests = {
   allures: () => api.get<{ data: PerfTestAllure[] }>('/api/perf-tests/allures'),
   /** season = année de début de la saison (2025 → saison 2025-2026) ; défaut : la plus récente avec des temps. */
   list: (season?: number) => api.get<PerfTestsResponse>(`/api/perf-tests${season ? `?season=${season}` : ''}`),
+};
+
+/** Nombre de personnes présentes aux créneaux d'entraînement — entraîneurs et encadrants. `occ` désigne le créneau. */
+export const staffAttendance = {
+  /** Créneaux des deux dernières semaines (commencés, non annulés), du plus récent au plus ancien. */
+  list: () => api.get<{ data: TrainingAttendanceSession[]; maxCount: number; windowDays: number }>('/api/staff/training-attendance'),
+  set: (occ: string, count: number, approximate: boolean) =>
+    api.put<TrainingAttendanceSession>(`/api/staff/training-attendance/${occ}`, { count, approximate }),
+  clear: (occ: string) => api.delete<TrainingAttendanceSession>(`/api/staff/training-attendance/${occ}`),
 };
 
 /** Émargement de la présence aux événements soumis au vote — entraîneurs et membres du CoDir. */

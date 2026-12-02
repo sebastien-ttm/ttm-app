@@ -541,6 +541,35 @@ export type StaffCheckInTraining = {
   checkedCount: number;
 };
 
+/** Nombre de personnes présentes à un créneau d'entraînement, saisi par un entraîneur (exact ou approximatif). */
+export type TrainingAttendanceCount = {
+  count: number;
+  /** « environ » : le nombre n'est pas exact. */
+  approximate: boolean;
+  recordedBy: string | null;
+  recordedAt: string;
+};
+
+/** Un créneau d'entraînement commencé, proposé à la saisie du nombre de présents (onglet Entraînements › Effectifs). */
+export type TrainingAttendanceSession = {
+  /** Jeton du créneau (« t12.2026-10-12 » ou « s5 ») pour la saisie. */
+  occ: string;
+  title: string;
+  /** Jour du créneau (AAAA-MM-JJ). */
+  date: string;
+  startsAt: string;
+  endsAt: string;
+  location: string | null;
+  sport: string;
+  sportLabel: string;
+  sportIcon: string;
+  /** Nombre saisi ; null tant que personne ne l'a renseigné. */
+  present: TrainingAttendanceCount | null;
+  /** Total calculé : groupes d'entraînement du créneau et adhérents (distincts) qui y sont réunis. */
+  groups: { count: number; members: number };
+  canRecord: boolean;
+};
+
 /** État d'émargement d'un adhérent à un événement. */
 export type CheckInState = { checked: boolean; checkedAt: string | null; checkedBy: string | null };
 

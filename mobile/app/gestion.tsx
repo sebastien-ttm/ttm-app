@@ -26,6 +26,8 @@ const LINKS: Record<string, { tab: GestionTab; training?: TrainingsView; adheren
   entrainements: { tab: 'entrainements' },
   presences: { tab: 'entrainements', training: 'presences' },
   groupe: { tab: 'entrainements', training: 'groupes' },
+  effectifs: { tab: 'entrainements', training: 'frequentation' },
+  frequentation: { tab: 'entrainements', training: 'frequentation' },
   adherents: { tab: 'adherents', adherents: 'list' },
   emargements: { tab: 'adherents', adherents: 'sheets' },
   codir: { tab: 'codir' },
@@ -39,7 +41,8 @@ const LINKS: Record<string, { tab: GestionTab; training?: TrainingsView; adheren
  * onglets distingue les vues :
  *  - Entraînements : Présences (entraîneur, encadrant : indiquer / confirmer ses présences, semaine type), Groupes
  *    (entraîneur, encadrant : mon groupe d'entraînement à la volée, créé avant une séance : adhérents, encadrants,
- *    informations, trace GPX, commentaires, position en direct) et Émargement & tests (présence aux entraînements sur
+ *    informations, trace GPX, commentaires, position en direct), Effectifs (entraîneur, encadrant : nombre de personnes
+ *    présentes à chaque créneau, exact ou approximatif, avec le total calculé des groupes) et Émargement & tests (présence aux entraînements sur
  *    inscription pour le staff, le CoDir et les admins ; temps des tests chronométrés pour les entraîneurs et admins) ;
  *  - Adhérents : Liste (entraîneur, encadrant, administrateur dont gestionnaire externe : annuaire des adhérents, séniors et jeunes ensemble, appel ou message
  *    WhatsApp en un geste, fiche sanitaire et autorisation de rentrer seul des jeunes) et Bonnets & événements (remise des

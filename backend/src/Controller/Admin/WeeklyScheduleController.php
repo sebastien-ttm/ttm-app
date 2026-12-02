@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Stage;
+use App\Entity\TrainingAttendance;
 use App\Entity\TrainingSlot;
 use App\Entity\TrainingSlotTemplate;
 use App\Entity\User;
@@ -13,6 +14,7 @@ use App\Repository\TrainingSlotRepository;
 use App\Repository\TrainingSlotTemplateRepository;
 use App\Repository\UserRepository;
 use App\Service\Training\AttachmentService;
+use App\Service\Training\TrainingAttendanceService;
 use App\Service\Training\TrainingRegistrationService;
 use App\Service\Training\WeeklyScheduleService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -42,6 +44,7 @@ class WeeklyScheduleController extends AbstractController
         private readonly AttachmentService $attachmentService,
         private readonly StaffPresenceRepository $presences,
         private readonly TrainingRegistrationService $registrationService,
+        private readonly TrainingAttendanceService $attendanceService,
         private readonly UserRepository $users,
         private readonly EntityManagerInterface $em,
     ) {
@@ -71,6 +74,16 @@ class WeeklyScheduleController extends AbstractController
             $row['registrantsCount'] = count($names);
         }
         unset($row);
+
+        // Effectif : nombre de présents saisi (par un entraîneur dans l'appli ou ici) et total calculé des groupes du créneau.
+        $attendanceData = $this->attendanceService->weekData($week);
+        foreach ($rows as &$row) {
+            $key = TrainingAttendanceService::keyOf($row, $week);
+            $row['attendance'] = $attendanceData['attendances'][$key] ?? null;
+            $row['groupTotals'] = $attendanceData['groups'][$key] ?? ['groups' => 0, 'members' => 0];
+        }
+        unset($row);
+
         $hasRegistration = array_filter($rows, static fn (array $r) => $r['registrationRequired']) !== [];
 
         return $this->render('admin/training_schedule.html.twig', [
@@ -549,6 +562,48 @@ class WeeklyScheduleController extends AbstractController
         }
 
         return $this->redirectToAdminRoute('admin_training_registrations', $params);
+    }
+
+    /**
+     * Saisit, corrige ou efface le nombre de personnes présentes à un créneau (voir TrainingAttendance). Champ vide :
+     * le nombre est effacé. Contrairement à l'appli, la saisie est permise à tout moment (créneau futur compris).
+     */
+    #[Route('/admin/training-schedule/attendance', name: 'admin_training_attendance_set', methods: ['POST'])]
+    public function setAttendance(Request $request): RedirectResponse
+    {
+        $this->validateCsrf($request, 'schedule_op');
+        $week = $this->parseWeek($request->request->get('week'));
+        $templateId = $this->intOrNull($request->request->get('templateId'));
+        $slotId = $this->intOrNull($request->request->get('slotId'));
+        $back = fn () => $this->redirectToAdminRoute('admin_training_schedule', ['week' => $week->format('Y-m-d')]);
+
+        $token = $templateId !== null ? 't'.$templateId.'.'.$week->format('Y-m-d') : ($slotId !== null ? 's'.$slotId : '');
+        $target = $this->attendanceService->resolve($token);
+        if ($target === null) {
+            throw $this->createNotFoundException('Créneau introuvable.');
+        }
+        $title = (string) $target['row']['title'];
+
+        $raw = trim((string) $request->request->get('count', ''));
+        if ($raw === '') {
+            $this->attendanceService->clear($target);
+            $this->addFlash('success', sprintf('Nombre de présents effacé pour « %s ».', $title));
+
+            return $back();
+        }
+        if (preg_match('/^\d{1,4}$/', $raw) !== 1 || (int) $raw > TrainingAttendance::MAX_COUNT) {
+            $this->addFlash('danger', sprintf('Indiquez un nombre de présents entre 0 et %d (ou laissez vide pour l\'effacer).', TrainingAttendance::MAX_COUNT));
+
+            return $back();
+        }
+
+        /** @var User $admin */
+        $admin = $this->getUser();
+        $approximate = $request->request->get('approximate') === '1';
+        $this->attendanceService->record($target, (int) $raw, $approximate, $admin);
+        $this->addFlash('success', sprintf('« %s » : %s%d présent%s.', $title, $approximate ? 'environ ' : '', (int) $raw, (int) $raw > 1 ? 's' : ''));
+
+        return $back();
     }
 
     // -------- helpers --------

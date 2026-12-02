@@ -124,6 +124,43 @@
                                         · <a href="{{ path('admin_training_registrations', {week: week|date('Y-m-d')}|merge(r.templateId ? {templateId: r.templateId} : {slotId: r.id})) }}">Gérer les inscrits</a>
                                     </div>
                                 {% endif %}
+                                {# Effectif : nombre de présents (saisi par un entraîneur dans l'appli, corrigeable ici), exact ou
+                                   approximatif ; champ vide = effacer. À côté, le total calculé des groupes du créneau. #}
+                                {% if not r.isCancelled %}
+                                    <form method="post" action="{{ path('admin_training_attendance_set') }}"
+                                          style="margin-top:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px;">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('schedule_op') }}" />
+                                        <input type="hidden" name="week" value="{{ week|date('Y-m-d') }}" />
+                                        {% if r.templateId %}
+                                            <input type="hidden" name="templateId" value="{{ r.templateId }}" />
+                                        {% else %}
+                                            <input type="hidden" name="slotId" value="{{ r.id }}" />
+                                        {% endif %}
+                                        <strong>👥 Présents :</strong>
+                                        <input type="number" name="count" min="0" max="500" step="1" inputmode="numeric"
+                                               value="{{ r.attendance ? r.attendance.presentCount : '' }}" placeholder="—"
+                                               aria-label="Nombre de personnes présentes" style="width:74px; padding:2px 6px;" />
+                                        <label style="margin:0; font-weight:normal; display:inline-flex; gap:4px; align-items:center;">
+                                            <input type="checkbox" name="approximate" value="1" {{ (r.attendance and r.attendance.approximate) ? 'checked' : '' }} />
+                                            approximatif
+                                        </label>
+                                        <button class="btn btn-sm btn-secondary">Enregistrer</button>
+                                        {% if r.attendance %}
+                                            <span style="color:#888;">
+                                                {{ r.attendance.approximate ? '≈ ' : '' }}{{ r.attendance.presentCount }}
+                                                · saisi{% if r.attendance.recordedBy %} par {{ r.attendance.recordedBy.fullName }}{% endif %} le {{ r.attendance.recordedAt|date('d/m à H:i') }}
+                                            </span>
+                                        {% else %}
+                                            <span style="color:#aaa;">non renseigné</span>
+                                        {% endif %}
+                                        {% if r.groupTotals.groups > 0 %}
+                                            <span style="color:#1e40af;" title="Somme des adhérents réunis dans les groupes d'entraînement de ce créneau (calcul automatique)">
+                                                · 🧑‍🤝‍🧑 Groupes : {{ r.groupTotals.members }} adhérent{{ r.groupTotals.members > 1 ? 's' : '' }}
+                                                dans {{ r.groupTotals.groups }} groupe{{ r.groupTotals.groups > 1 ? 's' : '' }}
+                                            </span>
+                                        {% endif %}
+                                    </form>
+                                {% endif %}
                             </div>
                             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                                 {# Modifier — on passe slotId si déjà matérialisé,

@@ -104,6 +104,29 @@ class TrainingGroupRepository extends ServiceEntityRepository
     }
 
     /**
+     * Tous les groupes adossés à une séance sur un ensemble de semaines (lundis), actifs ou terminés, avec leurs
+     * adhérents : de quoi totaliser les groupes de chaque créneau, passé compris (historique), sans une requête par créneau.
+     *
+     * @param list<\DateTimeImmutable> $mondays
+     *
+     * @return list<TrainingGroup>
+     */
+    public function findAttachedForWeeks(array $mondays): array
+    {
+        if ($mondays === []) {
+            return [];
+        }
+
+        return $this->createQueryBuilder('g')
+            ->leftJoin('g.members', 'm')->addSelect('m')
+            ->where('g.weekStartsAt IN (:weeks)')
+            ->andWhere('(g.slotTemplate IS NOT NULL OR g.slot IS NOT NULL)')
+            ->setParameter('weeks', array_map(static fn (\DateTimeImmutable $d) => $d->format('Y-m-d'), $mondays))
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Groupes terminés (expirés, ou supprimés par un encadrant) avant cette date qui ont encore une trace jointe : leurs
      * fichiers sont à effacer. Les groupes eux-mêmes sont conservés (historique du back-office).
      *

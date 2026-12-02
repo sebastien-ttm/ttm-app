@@ -339,6 +339,15 @@ class TrainingGroup
 
     public function getMembersCount(): int { return $this->members->count(); }
 
+    /**
+     * Les adhérents de ce groupe comptent-ils dans l'effectif du créneau ? Oui, sauf si un encadrant l'a supprimé AVANT le
+     * début de la séance (groupe créé par erreur, séance qui n'a pas eu lieu) : il n'a rien rassemblé.
+     */
+    public function countsTowardsAttendance(): bool
+    {
+        return $this->closedAt === null || $this->sessionStartsAt === null || $this->closedAt >= $this->sessionStartsAt;
+    }
+
     /** Encadrants par ordre alphabétique (nom, prénom). @return list<User> */
     public function sortedCoaches(): array { return self::sortedByName($this->coaches->toArray()); }
 
