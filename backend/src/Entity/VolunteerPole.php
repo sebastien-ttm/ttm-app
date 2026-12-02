@@ -149,6 +149,7 @@ class VolunteerPole
 
     public function __toString(): string
     {
-        return $this->name !== '' ? $this->name : '#'.$this->id;
+        // L'événement est rappelé : plusieurs événements ont des pôles de même nom (Course, Site & Logistique…).
+        return $this->name !== '' ? $this->name.' · '.$this->campaign->getName() : '#'.$this->id;
     }
 }

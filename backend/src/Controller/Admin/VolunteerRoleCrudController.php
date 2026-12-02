@@ -36,13 +36,16 @@ class VolunteerRoleCrudController extends AbstractCrudController
             ->setEntityLabelInPlural('Fiches (bénévolat)')
             ->setEntityPermission('ROLE_ADMIN')
             ->setDefaultSort(['id' => 'ASC'])
-            ->setSearchFields(['name', 'title', 'manualNames'])
+            ->setSearchFields(['name', 'title', 'manualNames', 'pole.name', 'pole.campaign.name'])
             ->setPaginatorPageSize(60);
     }
 
     public function configureFields(string $pageName): iterable
     {
-        yield AssociationField::new('pole', 'Pôle');
+        // Événement de la fiche (via son pôle) : en liste et en détail, pas dans le formulaire.
+        yield TextField::new('campaignName', 'Événement')->hideOnForm()->setSortable(false);
+        yield TextField::new('poleName', 'Pôle')->onlyOnIndex()->setSortable(false);
+        yield AssociationField::new('pole', 'Pôle')->hideOnIndex();
         yield ChoiceField::new('kind', 'Type')
             ->setChoices(['Activité' => VolunteerRole::KIND_ACTIVITY, 'Responsable terrain' => VolunteerRole::KIND_FIELD]);
         yield TextField::new('name', 'Nom');

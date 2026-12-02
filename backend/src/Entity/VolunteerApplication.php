@@ -138,7 +138,11 @@ class VolunteerApplication
 
     /** Libellés admin. */
     public function getPoleName(): string { return $this->pole->getName(); }
-    public function getRoleLabel(): string { return $this->role !== null ? (string) $this->role : 'Bénévole du pôle (renfort)'; }
+    public function getCampaignName(): string { return $this->pole->getCampaign()->getName(); }
+    public function getRoleLabel(): string
+    {
+        return $this->role !== null ? $this->role->getKindLabel().' · '.$this->role->getName() : 'Bénévole du pôle (renfort)';
+    }
 
     /** Libellé court de ce que vise la candidature : la fiche, ou le pôle. */
     public function getTargetName(): string

@@ -104,6 +104,10 @@ class VolunteerRole
 
     public function getCampaign(): VolunteerCampaign { return $this->pole->getCampaign(); }
 
+    /** Pour les listes de l'admin : événement et pôle de la fiche. */
+    public function getCampaignName(): string { return $this->pole->getCampaign()->getName(); }
+    public function getPoleName(): string { return $this->pole->getName(); }
+
     public function getKind(): string { return $this->kind; }
     public function setKind(string $kind): self
     {
@@ -186,6 +190,7 @@ class VolunteerRole
 
     public function __toString(): string
     {
-        return $this->name !== '' ? $this->getKindLabel().' · '.$this->name : '#'.$this->id;
+        // L'événement est rappelé : deux événements peuvent avoir des fiches de même nom (Village, Buvette…).
+        return $this->name !== '' ? $this->getKindLabel().' · '.$this->name.' · '.$this->getCampaign()->getName() : '#'.$this->id;
     }
 }

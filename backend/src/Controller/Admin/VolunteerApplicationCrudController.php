@@ -41,13 +41,14 @@ class VolunteerApplicationCrudController extends AbstractCrudController
             ->setEntityLabelInPlural('Candidatures (bénévolat)')
             ->setEntityPermission('ROLE_ADMIN')
             ->setDefaultSort(['createdAt' => 'DESC'])
-            ->setSearchFields(['user.nom', 'user.prenom', 'role.name'])
+            ->setSearchFields(['user.nom', 'user.prenom', 'role.name', 'pole.campaign.name'])
             ->setPaginatorPageSize(50);
     }
 
     public function configureFields(string $pageName): iterable
     {
         yield AssociationField::new('user', 'Adhérent')->hideWhenUpdating();
+        yield TextField::new('campaignName', 'Événement')->hideOnForm()->setSortable(false);
         yield TextField::new('poleName', 'Pôle')->hideOnForm()->setSortable(false);
         // Fiche visée, ou « Bénévole du pôle (renfort) » pour une candidature au pôle.
         yield TextField::new('roleLabel', 'Fiche')->hideOnForm()->setSortable(false);
