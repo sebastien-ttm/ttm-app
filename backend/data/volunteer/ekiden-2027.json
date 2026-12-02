@@ -427,7 +427,7 @@
     },
     {
       "name": "Course",
-      "description": "Tout ce qui fait la course côté équipes. Règlement, horaires et arbitres, inscriptions et retrait des dossards, chronométrage et résultats.",
+      "description": "Tout ce qui fait la course côté équipes. Règlement et horaires, inscriptions et retrait des dossards, chronométrage et résultats.",
       "managerNames": null,
       "color": "teal",
       "activities": [
@@ -440,7 +440,7 @@
           "content": {
             "missions": [
               "Fixer le règlement et les horaires de la course",
-              "Travailler avec les arbitres",
+              "Coordonner la course avec la sécurité et le chronométrage",
               "Rédiger le livret des participants",
               "Conduire les briefings et donner le départ le jour J"
             ],
@@ -459,12 +459,6 @@
               },
               {
                 "phase": "A",
-                "text": "Échanger avec les arbitres",
-                "due": "J-3 mois",
-                "links": ""
-              },
-              {
-                "phase": "A",
                 "text": "Écrire le livret des participants",
                 "due": "J-6 semaines",
                 "links": "Parcours (Sécurité & Parcours), Zone de passage de relais (Site & Logistique)"
@@ -477,7 +471,7 @@
               },
               {
                 "phase": "A",
-                "text": "Définir avec les arbitres le rôle de chacun, en particulier à la zone de passage de relais",
+                "text": "Définir le rôle de chacun, en particulier à la zone de passage de relais",
                 "due": "J-2 mois",
                 "links": "Zone de passage de relais (Site & Logistique)"
               },
@@ -501,7 +495,7 @@
               },
               {
                 "phase": "P",
-                "text": "Faire le point final avec les arbitres",
+                "text": "Faire le point final avec les responsables des autres pôles",
                 "due": "J-7",
                 "links": "Zone de passage de relais (Site & Logistique)"
               },
@@ -525,13 +519,13 @@
               },
               {
                 "phase": "O",
-                "text": "Donner le départ avec les arbitres",
+                "text": "Donner le départ",
                 "due": "Dimanche 28 mars",
                 "links": ""
               },
               {
                 "phase": "O",
-                "text": "Coordonner arbitres, PC sécurité et chronométrage pendant la course",
+                "text": "Coordonner PC sécurité et chronométrage pendant la course",
                 "due": "Dimanche 28 mars",
                 "links": "Sécurité (Sécurité & Parcours), Chronométrage (Course)"
               },
@@ -624,7 +618,7 @@
               },
               {
                 "phase": "O",
-                "text": "Éditer les classements définitifs avec les arbitres",
+                "text": "Éditer les classements définitifs avec la direction de course",
                 "due": "Dimanche 28 mars",
                 "links": "Course (Course)"
               }
@@ -746,14 +740,14 @@
           "manualNames": null,
           "activity": "Course",
           "content": {
-            "reportsTo": "Référent·e Course, et les arbitres pendant la course",
+            "reportsTo": "Référent·e Course",
             "location": "Zone de départ et d'arrivée (emplacement à confirmer)",
             "countNote": "Un seul pour la journée",
             "team": "Les bénévoles de la zone de départ et d'arrivée",
             "schedule": [
               {
                 "when": "Vers J-7",
-                "what": "Briefing avec le référent Course et les arbitres, remise du déroulé"
+                "what": "Briefing avec le référent Course, remise du déroulé"
               },
               {
                 "when": "Veille · samedi 27 mars",
@@ -766,13 +760,13 @@
             ],
             "missions": [
               "Ouvrir la zone de départ et d'arrivée et la garder dégagée",
-              "Accueillir les équipes et relayer les consignes des arbitres",
+              "Accueillir les équipes et relayer les consignes de la direction de course",
               "Appeler les équipes avant le départ et suivre les horaires",
               "Accueillir les derniers arrivants",
               "Faire le point avec le référent Course en fin de journée"
             ],
             "rules": [
-              "L'arbitrage reste aux arbitres : on signale, on ne sanctionne pas",
+              "La décision reste à la direction de course : on signale, on ne sanctionne pas",
               "La ligne d'arrivée reste dégagée en permanence",
               "Un coureur qui ne va pas bien : direction les secours"
             ],
@@ -819,13 +813,13 @@
               "Accueillir le prestataire et l'aider à s'installer",
               "Vérifier que tapis, puces et liaison réseau fonctionnent avant le premier départ",
               "Suivre les passages à la zone de passage de relais et à l'arrivée",
-              "Signaler tout passage manquant au prestataire et aux arbitres",
-              "Afficher les résultats et remettre les classements aux arbitres"
+              "Signaler tout passage manquant au prestataire et à la direction de course",
+              "Afficher les résultats et remettre les classements à la direction de course"
             ],
             "rules": [
               "Aucun départ sans test du matériel",
-              "Un doute sur un temps : on prévient les arbitres, on ne corrige pas soi-même",
-              "Les résultats sont validés par les arbitres avant publication"
+              "Un doute sur un temps : on prévient la direction de course, on ne corrige pas soi-même",
+              "Les résultats sont validés par la direction de course avant publication"
             ],
             "equipment": [
               "Radio",
@@ -1507,7 +1501,7 @@
         {
           "name": "Zone de passage de relais",
           "title": "Maître·sse du relais",
-          "pitch": "Tu aménages la zone où les relayeurs se passent le tasuki : un endroit clair, sûr et bien arbitré.",
+          "pitch": "Tu aménages la zone où les relayeurs se passent le tasuki : un endroit clair, sûr et bien tenu.",
           "published": false,
           "manualNames": "PB",
           "content": {
@@ -1537,7 +1531,7 @@
               },
               {
                 "phase": "A",
-                "text": "Définir avec les arbitres les règles de la zone : entrée, attente, passage, sortie",
+                "text": "Définir les règles de la zone : entrée, attente, passage, sortie",
                 "due": "J-2 mois",
                 "links": "Course (Course)"
               },
@@ -1579,7 +1573,7 @@
               },
               {
                 "phase": "O",
-                "text": "Signaler aux arbitres tout passage de tasuki litigieux",
+                "text": "Signaler à la direction de course tout passage de tasuki litigieux",
                 "due": "Dimanche 28 mars",
                 "links": "Course (Course)"
               }
@@ -1601,14 +1595,14 @@
           "manualNames": null,
           "activity": "Zone de passage de relais",
           "content": {
-            "reportsTo": "Référent·e Zone de passage de relais, en lien avec les arbitres",
+            "reportsTo": "Référent·e Zone de passage de relais",
             "location": "Zone de passage de relais (plan à définir)",
             "countNote": "Un par zone de passage de relais",
             "team": "Les bénévoles de la zone de passage de relais",
             "schedule": [
               {
                 "when": "Vers J-7",
-                "what": "Briefing avec le référent et les arbitres, remise du plan de la zone"
+                "what": "Briefing avec le référent, remise du plan de la zone"
               },
               {
                 "when": "Veille · samedi 27 mars",
@@ -1623,11 +1617,11 @@
               "Tenir la zone dégagée et réservée aux relayeurs",
               "Appeler les relayeurs dans la zone d'attente avant leur relais",
               "Guider chaque relayeur vers l'entrée de la zone au bon moment",
-              "Signaler aux arbitres tout passage de tasuki litigieux",
+              "Signaler à la direction de course tout passage de tasuki litigieux",
               "Aider les relayeurs qui ont fini à quitter la zone"
             ],
             "rules": [
-              "L'arbitrage reste aux arbitres : on signale, on ne sanctionne pas",
+              "La décision reste à la direction de course : on signale, on ne sanctionne pas",
               "Le public reste en dehors de la zone",
               "Un relayeur blessé : on reste avec lui et on alerte le PC sécurité"
             ],
@@ -2291,7 +2285,7 @@
           "manualNames": null,
           "activity": "Aire d'arrivée",
           "content": {
-            "reportsTo": "Référent·e Aire d'arrivée, en lien avec les arbitres et le chronométrage",
+            "reportsTo": "Référent·e Aire d'arrivée, en lien avec le chronométrage",
             "location": "Aire d'arrivée, derrière la ligne (emplacement à confirmer)",
             "countNote": "Un seul pour la journée",
             "team": "Les bénévoles de l'aire d'arrivée",
