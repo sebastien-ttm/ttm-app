@@ -20,7 +20,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  *  - taux de réadhésion : part des adhérents de la saison précédente qui ont repris une licence (jeunes / seniors
  *    selon leur catégorie de la saison précédente : un junior devenu senior compte comme jeune réadhérent)
  *  - âge moyen calculé à la date de rattachement à la saison (date de début de saison, sinon date d'import)
- *  - pour l'ensemble : répartition par type de licence (snapshot au moment de l'import) et par sexe
+ *  - répartition femmes / hommes (filles / garçons chez les jeunes, c'est-à-dire l'école de triathlon)
+ *  - pour l'ensemble : répartition par type de licence (snapshot au moment de l'import)
  * et des courbes d'évolution au fil des saisons (adhérents, réadhésion, part des jeunes, âge moyen), dessinées en
  * SVG côté serveur.
  *
@@ -142,7 +143,7 @@ class AdherentStatsController extends AbstractController
      *                                             précédente avec des adhérents)
      * @param array<int, string>         $everSeen adhérents vus lors d'une saison précédente
      *
-     * @return array<string, array{total: int, newLicences: ?int, renewed: ?int, previousTotal: ?int, renewalRate: ?float, avgAge: ?float}>
+     * @return array<string, array{total: int, newLicences: ?int, renewed: ?int, previousTotal: ?int, renewalRate: ?float, avgAge: ?float, bySex: array<string, int>}>
      */
     private function groupStats(TrainingSeason $season, array $rows, array $groupOf, ?array $previous, array $everSeen): array
     {
@@ -154,12 +155,16 @@ class AdherentStatsController extends AbstractController
             $ageCount = 0;
             $total = 0;
             $new = 0;
+            $bySex = ['Femmes' => 0, 'Hommes' => 0, 'Non renseigné' => 0];
             foreach ($rows as $m) {
                 $id = (int) $m->getUser()->getId();
                 if (!$in($groupOf[$id])) {
                     continue;
                 }
                 ++$total;
+                // Sexe lu sur User (valeur courante, comme dans summarize()).
+                $sex = $m->getUser()->getSexe();
+                ++$bySex[$sex === 'f' ? 'Femmes' : ($sex === 'm' ? 'Hommes' : 'Non renseigné')];
                 if (!isset($everSeen[$id])) {
                     ++$new;
                 }
@@ -194,6 +199,7 @@ class AdherentStatsController extends AbstractController
                 'previousTotal' => $previousTotal,
                 'renewalRate' => $previousTotal ? round($renewed / $previousTotal * 100, 1) : null,
                 'avgAge' => $ageCount > 0 ? round($ageSum / $ageCount, 1) : null,
+                'bySex' => $bySex,
             ];
         }
 
