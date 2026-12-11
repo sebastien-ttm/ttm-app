@@ -90,7 +90,7 @@ class TrainingSlot
     /**
      * Séance proposée aux encadrants pour créer un groupe d'entraînement, pour un créneau OCCASIONNEL uniquement (un
      * créneau de la semaine type suit la case « Groupes d'entraînement » de son modèle). Jamais pour un entraînement
-     * de stage.
+     * de stage. Proposé coché pour une sortie vélo (voir le formulaire du planning).
      */
     #[ORM\Column(options: ['default' => false])]
     private bool $groupsEnabled = false;

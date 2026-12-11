@@ -99,8 +99,9 @@ class TrainingSlotTemplate
     private ?int $capacity = null;
 
     /**
-     * Séance proposée aux encadrants pour créer un groupe d'entraînement depuis l'appli. Décoché par défaut : seuls
-     * les créneaux cochés dans la semaine type sont présentés (sinon la liste serait trop longue).
+     * Séance proposée aux encadrants pour créer un groupe d'entraînement depuis l'appli. Décoché par défaut, sauf pour
+     * une sortie vélo (cochée à la création) : seuls les créneaux cochés sont présentés (sinon la liste serait trop
+     * longue). Les modifications d'une semaine (TrainingSlot rattaché à ce modèle) suivent cette case.
      */
     #[ORM\Column(options: ['default' => false])]
     private bool $groupsEnabled = false;

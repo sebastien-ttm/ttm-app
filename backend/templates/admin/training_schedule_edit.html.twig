@@ -126,13 +126,29 @@
             </div>
             {# Groupes d'entraînement : un créneau de la semaine type suit la case de son modèle ; pas pour un entraînement de stage. #}
             {% if not slot.stage %}
+                {# À la création : coché d'office pour une sortie vélo (la case suit le choix du sport tant qu'on n'y a pas touché). #}
                 <div>
                     <label style="margin:0;">
-                        <input type="checkbox" name="groupsEnabled" value="1" {{ (slot.id is null or slot.groupsEnabled) ? 'checked' : '' }} />
+                        <input type="checkbox" name="groupsEnabled" value="1" id="groups-enabled"
+                               {{ (slot.id is null ? (slot.sport and slot.sport.value == 'velo') : slot.groupsEnabled) ? 'checked' : '' }} />
                         Groupes d'entraînement
-                        <span style="display:block; font-size:12px; color:#666;">Les encadrants peuvent créer un groupe sur cette séance depuis l'appli (onglet Groupe de l'espace Staff).</span>
+                        <span style="display:block; font-size:12px; color:#666;">Les encadrants peuvent créer un groupe sur cette séance depuis l'appli (onglet Groupe de l'espace Staff). Coché d'office pour une sortie vélo.</span>
                     </label>
                 </div>
+                {% if slot.id is null %}
+                    <script>
+                        (function () {
+                            var sport = document.querySelector('select[name="sport"]');
+                            var box = document.getElementById('groups-enabled');
+                            if (!sport || !box) return;
+                            var touched = false;
+                            box.addEventListener('change', function () { touched = true; });
+                            sport.addEventListener('change', function () {
+                                if (!touched) box.checked = sport.value === 'velo';
+                            });
+                        })();
+                    </script>
+                {% endif %}
             {% endif %}
         {% endif %}
 

@@ -215,6 +215,21 @@ class TrainingSlotTemplateCrudController extends AbstractCrudController
     }
 
     /**
+     * Une sortie vélo est cochée « Groupes d'entraînement » d'office à sa création (le sport se choisit dans le
+     * formulaire : la case ne peut pas être pré-cochée à l'écran). Pour la retirer, modifier ensuite le créneau.
+     *
+     * @param mixed $entityInstance
+     */
+    public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        if ($entityInstance instanceof TrainingSlotTemplate && $entityInstance->getSport() === Sport::Velo) {
+            $entityInstance->setGroupsEnabled(true);
+        }
+
+        parent::persistEntity($entityManager, $entityInstance);
+    }
+
+    /**
      * Supprime la semaine type ET ses occurrences de la semaine en cours et des suivantes (overrides,
      * annulations, créneaux créés pour porter des présences staff…). Sans cela, la clé étrangère
      * (ON DELETE SET NULL) les transformait en créneaux « occasionnels » orphelins, un par semaine. Les semaines
@@ -292,7 +307,9 @@ class TrainingSlotTemplateCrudController extends AbstractCrudController
         yield BooleanField::new('groupsEnabled', 'Groupes d\'entraînement')
             ->setHelp(
                 'Coché : les encadrants peuvent créer un groupe d\'entraînement sur cette séance depuis l\'appli '
-                .'(onglet Groupe de l\'espace Staff). Aucun créneau n\'est coché par défaut : cochez ceux à proposer.'
+                .'(onglet Groupe de l\'espace Staff). Les sorties vélo sont cochées d\'office à la création ; '
+                .'pour les autres sports, cochez les créneaux à proposer. Une modification du créneau pour une seule '
+                .'semaine (lieu, heure…) garde cette case.'
             );
 
         yield IntegerField::new('position', 'Position')
