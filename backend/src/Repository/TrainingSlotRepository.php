@@ -78,6 +78,28 @@ class TrainingSlotRepository extends ServiceEntityRepository
     }
 
     /**
+     * Identifiants des créneaux OCCASIONNELS cochés « Groupes d'entraînement » (hors entraînements de stage), de la
+     * semaine donnée et des suivantes : avec les créneaux cochés de la semaine type, les séances sur lesquelles un
+     * encadrant peut créer un groupe.
+     *
+     * @return list<int>
+     */
+    public function findGroupEnabledOccasionalIds(\DateTimeImmutable $fromWeek): array
+    {
+        $rows = $this->createQueryBuilder('s')
+            ->select('s.id')
+            ->where('s.template IS NULL')
+            ->andWhere('s.groupsEnabled = true')
+            ->andWhere('s.stage IS NULL')
+            ->andWhere('s.weekStartsAt >= :from')
+            ->setParameter('from', $fromWeek->modify('monday this week')->format('Y-m-d'))
+            ->getQuery()
+            ->getScalarResult();
+
+        return array_map(static fn (array $r) => (int) $r['id'], $rows);
+    }
+
+    /**
      * Occurrences hebdomadaires matérialisées d'une semaine type (overrides, annulations, créneaux portant des
      * présences staff…), de la semaine donnée et des suivantes.
      *

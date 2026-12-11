@@ -7,6 +7,7 @@ use App\Entity\TrainingSlot;
 use App\Entity\TrainingSlotTemplate;
 use App\Entity\User;
 use App\Repository\TrainingGroupRepository;
+use App\Repository\TrainingSlotRepository;
 use App\Repository\TrainingSlotTemplateRepository;
 use App\Service\Training\WeeklyScheduleService;
 use App\Service\WebPush\WebPushNotifier;
@@ -37,6 +38,7 @@ class TrainingGroupService
         private readonly WeeklyScheduleService $schedule,
         private readonly TrainingGroupRepository $groups,
         private readonly TrainingSlotTemplateRepository $templates,
+        private readonly TrainingSlotRepository $slots,
         private readonly TrainingGroupFileService $files,
         private readonly EntityManagerInterface $em,
         private readonly WebPushNotifier $push,
@@ -81,26 +83,33 @@ class TrainingGroupService
     }
 
     /**
-     * Séances auxquelles on peut adosser un nouveau groupe : uniquement celles des créneaux de la semaine type cochés
-     * « Groupes d'entraînement » dans le back-office (tous sports), en cours ou à venir dans les 14 prochains jours.
-     * Les créneaux occasionnels (hors semaine type) ne sont pas proposés.
+     * Séances auxquelles on peut adosser un nouveau groupe, en cours ou à venir dans les 14 prochains jours (tous
+     * sports) : celles des créneaux de la semaine type cochés « Groupes d'entraînement » dans le back-office, et celles
+     * des créneaux occasionnels (sortie exceptionnelle…) cochés de même, hors entraînements de stage.
      *
      * @return list<array{row: array<string, mixed>, title: string, startsAt: \DateTimeImmutable, endsAt: \DateTimeImmutable, monday: \DateTimeImmutable, occ: string}>
      */
     public function eligibleSessions(\DateTimeImmutable $now): array
     {
         $limit = $now->modify(self::SESSION_HORIZON);
-        $enabled = array_flip($this->templates->findGroupEnabledIds());
-        if ($enabled === []) {
+        $enabledTemplates = array_flip($this->templates->findGroupEnabledIds());
+        $enabledSlots = array_flip($this->slots->findGroupEnabledOccasionalIds($now->modify('-1 day')));
+        if ($enabledTemplates === [] && $enabledSlots === []) {
             return [];
         }
 
         return array_values(array_filter(
             $this->sessions($now),
-            static fn (array $s) => self::isEligible($s, $now)
-                && $s['startsAt'] <= $limit
-                && $s['row']['templateId'] !== null
-                && isset($enabled[$s['row']['templateId']]),
+            static function (array $s) use ($now, $limit, $enabledTemplates, $enabledSlots): bool {
+                if (!self::isEligible($s, $now) || $s['startsAt'] > $limit) {
+                    return false;
+                }
+                $templateId = $s['row']['templateId'];
+
+                return $templateId !== null
+                    ? isset($enabledTemplates[$templateId])
+                    : ($s['row']['id'] !== null && isset($enabledSlots[$s['row']['id']]));
+            },
         ));
     }
 

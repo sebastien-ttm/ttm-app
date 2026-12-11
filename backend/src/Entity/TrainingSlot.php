@@ -88,6 +88,14 @@ class TrainingSlot
     private ?int $capacity = null;
 
     /**
+     * Séance proposée aux encadrants pour créer un groupe d'entraînement, pour un créneau OCCASIONNEL uniquement (un
+     * créneau de la semaine type suit la case « Groupes d'entraînement » de son modèle). Jamais pour un entraînement
+     * de stage.
+     */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $groupsEnabled = false;
+
+    /**
      * @var Collection<int, TrainingSlotAttachment>
      */
     #[ORM\OneToMany(targetEntity: TrainingSlotAttachment::class, mappedBy: 'slot', cascade: ['remove'], orphanRemoval: true)]
@@ -162,6 +170,9 @@ class TrainingSlot
 
     public function isRegistrationRequired(): bool { return $this->registrationRequired; }
     public function setRegistrationRequired(bool $b): self { $this->registrationRequired = $b; return $this; }
+
+    public function isGroupsEnabled(): bool { return $this->groupsEnabled; }
+    public function setGroupsEnabled(bool $b): self { $this->groupsEnabled = $b; return $this; }
 
     public function getCapacity(): ?int { return $this->capacity; }
     public function setCapacity(?int $c): self { $this->capacity = $c; return $this; }

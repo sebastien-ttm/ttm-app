@@ -305,10 +305,10 @@ class TrainingGroupController extends AbstractController
     // ============================================================
 
     /**
-     * Crée le groupe de l'encadrant, adossé à l'une des séances proposées : celles des créneaux de la semaine type
-     * cochés « Groupes d'entraînement » dans le back-office.
+     * Crée le groupe de l'encadrant, adossé à l'une des séances proposées : celles des créneaux de la semaine type ou
+     * des créneaux occasionnels cochés « Groupes d'entraînement » dans le back-office.
      *
-     * Body : { slot: { week, templateId }, capacity?, paceLevel?, speed?, name?, info?, memberIds: int[],
+     * Body : { slot: { week, templateId } ou { week, slotId } (occasionnel), capacity?, paceLevel?, speed?, name?, info?, memberIds: int[],
      * coachIds?: int[] } (capacity absent = pas de limite). Un encadrant n'a qu'un groupe par séance ; un adhérent
      * n'est que dans un groupe par séance.
      */

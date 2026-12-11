@@ -708,6 +708,9 @@ class WeeklyScheduleController extends AbstractController
                 $this->addFlash('warning', 'Indiquez le nombre de places pour une inscription : le créneau n\'a pas été mis sur inscription.');
             }
             $slot->setRegistrationRequired($required)->setCapacity($capacity >= 1 ? min(500, $capacity) : null);
+
+            // Groupes d'entraînement : proposés aux encadrants pour ce créneau occasionnel, sauf entraînement de stage.
+            $slot->setGroupsEnabled($slot->getStage() === null && (bool) $get('groupsEnabled', false));
         }
     }
 

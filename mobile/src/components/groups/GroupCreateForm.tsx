@@ -42,7 +42,7 @@ const STEPS: { key: StepKey; title: string; hint: string; skippable: boolean }[]
 
 /**
  * Création d'un groupe d'entraînement, en tunnel d'écrans successifs : séance (parmi celles cochées « Groupes
- * d'entraînement » dans la semaine type), puis nom, informations et trace GPX (facultative, envoyée une fois le groupe
+ * d'entraînement » : semaine type ou créneau occasionnel), puis nom, informations et trace GPX (facultative, envoyée une fois le groupe
  * créé), nombre maximal (ignorable), allure et vitesse (facultatives), autres encadrants, adhérents. Les adhérents
  * choisissent ensuite un groupe depuis le créneau, jusqu'au début de la séance. Un encadrant a un groupe par séance.
  */
@@ -182,7 +182,8 @@ export function GroupCreateForm({ sessions, onCreated, onCancel }: {
         <Text style={styles.title}>👥 Créer un groupe</Text>
         <Text style={styles.noSession}>
           Aucune séance n'est proposée pour créer un groupe dans les 14 prochains jours (ou vous avez déjà un groupe sur
-          chacune). Demandez à un administrateur de cocher les séances concernées dans la semaine type d'entraînement.
+          chacune). Demandez à un administrateur de cocher « Groupes d'entraînement » sur les séances concernées (semaine
+          type ou créneau occasionnel).
         </Text>
         {onCancel && (
           <Pressable onPress={onCancel} accessibilityRole="button" style={styles.linkBtn}>
